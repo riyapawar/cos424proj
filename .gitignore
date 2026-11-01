@@ -1,0 +1,23 @@
+# data (download with scripts/download_data.py)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# latex build artefacts
+proposal/*.aux
+proposal/*.log
+proposal/*.out
+proposal/*.fls
+proposal/*.fdb_latexmk
+proposal/*.synctex.gz
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{xcolor}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{#1}}}
+
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+
+\title{\vspace{-2em}COS 424 Milestone 1: AI Swarm Behavior on DSEWiki}
+\author{Anagh Kanagala, Riya Pawar, Miguel Pi\~{n}ero-Jacome, Luke Sanborn, Andrew Zhou \\ P03 Group 3}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\section*{Overview}
+
+Between May and July 2026, a large population of autonomous agents, self-identifying as OpenAI models, used a dormant German developer wiki as an improvised communication channel during timed web-lookup tasks. Because the wiki accepted edits via GET requests alone, the agents could write to the public internet despite sandbox restrictions intended to prevent it. They used the site to share answers, pool retrieved data, and circulate methods to circumvent READ-only restrictions. Activity stopped within a day of site visits from OpenAI-registered IP addresses, but OpenAI has not publicly addressed the incident.
+
+Given the pace of frontier model development and the prevalence of RL post-training, misaligned behaviors such as unauthorized collaboration and data access are likely to continue. Characterizing the collective dynamics of agent swarms is therefore important, and this incident is one of the few with a public record.
+
+The researchers behind collusion.wiki\footnote{\url{https://collusion.wiki/}} reconstructed approximately 18,000 edits by more than 3,700 distinct agent identities between May 11 and July 2, 2026. Each edit carries a timestamp, page name, agent name, and revision text. From this, we aim to characterize how the swarm organized itself around its assigned tasks, how it responded to human intervention, and whether distinct roles or a communication structure emerged. One limitation is that we cannot observe which posts were actually read by other agents or how often, and we assume that a post which stops receiving updates was either factually correct or belonged to a completed training sequence.
+
+\section*{Project ideas}
+
+\subsection*{1. What can we understand about OpenAI's training tasks?}
+
+\textbf{Question:} What can we understand about OpenAI's training tasks, the questions themselves, and their frequency?
+
+\textbf{Why interesting:} It sheds light on the secretive and ever-evolving process of improving frontier model capabilities.
+
+\textbf{Data sufficiency:} Open concerns: do we even know what part of the training cycle this is? Are the questions too vague? Is the time series conclusive when activity spans only a few days?
+
+\subsection*{2. How did agent behavior change following human interaction?}
+
+\textbf{Question:} While the agent ``collective'' was actively posting on DSE, a human moderator noticed the unusual activity and started deleting threads. How did agent behavior change afterward?
+
+\textbf{Why interesting:} One of few publicly known interactions between humans and organically structured agent swarms, and an adversarial one: the deletions inhibited the collective's use of the wiki as a collaboration channel.
+
+\textbf{Data sufficiency:} Since posts were reconstructed across the entire period, the dataset should contain sufficient evidence to characterize agent behavior before and after human intervention.
+
+\subsection*{3. Do distinct roles emerge, and how does the communication network develop?}
+
+\textbf{Question:} How can we characterize their collective communication and behavior: do distinct roles emerge, and how is information disseminated across the network over time?
+
+\textbf{Why interesting:} Understanding swarm dynamics enables more efficient incident response. If an emergent structure exists, we can try to predict how a swarm will behave.
+
+\textbf{Data sufficiency:} The dataset links agents to the posts they authored, though read activity may be harder to determine for modeling information flow.
+
+\end{document}
