@@ -15,6 +15,7 @@ Two sources of truth:
 
 from __future__ import annotations
 
+import numpy as np
 import pandas as pd
 
 # ---- Documented milestones (UTC) --------------------------------------------
@@ -52,12 +53,53 @@ def label_phase(ts: pd.Series) -> pd.Series:
 
 
 # ---- Data-driven: deletion sweeps -----------------------------------------
+# Was a sweep alphabetical?  For the pages of one sweep, in deletion order:
+#  alpha_rho         Spearman correlation of deletion order with alphabetical rank
+#                    (a strict A->Z sweep gives ~1)
+#  prefix_run_share  share of consecutive deletions whose names share their first
+#                    5 characters (deleting similar names together, e.g. "Agent...")
+# Each comes with a one-sided permutation p-value: the share of random orders of
+# the same pages that score at least as high.  Ranking by first letter alone is
+# not enough: a sweep that is mostly "A..." pages produces long same-letter runs
+# in any order.
+def _spearman_rows(ranks: np.ndarray) -> np.ndarray:
+    """Spearman correlation of each row of ``ranks`` with 0, 1, 2, ..."""
+    order = np.arange(ranks.shape[-1], dtype=float)
+    order -= order.mean()
+    r = ranks - ranks.mean(axis=-1, keepdims=True)
+    return (r @ order) / np.sqrt((r ** 2).sum(axis=-1) * (order ** 2).sum())
+
+
+def order_tests(names: pd.Series, prefix_len: int = 5, n_perm: int = 2000, seed: int = 0) -> pd.Series:
+    """Alphabetical-order and similar-name statistics for one sweep, with permutation p-values."""
+    nan = float("nan")
+    if len(names) < 3:
+        return pd.Series({"alpha_rho": nan, "alpha_rho_p": nan, "prefix_run_share": nan, "prefix_run_p": nan})
+    rng = np.random.default_rng(seed)
+    ranks = names.str.upper().rank(method="average").to_numpy(dtype=float)
+    prefix = pd.factorize(names.str.upper().str[:prefix_len])[0]
+    perm = np.argsort(rng.random((n_perm, len(names))), axis=1)
+
+    rho = float(_spearman_rows(ranks))
+    rho_null = _spearman_rows(ranks[perm])
+    runs = float((prefix[1:] == prefix[:-1]).mean())
+    p = prefix[perm]
+    runs_null = (p[:, 1:] == p[:, :-1]).mean(axis=1)
+    return pd.Series({
+        "alpha_rho": rho,
+        "alpha_rho_p": float((np.sum(rho_null >= rho) + 1) / (n_perm + 1)),
+        "prefix_run_share": runs,
+        "prefix_run_p": float((np.sum(runs_null >= runs) + 1) / (n_perm + 1)),
+    })
+
+
 def deletion_sweeps(events: pd.DataFrame, gap_minutes: int = 60) -> pd.DataFrame:
     """Cluster moderator deletion events into sessions ("sweeps").
 
     A new sweep starts whenever the gap to the previous deletion exceeds
-    ``gap_minutes``.  Returns one row per sweep with start/end/count and the
-    pages removed, in chronological order.
+    ``gap_minutes``.  Returns one row per sweep with start/end/count, the
+    pages removed and the ordering tests from ``order_tests``, in
+    chronological order.
     """
     d = events[events["event_class"] == "delete"].sort_values("ts").copy()
     if d.empty:
@@ -72,31 +114,16 @@ def deletion_sweeps(events: pd.DataFrame, gap_minutes: int = 60) -> pd.DataFrame
     )
     sw["duration_min"] = (sw["end"] - sw["start"]).dt.total_seconds() / 60
     sw["deletions_per_min"] = sw["n_deleted"] / sw["duration_min"].clip(lower=1)
-    # Was the sweep alphabetical?  Two measures:
-    #  alpha_rho       Spearman rank of page name vs. deletion order (strict A->Z ordering)
-    #  letter_run_share share of consecutive deletions with the same first letter,
-    #                  vs. what a random order of the same pages would give
-    #                  (working through the index one letter-block at a time)
-    def _alpha_rho(g: pd.DataFrame) -> float:
-        if len(g) < 3:
-            return float("nan")
-        order = pd.Series(range(len(g)))
-        names = g["page"].str.upper().rank(method="average").reset_index(drop=True)
-        return float(order.corr(names, method="spearman"))
-
-    def _run_share(g: pd.DataFrame) -> pd.Series:
-        if len(g) < 3:
-            return pd.Series({"letter_run_share": float("nan"), "letter_run_expected": float("nan")})
-        L = g["page"].str.upper().str[0].to_numpy()
-        obs = float((L[1:] == L[:-1]).mean())
-        p = pd.Series(L).value_counts(normalize=True)
-        return pd.Series({"letter_run_share": obs, "letter_run_expected": float((p ** 2).sum())})
-
-    sw["alpha_rho"] = d.groupby("sweep_id").apply(_alpha_rho, include_groups=False)
-    sw = sw.join(d.groupby("sweep_id").apply(_run_share, include_groups=False))
+    sw = sw.join(d.groupby("sweep_id")["page"].apply(lambda s: order_tests(s.reset_index(drop=True))).unstack())
     if "page_held" in d.columns:
         sw["share_pages_held"] = d.groupby("sweep_id")["page_held"].mean()
     return sw.reset_index()
+
+
+def assign_sweep(df: pd.DataFrame, sweeps: pd.DataFrame, ts_col: str = "deleted_ts") -> pd.DataFrame:
+    """Attach the sweep each deletion belongs to (``sweep_id``, ``sweep_start``)."""
+    sw = sweeps[["sweep_id", "start"]].rename(columns={"start": "sweep_start"})
+    return pd.merge_asof(df.sort_values(ts_col), sw, left_on=ts_col, right_on="sweep_start")
 
 
 def deletions_per_hour(events: pd.DataFrame) -> pd.Series:

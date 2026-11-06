@@ -135,7 +135,8 @@ def agent_response_to_deletion(revisions: pd.DataFrame, pages: pd.DataFrame,
     """For every page that was deleted: did its editors post again, where, and how fast?
 
     One row per deleted page with:
-      n_editors            distinct labels who had edited the page
+      n_editors            distinct signed labels who had edited the page *before*
+                           the deletion (unsigned "(anon)" saves are not one agent)
       editors_active_after share of those labels that saved anything within window_h
       median_latency_min   median minutes from deletion to an editor's next save
       resurrected          the same page name was saved again after deletion
@@ -150,11 +151,11 @@ def agent_response_to_deletion(revisions: pd.DataFrame, pages: pd.DataFrame,
 
     recs = []
     for _, row in deleted.iterrows():
-        sel = np.ones(len(revisions), dtype=bool)
+        t_del = row["first_delete_ts"]
+        sel = (revisions["ts"] <= t_del).to_numpy(copy=True)
         for k in keys:
             sel &= (revisions[k] == row[k]).to_numpy()
-        editors = revisions.loc[sel, "label"].unique()
-        t_del = row["first_delete_ts"]
+        editors = [e for e in revisions.loc[sel, "label"].unique() if e != "(anon)"]
         hi = t_del + pd.Timedelta(hours=window_h)
 
         latencies = []
@@ -183,19 +184,22 @@ def agent_response_to_deletion(revisions: pd.DataFrame, pages: pd.DataFrame,
     return pd.DataFrame(recs)
 
 
-def deletion_targets(pages: pd.DataFrame, stale_h: float = 6.0) -> pd.DataFrame:
+def deletion_targets(pages: pd.DataFrame, revisions: pd.DataFrame, stale_h: float = 6.0) -> pd.DataFrame:
     """What kind of page did the moderator delete, by phase of deletion?
 
-    Age at deletion, hours since the page's last agent edit, and the share of
-    pages that were already *stale* (no edit in the previous ``stale_h`` hours).
-    A moderator who mostly deletes stale pages cannot provoke much of a
-    response, whatever the agents' intentions.
+    Age at deletion, hours since the page's last agent edit *before* the
+    deletion, and the share of pages that were already *stale* (no edit in the
+    previous ``stale_h`` hours).  A moderator who mostly deletes stale pages
+    cannot provoke much of a response, whatever the agents' intentions.
     """
+    keys = ["site", "page"] if "site" in revisions.columns else ["page"]
     d = pages[pages["was_deleted"]].copy()
+    last_pre = (revisions[keys + ["ts"]].merge(d[keys + ["first_delete_ts"]], on=keys)
+                .query("ts <= first_delete_ts").groupby(keys)["ts"].max().rename("last_pre_ts"))
+    d = d.merge(last_pre, left_on=keys, right_index=True, how="left")
     d["phase_deleted"] = label_phase(d["first_delete_ts"])
     d["age_at_delete_h"] = (d["first_delete_ts"] - d["created_ts"]).dt.total_seconds() / 3600
-    last_before = d[["last_edit_ts", "first_delete_ts"]].min(axis=1)
-    d["idle_h_at_delete"] = (d["first_delete_ts"] - last_before).dt.total_seconds() / 3600
+    d["idle_h_at_delete"] = (d["first_delete_ts"] - d["last_pre_ts"]).dt.total_seconds() / 3600
     d["stale"] = d["idle_h_at_delete"] > stale_h
     g = d.groupby("phase_deleted", observed=True)
     return pd.DataFrame({
@@ -213,7 +217,8 @@ def content_mirroring(revisions: pd.DataFrame, pages: pd.DataFrame, window_h: fl
     """Did the *content* of a deleted page reappear on another page?
 
     Vocabulary-free "mirror" detector: for each deleted page, take the distinct
-    lines (>= ``min_line_len`` chars) of its last saved body; for every page
+    lines (>= ``min_line_len`` chars) of its body as it stood when it was
+    deleted (later re-creations are ignored); for every page
     first created within ``window_h`` after the deletion, take the lines of its
     first body.  A deleted page counts as *mirrored* if some new page shares at
     least ``min_overlap`` of its lines.  Also reports whether the identical
@@ -225,7 +230,7 @@ def content_mirroring(revisions: pd.DataFrame, pages: pd.DataFrame, window_h: fl
     def lines_of(s: str) -> set[str]:
         return {ln.strip() for ln in str(s).split("\n") if len(ln.strip()) >= min_line_len}
 
-    last = revisions.sort_values("ts").groupby(keys).tail(1).set_index(keys)
+    by_page = {k: g.sort_values("ts") for k, g in revisions.groupby(keys if len(keys) > 1 else keys[0])}
     first = revisions[revisions["is_new_page"]].set_index(keys)
 
     # inverted index: line -> list of (created_ts, page_key) over first bodies of all pages
@@ -244,11 +249,14 @@ def content_mirroring(revisions: pd.DataFrame, pages: pd.DataFrame, window_h: fl
     recs = []
     for _, row in pages[pages["was_deleted"]].iterrows():
         k = tuple(row[c] for c in keys) if len(keys) > 1 else row[keys[0]]
-        if k not in last.index:
-            continue
         t_del = row["first_delete_ts"]
+        g = by_page.get(k)
+        pre = g[g["ts"] <= t_del] if g is not None else None
+        if pre is None or pre.empty:
+            continue
+        last = pre.iloc[-1]
         hi = t_del + pd.Timedelta(hours=window_h)
-        src = lines_of(last.loc[k, body_col])
+        src = lines_of(last[body_col])
         best, best_page = 0.0, None
         if src:
             cand: dict[tuple, int] = {}
@@ -261,8 +269,8 @@ def content_mirroring(revisions: pd.DataFrame, pages: pd.DataFrame, window_h: fl
                 if frac > best:
                     best, best_page = frac, pk
         exact = False
-        if sha_first and "body_sha256" in last.columns:
-            exact = any(pk != k and t_del < ts <= hi for ts, pk in sha_first.get(last.loc[k, "body_sha256"], []))
+        if sha_first and "body_sha256" in pre.columns:
+            exact = any(pk != k and t_del < ts <= hi for ts, pk in sha_first.get(last["body_sha256"], []))
         recs.append({**{c: row[c] for c in keys}, "deleted_ts": t_del, "n_src_lines": len(src),
                      "best_overlap": best, "mirror_page": best_page[-1] if isinstance(best_page, tuple) else best_page,
                      "mirrored": best >= min_overlap, "exact_copy": exact})

@@ -188,7 +188,7 @@ def first_letter_plot(ct: pd.DataFrame):
     ax.bar([i + w / 2 for i in x], ct.get("after", 0), width=w, color=SERIES[1], label="after notice")
     ax.set_xticks(list(x)); ax.set_xticklabels(ct.index)
     ax.set_ylabel("share of new pages")
-    ax.set_title("First letter of new page names, before vs. after agents noticed the alphabetical sweep")
+    ax.set_title("First letter of new page names, before vs. after agents noticed the deletions")
     ax.legend()
     fig.tight_layout()
     return fig

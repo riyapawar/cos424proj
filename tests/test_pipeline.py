@@ -77,7 +77,33 @@ def test_analysis():
     assert tc["n_pre_hours"] == 48
 
 
+def test_order_tests():
+    names = pd.Series([f"Page{c}" for c in "ABCDEFGHIJKL"])
+    t = events.order_tests(names)
+    assert abs(t["alpha_rho"] - 1) < 1e-9 and t["alpha_rho_p"] < 0.01
+    t = events.order_tests(names[::-1].reset_index(drop=True))
+    assert abs(t["alpha_rho"] + 1) < 1e-9 and t["alpha_rho_p"] > 0.99
+
+
+def test_deletion_response_uses_pre_deletion_state():
+    ex = _export()
+    rev = preprocess.revision_features(ex.revisions)
+    ev = preprocess.event_features(ex.events)
+    pages = preprocess.page_table(rev, ev)
+    resp = analysis.agent_response_to_deletion(rev, pages, window_h=6)
+    for r in resp.itertuples():
+        pre = rev[(rev["site"] == r.site) & (rev["page"] == r.page) & (rev["ts"] <= r.deleted_ts)]
+        assert r.n_editors == pre.loc[pre["label"] != "(anon)", "label"].nunique()
+    targets = analysis.deletion_targets(pages, rev)
+    assert (targets["median_idle_h"].dropna() >= 0).all()
+    mir = analysis.content_mirroring(rev, pages)
+    assert len(mir) <= pages["was_deleted"].sum()
+    sw = events.assign_sweep(resp, events.deletion_sweeps(ev))
+    assert sw["sweep_id"].notna().all()
+
+
 if __name__ == "__main__":
-    for fn in (test_load_and_schema, test_features_and_pages, test_sweeps_and_phases, test_analysis):
+    for fn in (test_load_and_schema, test_features_and_pages, test_sweeps_and_phases, test_analysis,
+               test_order_tests, test_deletion_response_uses_pre_deletion_state):
         fn()
         print("ok", fn.__name__)
