@@ -3,6 +3,10 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+# LLM extraction results cost money to regenerate, so they are tracked
+!data/processed/llm_posts.parquet
+!data/processed/llm_answers.parquet
+!data/processed/llm_references.parquet
 
 # python
 __pycache__/
