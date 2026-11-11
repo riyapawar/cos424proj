@@ -37,10 +37,12 @@ src/peerinf/              all implementation logic (imported by the notebook)
                           parsing, hand-label sample, precision/recall scoring
   tactics.py              tactic definitions and detection, carried-text exposure, origins,
                           exposure vs adoption, copied-page-name calibration
+  stance.py               LLM coding of which answer a post argues for and the evidence it offers
   pressure.py             timer coding (first-round, follow-up), wrong-answer check,
                           within-window timer effects with shuffle inference
 scripts/download_data.py  fetches full-wiki-logs.zip into data/raw/ and verifies checksums
 scripts/llm_extract.py    runs the extraction with the OpenAI Batch API (see below)
+scripts/llm_stance.py     second LLM pass: stance and evidence type per answer value (docs/FINDINGS.md §9)
 scripts/exploratory/      rough scripts that recompute the numbers in docs/ (not part of the pipeline)
 docs/                     dated findings write-ups (FINDINGS.md) and the outputs behind them
 data/labels/              codebook and the sample of posts to hand-label

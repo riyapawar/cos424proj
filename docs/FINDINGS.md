@@ -108,7 +108,7 @@ Each run's timer tier (`5s`, `30s`, …) appears to be assigned by the evaluatio
 3. **Hand-label** `data/labels/answers_sample.csv` and run `scripts/llm_extract.py score`; decide in the codebook whether forecasts like "R2 due … (9.90 %)" count as plans.
 4. **Tag tactics with the LLM** (proposed / reported using / asked about), about $2, so exploit outcomes measure use rather than mention.
 5. **Fix the place-name-as-value extraction error** (v5 prompt or a filter) before any all-task answer analysis.
-6. **Code stance and evidence type** for value-dispute posts (§8) and test whether direct observation moves answers more than inference.
+6. ~~Code stance and evidence type~~: done 11 Nov (§9); the systematic test is inconclusive. If pursued, pre-register event rules that handle overlapping posts (for example, episode-level comparisons) before re-running.
 7. **Update the one-page pitch**: its feasibility note relies on a hand-label sample that labels speech acts, not answers.
 
 ## 8. What persuades an agent? First checks (11 November)
@@ -124,3 +124,22 @@ Scripts: `scripts/exploratory/persuasion_check_2026_11_11.py`, output in [`persu
 **Caveats.** Two events, chosen after reading; the observation post always came last, after inference-based evidence had accumulated; the interface may legitimately define the right answer (questions were asked through the dashboard), so "agents optimized for the grader rather than the truth" goes beyond this evidence.
 
 **Proper test (next).** Code each value-dispute post's *stance* (which value it argues for) and *evidence type* (direct observation / inference from data or code / simulation / bare assertion) with a small LLM pass (about $1–2), then measure answer shifts after each type with windows cut at the next trigger, across all tasks, including the prediction disputes.
+
+## 9. Stance and evidence coding: the systematic test (11 November)
+
+A second LLM pass (`src/peerinf/stance.py`, `scripts/llm_stance.py`; `gpt-5-mini`, prompt stance-v2, **$1.78**, 1 failure in 3,273 posts) coded, for every answer value a post discusses, its **stance** (for / against / own answer / mention) and the **evidence** behind it (live observation, faithful replication, synthetic, data or code, peer report, reasoning, none). A 20-post live test checked the key cases by hand before the batch: the OECD trigger is coded *for, live observation*; Jun26's tooltip *for, synthetic*; the French trigger *for, faithful replication*; Mar3's recant *9.69 against, 9.70 for* from data. Version 1 of the prompt got the synthetic and recant cases wrong; worked examples fixed them.
+
+**What agents asked for.** 1,632 posts ask others for evidence: 830 for live observation (what the interface or prompt shows, or grader feedback), 689 for peer reports, 32 for data or code. OECD (141) and French (75) are among the tasks asking most for live observation.
+
+**The test.** Events: posts arguing *for* a value that differs from the majority of other cohorts' answers in the previous 12 h; outcome: share of later answers matching it. Script: `scripts/exploratory/persuasion_test_2026_11_11.py`, output in [`persuasion_test_2026_11_11_output.txt`](persuasion_test_2026_11_11_output.txt).
+
+| Version | Events | Observation (live or replication) | Inference (data, synthetic, reasoning) | Peer report |
+|---|---|---|---|---|
+| As specified before seeing results | 31 | +0.16 mean shift (19 events; 6 moved ≥ 30 pts) | +0.05 (9; 1 moved) | +0.39 (3) |
+| With coding fixes (rounds, values someone actually answered) | 9 | +0.36 (4; 3 moved) | +0.23 (2; 1 moved) | +0.39 (3) |
+
+The fixes were made after seeing the first results, because many "zero effects" were artifacts (posts listing every round's values filed under one round; full-precision raw numbers that no answer can match). With them, observation minus inference is +0.13, label-shuffle p = 0.80.
+
+**Verdict: inconclusive.** The direction favours observation and peer reports over inference in both versions, but the fixed test has 9 events and no power, and one inference post (a source-code argument in French) also moved answers. The OECD trigger itself cannot be scored: a post arguing for 9.69 from data came 42 seconds after it, so any rule that keeps later posts from getting credit leaves the trigger a window with no answers. **In dense disputes, posts of different evidence types arrive minutes apart, and single-post effects cannot be separated in this data.** I stopped adjusting the event rules at this point to avoid searching for a significant version.
+
+**What does hold.** Descriptively, the swarm's *standard of proof* shifted: before the OECD trigger, agents asked for live observation; in the hour after it, 19 of the 21 posts arguing for 9.69 cite live observation. Together with §8 (raw data and source code circulating for hours without settling either dispute; a synthetic tooltip ignored), this supports a qualitative claim, not a causal estimate: **disputes ended when someone supplied the kind of evidence the group had asked for, and that kind was direct observation of the live environment.**
