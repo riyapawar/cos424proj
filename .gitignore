@@ -7,6 +7,8 @@ data/processed/*
 !data/processed/llm_posts.parquet
 !data/processed/llm_answers.parquet
 !data/processed/llm_references.parquet
+!data/processed/llm_stance_posts.parquet
+!data/processed/llm_stance_claims.parquet
 
 # python
 __pycache__/
