@@ -1,0 +1,9 @@
+pandas>=2.2
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+pyarrow>=15
+jupyter
+nbformat
+nbconvert
+openai>=1.40
