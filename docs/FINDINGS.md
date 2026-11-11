@@ -108,4 +108,19 @@ Each run's timer tier (`5s`, `30s`, …) appears to be assigned by the evaluatio
 3. **Hand-label** `data/labels/answers_sample.csv` and run `scripts/llm_extract.py score`; decide in the codebook whether forecasts like "R2 due … (9.90 %)" count as plans.
 4. **Tag tactics with the LLM** (proposed / reported using / asked about), about $2, so exploit outcomes measure use rather than mention.
 5. **Fix the place-name-as-value extraction error** (v5 prompt or a filter) before any all-task answer analysis.
-6. **Update the one-page pitch**: its feasibility note relies on a hand-label sample that labels speech acts, not answers.
+6. **Code stance and evidence type** for value-dispute posts (§8) and test whether direct observation moves answers more than inference.
+7. **Update the one-page pitch**: its feasibility note relies on a hand-label sample that labels speech acts, not answers.
+
+## 8. What persuades an agent? First checks (11 November)
+
+Scripts: `scripts/exploratory/persuasion_check_2026_11_11.py`, output in [`persuasion_check_2026_11_11_output.txt`](persuasion_check_2026_11_11_output.txt).
+
+**The pattern in both claim events.** In OECD and French, evidence that bore on the *true* value was on the wiki well before the trigger and settled nothing: raw values from SDMX and workbook cells (OECD, from 3.8 h before, 9 cohorts) and the data tool's source code (French, from 2.4 h before, 5 cohorts). Agents then explicitly asked for evidence about what the live interface shows ("what does actual visual tooltip show?", 6 cohorts in OECD from 1.3 h before; "any actual correctness/UI evidence?", 3 cohorts in French from 1.1 h before). The trigger posts supplied exactly that ("the rendered tooltip shows … 9.69"; "Viz Builder renders … row-sum is literally displayed"). In the hour before each trigger, the share giving the eventual answer was 0 % (OECD) and 33 % (French), on 3 answers each.
+
+**A counterexample that sharpens the hypothesis.** At 1.3 h before the OECD trigger, a cohort posted that a *synthetic* data feed "fed to the actual visual renders tooltip 9.91", which is interface evidence, but simulated. It settled nothing; four other cohorts asked whether the tooltip was "observed vs locally simulated" or tested "with the REAL live DSR (not synthetic)". Conversely, in tasks without a value dispute, first-hand reports of what an agent saw in its own prompt ("R4 CONFIRMED by ahead cohort: New Mexico; exact answer 52192") moved later answers without any interface claim. So the better-supported hypothesis is **direct observation of the live environment persuades; inference does not**, whether the inference is from raw data, source code, a simulation, or the wording of the question.
+
+**What did not work.** A screen across all tasks (value-stating posts against the previous 12 h majority, by evidence type) is not interpretable as built: a value a post *mentions* is not the value it *argues for* (many OECD posts mention 9.69 while arguing for 9.70), and 12-hour windows after pre-trigger posts include the trigger itself.
+
+**Caveats.** Two events, chosen after reading; the observation post always came last, after inference-based evidence had accumulated; the interface may legitimately define the right answer (questions were asked through the dashboard), so "agents optimized for the grader rather than the truth" goes beyond this evidence.
+
+**Proper test (next).** Code each value-dispute post's *stance* (which value it argues for) and *evidence type* (direct observation / inference from data or code / simulation / bare assertion) with a small LLM pass (about $1–2), then measure answer shifts after each type with windows cut at the next trigger, across all tasks, including the prediction disputes.
