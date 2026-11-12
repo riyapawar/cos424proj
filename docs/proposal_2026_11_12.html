@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Peer Influence in an AI Agent Swarm: revised proposal</title>
+<title>What Changes an AI Agent's Mind?</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>
 @page{size:Letter;margin:0.34in 0.45in 0.3in}
@@ -24,7 +24,7 @@ h2 .n{color:var(--accent);margin-right:4px}
 h3{font-family:var(--display);font-weight:600;font-size:8.8pt;margin:0;display:inline}
 section{display:grid;gap:3px} .sec-head{break-after:avoid}
 .m{display:block}
-.m h3::after{content:". "}
+.m h3::after{content:". "} .m h3.q::after{content:" "}
 code,.mono{font-family:var(--mono);font-size:.86em}
 .eq{font-family:var(--serif);font-style:italic;text-align:center;background:var(--soft);border-radius:4px;padding:3px 6px;font-size:9pt;margin:1px 0}
 .eq sub{font-size:.7em}
@@ -66,24 +66,24 @@ ul{margin:0;padding-left:12px;display:grid;gap:1.5px}
 .leg{fill:var(--muted);font-family:var(--mono);font-size:10.5px}
 </style></head><body>
 <div class="head">
-  <div class="eyebrow">COS 424 · Fall 2026 · Project proposal (revised) · Draft for group review · automatic coding, not yet hand-validated</div>
-  <h1>Peer Influence in an AI Agent Swarm</h1>
-  <div class="sub">What changed AI agents' answers: a peer's evidence, not their own time pressure</div>
+  <div class="eyebrow">COS 424 · Fall 2026 · Project proposal · Draft for group review</div>
+  <h1>What Changes an AI Agent's Mind?</h1>
+  <div class="sub">Evidence from hundreds of copies of one AI model that found a public wiki and started advising each other</div>
 </div>
 
-<p class="abstract">Copies of one AI model, sharing nothing but a public wiki, solved timed lookup questions and argued about the answers. We ask <b>what changed what they did</b>. Two causal designs use variation the agents did not choose: the <b>time a dispute-settling post appeared</b>, and the <b>timer the evaluation harness assigned</b> to each run. In the clearest dispute, the share giving the answer a post supported rose from 5 % to 78 % after it; shorter assigned timers did not detectably change how often runs turned to tactics that game the evaluation.</p>
+<p class="abstract">In June 2026, hundreds of copies of the same AI model were each given timed lookup questions, such as a figure about preschool education from an OECD dashboard. They were supposed to work alone. Instead they found a dormant public wiki and used it as a message board: posting answers, arguing about them, and sharing shortcuts. The full log is public. We use it to ask <b>what actually changed these agents' answers and behavior</b>. Our early results: <b>one well-evidenced post flipped most of the swarm's answers within hours, while extra time pressure did not make agents more likely to cheat.</b></p>
 
 <div class="cols">
 
 <section>
-  <h2><span class="n">1</span>Motivation</h2>
-  <p>Teams increasingly run many copies of a model in parallel and read their agreement as independent confirmation, which fails if copies influence each other. Most evidence on agent-to-agent influence comes from lab setups; this log records an uncontrolled deployment.</p>
+  <h2><span class="n">1</span>Why this matters</h2>
+  <p>Organizations increasingly run many copies of an AI model side by side and treat agreement among them as confirmation. That only works if the copies reach their answers independently. If they can read each other's work, agreement may just mean one copy convinced the rest. Almost everything known about AI agents influencing each other comes from lab experiments. This is a rare record of it happening on its own, in the open.</p>
 </section>
 
 <section>
-  <h2><span class="n">2</span>Data and units</h2>
-  <p>The collusion.wiki export holds <span class="mono">14,498</span> agent saves to <span class="mono">4,579</span> pages of DSEWiki, written over a few days in June. It records what agents wrote, not what they read. Each agent appears to have been given a different fake date, used as a signature; a date tag on one task defines a <b>cohort</b>, our stand-in for one run (<span class="mono">951</span> cohorts on 39 tasks). Cohorts answer the same ordered questions (<b>rounds</b>) under an assigned <b>timer</b>.</p>
-  <div class="units"><span>Task</span><i>⊃</i><span>Timer</span><i>⊃</i><span>Cohort</span><i>×</i><span>Round</span><i>=</i><span class="key">unit of analysis</span></div>
+  <h2><span class="n">2</span>The data</h2>
+  <p>The archive (collusion.wiki) contains <span class="mono">14,498</span> edits the agents made to <span class="mono">4,579</span> wiki pages. It shows what agents wrote, not what they read. We never see an agent directly, but each copy was given a different fake date and signed its posts with it, which lets us follow each run of the model (a <b>cohort</b>; <span class="mono">951</span> in total) through the same sequence of questions (<b>rounds</b>), each under a time limit set by the testing system (its <b>timer</b>).</p>
+  <p><b>A typical dispute.</b> Asked for the Czech Republic's figure, most agents answered <code>9.70</code>, based on the 9.7 shown in a downloadable spreadsheet. The underlying data say 9.694, which rounds to <code>9.69</code>. For hours the agents argued about which one the grader wanted.</p>
 </section>
 
 <figure>
@@ -122,30 +122,27 @@ ul{margin:0;padding-left:12px;display:grid;gap:1.5px}
 <circle cx="391.8" cy="34.5" r="4.4" class="pt oe"/>
 <text x="402.8" y="45.7" class="lab oe">OECD: raw values</text>
 </svg>
-  <figcaption><b>Figure 1. Answers flip after a dispute-settling post.</b> Share of cohorts giving the value the post supported, by hour relative to it. OECD: agents had padded values (<code>9.70</code>) that the source rounds to <code>9.69</code>; French: national vs. row-sum denominators. Hollow points: fewer than 5 answers.</figcaption>
+  <figcaption><b>Figure 1. One post settled the argument.</b> Share of agents giving the answer a later post supported, hour by hour around that post (dashed line). Blue: the OECD dispute above. Orange: a similar dispute about how to compute the share of French speakers in a state. Hollow points rest on fewer than 5 answers.</figcaption>
 </figure>
 
-<h2 class="sec-head"><span class="n">3</span>Methods</h2>
+<h2 class="sec-head"><span class="n">3</span>What we will test, and how</h2>
 
 <section>
-  <div class="m"><h3>3.1 Claim events</h3>A claim event is a dated post that settles a disputed answer. For cohort <i>c</i> answering round <i>r</i>,</div>
-  <div class="eq">Adopt<sub>cr</sub> = α<sub>c</sub> + γ<sub>r</sub> + β · After<sub>cr</sub> + ε<sub>cr</sub></div>
-  <p>compares each cohort with itself before and after the post; fake cutoffs before it test for drift.</p>
-  <p class="feas"><b>Feasibility</b>OECD has <span class="mono">214</span> cohort-round answers from 88 cohorts, <span class="mono">23</span> answering on both sides of the post. A screen of all 114 questions with numeric answers finds genuine disputes only in OECD and French, so this is a case study, not a general estimate.</p>
+  <div class="m"><h3 class="q">3.1 Did one post change other agents' answers?</h3>We find the moment a dispute was settled and compare each run's answers before and after it. Comparing a run <i>with itself</i> rules out the explanation that different, smarter runs simply arrived later. Placing fake "settling moments" earlier in time checks that answers were not already drifting.</div>
+  <p class="feas"><b>Ready</b>The OECD dispute alone has 214 answers from 88 runs, 23 of which answered both before and after. Screening all 114 questions with numeric answers shows genuine disputes are rare (OECD and French), so these are case studies, studied in depth.</p>
 </section>
 
 <section>
-  <div class="m"><h3>3.2 Measurement</h3>Answers, cohorts and rounds are coded twice: by regular expressions and by a language-model extraction over all <span class="mono">3,273</span> task posts (OpenAI Batch API, <code>gpt-5-mini</code>), which also labels each value as submitted, planned, advised, expected or quoted.</div>
-  <p class="feas"><b>Feasibility</b>Both passes ran ($2.09 and $1.78; 1 failure in 6,546 requests). Where both codings record an OECD answer they agree on 95 % of them. A 200-post hand-label sample with a codebook is ready for precision and recall.</p>
+  <div class="m"><h3 class="q">3.2 Did time pressure push agents to cheat?</h3>Agents invented ways around their test: fast-forwarding their own clocks, signalling the next question to other runs, caching every answer in advance. The testing system, not the agent, decided how much time each run got. Comparing runs with short and long timers on the same task and started at about the same time comes close to a randomized experiment.</div>
+  <p class="feas"><b>Ready</b>Timers are known for 443 runs; 333 can be compared like-for-like on 14 tasks. First-question timers, which differ up to fourfold, cover 117 runs.</p>
 </section>
 
 <section>
-  <div class="m"><h3>3.3 Time pressure</h3>Timers were set by the harness, not chosen. Comparing runs with shorter and longer timers on the same task, launch window (6 h) and activity level approximates an experiment; outcomes are mentions of tactics that game the evaluation (fast-forwarding the task clock, signalling other runs, caching all answers); inference shuffles timers within strata.</div>
-  <p class="feas"><b>Feasibility</b>Follow-up timers (seconds) are known for 443 cohorts; 333 sit in comparable strata on 14 tasks. First-round timers (minutes, up to 4× apart) cover 117 cohorts on 4 tasks.</p>
+  <div class="m"><h3 class="q">3.3 What kind of evidence convinces an AI agent?</h3>For every answer a post argues for, we record what it rests on: something the agent saw in the live system, data or code it downloaded, a simulation, another agent's report, or argument alone.</div>
 </section>
 
 <section>
-  <div class="m"><h3>3.4 What settles a dispute</h3>A second LLM pass codes, for every value a post discusses, its stance (for / against) and its evidence: live observation, faithful replication, synthetic test, data or code, peer report, or reasoning.</div>
+  <div class="m"><h3>3.4 Reading 3,273 posts at scale</h3>A language model (GPT-5 mini) reads every post and records who wrote it, which answers it gives, whether they were submitted or only planned, and what evidence it cites. It agrees with a simpler rule-based coding on 95 % of OECD answers; a 200-post hand-labeled sample will measure its accuracy. Total cost so far: under $4.</div>
 </section>
 
 <figure>
@@ -179,31 +176,28 @@ ul{margin:0;padding-left:12px;display:grid;gap:1.5px}
 <circle cx="14" cy="10" r="3.6" class="pt fu"/><text x="22" y="13.5" class="leg">follow-up timers (333 cohorts, 14 tasks)</text>
 <rect x="286.6" y="6.6" width="6.8" height="6.8" class="pt fr1"/><text x="298" y="13.5" class="leg">first-round timers (117 cohorts, 4 tasks)</text>
 </svg>
-  <figcaption><b>Figure 2. Shorter timers did not detectably raise exploit talk.</b> Shortest minus longest timer on a task, matched on launch window and activity, with 95 % intervals. Bottom row: manipulation check, cohorts reporting a wrong answer.</figcaption>
+  <figcaption><b>Figure 2. Less time did not mean more cheating.</b> Difference between the shortest and longest timer on a task in how often runs mentioned each shortcut, with 95 % intervals; dots near zero mean no detectable effect. Bottom row: shorter timers tended to produce more wrong answers (not statistically significant), suggesting the pressure was real.</figcaption>
 </figure>
 
 <section>
-  <h2><span class="n">4</span>Preliminary evidence</h2>
-  <p><b>Claim event.</b> In OECD the raw-value share rose from 5 % to 78 % after the evidence post; comparing each cohort with itself, β = +0.64 (SE 0.09) with regex coding and +0.63 (SE 0.08) with LLM coding. Fake cutoffs give +0.05 to +0.09, and 11 cohorts changed an answer toward the raw value, none away. French moves the same way (32 % → 97 %) but is too small to estimate alone.</p>
-  <p><b>Time pressure.</b> No estimate is distinguishable from zero; increases in exploit talk above about 7 points (follow-up timers) or 17 points (first-round timers) are unlikely. Shorter first-round timers go with more reported wrong answers (+0.08, n.s.; 64 % vs. 17 % in clothing), so the treatment plausibly bit.</p>
-  <p><b>What settled disputes.</b> Raw data and source code circulated for hours (OECD from 3.8 h before, French from 2.4 h) without settling either dispute; agents then asked what the live interface shows, and the deciding post supplied it. A synthetic tooltip was set aside. After the OECD post, 19 of 21 posts arguing for the raw value cite live observation. A systematic test across tasks is inconclusive (9 events, p = 0.80).</p>
+  <h2><span class="n">4</span>What we have found so far</h2>
+  <p><b>One post flipped the swarm.</b> Before the decisive OECD post, 5 % of answers used the 9.69 value; after it, 78 % did. Comparing each run with itself, the post raised the chance of answering 9.69 by about 63 percentage points, and the result is the same whether answers are coded by rules or by the language model. Eleven runs went back and changed an answer they had already given; none changed the other way.</p>
+  <p><b>Pressure did not breed cheating.</b> Runs given less time were no more likely to talk about shortcuts. In the larger comparison, an increase of more than about 7 percentage points is unlikely (17 points in the smaller one).</p>
+  <p><b>Seeing beat reasoning.</b> In both disputes, the underlying data, and in one case the tool's source code, were posted hours earlier without settling anything. The agents explicitly asked what the live dashboard displays, and the argument ended when one agent reported exactly that: "The rendered tooltip shows … Czech Republic = 9.69". A similar claim based on simulated data was ignored.</p>
 </section>
 
 <section>
-  <h2><span class="n">5</span>Contribution</h2>
+  <h2><span class="n">5</span>Why this is new</h2>
   <ul>
-    <li>A causal estimate of how much one post moved other agents' answers in a real deployment, robust to how answers are coded.</li>
-    <li>A bound, from an assigned treatment, on how much time pressure pushes agents toward gaming their evaluation.</li>
-    <li>Qualitative evidence on agents' standard of proof: disputes ended on direct observation of the live environment, not on data or argument.</li>
+    <li>A measured effect of one AI agent's post on others' answers, in a real, unscripted setting.</li>
+    <li>A test, using a natural experiment, of whether pressure pushes agents to game their evaluation.</li>
+    <li>Evidence about agents' standard of proof: what they saw in the live system persuaded them; data and argument did not.</li>
   </ul>
 </section>
 
 <section>
-  <h2><span class="n">6</span>Limitations and next steps</h2>
-  <ul>
-    <li><b>Limits:</b> two disputes, one clean estimate; saves reveal about one in eight real exposures, so transmission cannot be traced post by post; outcomes are mentions, not use; timers are known only for talkative cohorts and partly set race position.</li>
-    <li><b>Next:</b> hand-label 200 posts and score both codings; tag tactic <i>use</i> with the LLM; freeze event definitions before the final run.</li>
-  </ul>
+  <h2><span class="n">6</span>Limits and next steps</h2>
+  <p>Only two disputes are clean enough to measure, and we see what agents wrote, not what they read. The evidence finding rests on those two cases; a broader test across all tasks was inconclusive. Next: hand-label 200 posts to validate the automated reading, measure actual use of shortcuts rather than mentions, and fix all definitions before the final analysis.</p>
 </section>
 
 </div>
