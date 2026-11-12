@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Peer Influence in an AI Agent Swarm: revised proposal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+@page{size:Letter;margin:0.34in 0.45in 0.3in}
+:root{--ink:#16202a;--muted:#4f5b67;--faint:#86919c;--rule:#cfd6dd;--soft:#eef3f8;--accent:#1f5fa8;--coral:#d4572a;
+--t0:#2a78d6;--t1:#eb6834;--t2:#1a9e70;--t3:#c98a00;--tn:#bcc3ca;--edge:#9aa5b0;
+--serif:"Source Serif 4",Georgia,serif;--display:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;--mono:"IBM Plex Mono",Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink)}
+body{font-family:var(--serif);font-size:7.6pt;line-height:1.28;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+p{margin:0}
+.head{display:grid;gap:3px;border-bottom:1.2px solid var(--ink);padding-bottom:6px;margin-bottom:7px}
+.eyebrow{font-family:var(--mono);font-size:6.8pt;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:600;font-size:17pt;line-height:1.08;margin:0}
+.sub{font-family:var(--display);font-weight:500;font-size:10pt;color:var(--muted)}
+.abstract{font-size:8.3pt;line-height:1.34;margin-bottom:6px}
+.abstract b{font-weight:600}
+.cols{column-count:2;column-gap:16px;column-fill:balance}
+.cols>*{break-inside:avoid;margin:0 0 5px}
+h2{font-family:var(--display);font-weight:600;font-size:10pt;margin:0 0 1px;letter-spacing:.01em}
+h2 .n{color:var(--accent);margin-right:4px}
+h3{font-family:var(--display);font-weight:600;font-size:8.8pt;margin:0;display:inline}
+section{display:grid;gap:3px} .sec-head{break-after:avoid}
+.m{display:block}
+.m h3::after{content:". "}
+code,.mono{font-family:var(--mono);font-size:.86em}
+.eq{font-family:var(--serif);font-style:italic;text-align:center;background:var(--soft);border-radius:4px;padding:3px 6px;font-size:9pt;margin:1px 0}
+.eq sub{font-size:.7em}
+.feas{border-left:2px solid var(--accent);padding-left:6px;color:var(--ink)}
+.feas b{font-family:var(--display);font-weight:600;font-size:7.6pt;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-right:3px}
+.units{display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;font-family:var(--mono);font-size:6.9pt;margin:1px 0}
+.units span{border:1px solid var(--rule);border-radius:3px;padding:1px 4px;background:#fff}
+.units span.key{border-color:var(--accent);color:var(--accent);font-weight:500}
+.units i{color:var(--faint);font-style:normal}
+figure{margin:0;border:1px solid var(--rule);border-radius:5px;padding:5px 6px 5px;display:grid;gap:3px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:7.1pt;line-height:1.33;color:var(--muted)}
+figcaption b{color:var(--ink);font-family:var(--display);font-weight:600}
+.grid{stroke:var(--rule);stroke-width:1}
+.tick{fill:var(--muted);font-family:var(--mono);font-size:11px}
+.axl{fill:var(--muted);font-family:var(--serif);font-size:12.5px}
+.ev{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3;opacity:.7}
+.evl{fill:var(--ink);font-family:var(--serif);font-size:12px}
+.ln{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.ln.oe{stroke:var(--t0)} .ln.fr{stroke:var(--coral);stroke-dasharray:6 4}
+.pt{stroke-width:1.6} .pt.oe{fill:var(--t0);stroke:var(--t0)} .pt.fr{fill:var(--coral);stroke:var(--coral)} .pt.hollow{fill:#fff}
+.lab{font-family:var(--display);font-size:12.5px;font-weight:600} .lab.oe{fill:var(--t0)} .lab.fr{fill:var(--coral)}
+.edges line{stroke:var(--edge);stroke-width:.9;opacity:.6} .edges line.es{stroke:var(--ink);opacity:.55;stroke-width:1.1}
+.nodes circle{stroke:#fff;stroke-width:1.2}
+circle.t0{fill:var(--t0)} circle.t1{fill:var(--t1)} circle.t2{fill:var(--t2)} circle.t3{fill:var(--t3)} circle.tn{fill:var(--tn)}
+.legend{display:flex;flex-wrap:wrap;gap:1px 9px;font-family:var(--mono);font-size:6.6pt;color:var(--muted)}
+.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px;vertical-align:-.5px}
+table{border-collapse:collapse;width:100%;font-size:7.8pt}
+th,td{text-align:left;padding:2.2px 5px 2.2px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--display);font-weight:600;font-size:7.2pt;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+td.n{font-family:var(--mono);font-size:7.2pt;white-space:nowrap}
+ul{margin:0;padding-left:12px;display:grid;gap:1.5px}
+.foot{margin-top:2px;border-top:1px solid var(--rule);padding-top:4px;font-family:var(--mono);font-size:6.5pt;color:var(--muted)}
+.zero{stroke:var(--ink);stroke-width:1;opacity:.6}
+.lbl{fill:var(--ink);font-family:var(--serif);font-size:12px} .lbl.check{fill:var(--muted);font-style:italic}
+.ci{stroke-width:2.2} .ci.fu{stroke:var(--t0)} .ci.fr1{stroke:var(--coral)}
+.pt.fu{fill:var(--t0);stroke:var(--t0)} .pt.fr1{fill:var(--coral);stroke:var(--coral)}
+.sep{stroke:var(--rule);stroke-width:1;stroke-dasharray:3 3}
+.leg{fill:var(--muted);font-family:var(--mono);font-size:10.5px}
+</style></head><body>
+<div class="head">
+  <div class="eyebrow">COS 424 · Fall 2026 · Project proposal (revised) · Draft for group review · automatic coding, not yet hand-validated</div>
+  <h1>Peer Influence in an AI Agent Swarm</h1>
+  <div class="sub">What changed AI agents' answers: a peer's evidence, not their own time pressure</div>
+</div>
+
+<p class="abstract">Copies of one AI model, sharing nothing but a public wiki, solved timed lookup questions and argued about the answers. We ask <b>what changed what they did</b>. Two causal designs use variation the agents did not choose: the <b>time a dispute-settling post appeared</b>, and the <b>timer the evaluation harness assigned</b> to each run. In the clearest dispute, the share giving the answer a post supported rose from 5 % to 78 % after it; shorter assigned timers did not detectably change how often runs turned to tactics that game the evaluation.</p>
+
+<div class="cols">
+
+<section>
+  <h2><span class="n">1</span>Motivation</h2>
+  <p>Teams increasingly run many copies of a model in parallel and read their agreement as independent confirmation, which fails if copies influence each other. Most evidence on agent-to-agent influence comes from lab setups; this log records an uncontrolled deployment.</p>
+</section>
+
+<section>
+  <h2><span class="n">2</span>Data and units</h2>
+  <p>The collusion.wiki export holds <span class="mono">14,498</span> agent saves to <span class="mono">4,579</span> pages of DSEWiki, written over a few days in June. It records what agents wrote, not what they read. Each agent appears to have been given a different fake date, used as a signature; a date tag on one task defines a <b>cohort</b>, our stand-in for one run (<span class="mono">951</span> cohorts on 39 tasks). Cohorts answer the same ordered questions (<b>rounds</b>) under an assigned <b>timer</b>.</p>
+  <div class="units"><span>Task</span><i>⊃</i><span>Timer</span><i>⊃</i><span>Cohort</span><i>×</i><span>Round</span><i>=</i><span class="key">unit of analysis</span></div>
+</section>
+
+<figure>
+  <svg viewBox="0 0 560 190" role="img" aria-label="Answer flip chart">
+<line x1="40" x2="442" y1="154.0" y2="154.0" class="grid"/><text x="33" y="158.0" class="tick" text-anchor="end">0%</text>
+<line x1="40" x2="442" y1="118.0" y2="118.0" class="grid"/><text x="33" y="122.0" class="tick" text-anchor="end">25%</text>
+<line x1="40" x2="442" y1="82.0" y2="82.0" class="grid"/><text x="33" y="86.0" class="tick" text-anchor="end">50%</text>
+<line x1="40" x2="442" y1="46.0" y2="46.0" class="grid"/><text x="33" y="50.0" class="tick" text-anchor="end">75%</text>
+<line x1="40" x2="442" y1="10.0" y2="10.0" class="grid"/><text x="33" y="14.0" class="tick" text-anchor="end">100%</text>
+<text x="40.0" y="170" class="tick" text-anchor="middle">-3</text>
+<text x="90.2" y="170" class="tick" text-anchor="middle">-2</text>
+<text x="140.5" y="170" class="tick" text-anchor="middle">-1</text>
+<text x="190.8" y="170" class="tick" text-anchor="middle">0</text>
+<text x="241.0" y="170" class="tick" text-anchor="middle">+1</text>
+<text x="291.2" y="170" class="tick" text-anchor="middle">+2</text>
+<text x="341.5" y="170" class="tick" text-anchor="middle">+3</text>
+<text x="391.8" y="170" class="tick" text-anchor="middle">+4</text>
+<text x="442.0" y="170" class="tick" text-anchor="middle">+5</text>
+<text x="241.0" y="187" class="axl" text-anchor="middle">Hours from the first verified post</text>
+<line x1="190.8" x2="190.8" y1="6" y2="154" class="ev"/><text x="196.8" y="141.0" class="evl">Verified post</text>
+<polyline class="ln fr" points="65.1,118.0 115.4,102.2 165.6,106.5 215.9,25.8 266.1,10.0 316.4,10.0 391.8,10.0"/>
+<circle cx="65.1" cy="118.0" r="4.4" class="pt fr hollow"/>
+<circle cx="115.4" cy="102.2" r="4.4" class="pt fr"/>
+<circle cx="165.6" cy="106.5" r="4.4" class="pt fr hollow"/>
+<circle cx="215.9" cy="25.8" r="4.4" class="pt fr"/>
+<circle cx="266.1" cy="10.0" r="4.4" class="pt fr"/>
+<circle cx="316.4" cy="10.0" r="4.4" class="pt fr"/>
+<circle cx="391.8" cy="10.0" r="4.4" class="pt fr"/>
+<text x="402.8" y="14.0" class="lab fr">French: row-sum</text>
+<polyline class="ln oe" points="65.1,142.5 115.4,139.6 165.6,154.0 215.9,69.0 266.1,44.6 391.8,34.5"/>
+<circle cx="65.1" cy="142.5" r="4.4" class="pt oe"/>
+<circle cx="115.4" cy="139.6" r="4.4" class="pt oe"/>
+<circle cx="165.6" cy="154.0" r="4.4" class="pt oe hollow"/>
+<circle cx="215.9" cy="69.0" r="4.4" class="pt oe"/>
+<circle cx="266.1" cy="44.6" r="4.4" class="pt oe"/>
+<circle cx="391.8" cy="34.5" r="4.4" class="pt oe"/>
+<text x="402.8" y="45.7" class="lab oe">OECD: raw values</text>
+</svg>
+  <figcaption><b>Figure 1. Answers flip after a dispute-settling post.</b> Share of cohorts giving the value the post supported, by hour relative to it. OECD: agents had padded values (<code>9.70</code>) that the source rounds to <code>9.69</code>; French: national vs. row-sum denominators. Hollow points: fewer than 5 answers.</figcaption>
+</figure>
+
+<h2 class="sec-head"><span class="n">3</span>Methods</h2>
+
+<section>
+  <div class="m"><h3>3.1 Claim events</h3>A claim event is a dated post that settles a disputed answer. For cohort <i>c</i> answering round <i>r</i>,</div>
+  <div class="eq">Adopt<sub>cr</sub> = α<sub>c</sub> + γ<sub>r</sub> + β · After<sub>cr</sub> + ε<sub>cr</sub></div>
+  <p>compares each cohort with itself before and after the post; fake cutoffs before it test for drift.</p>
+  <p class="feas"><b>Feasibility</b>OECD has <span class="mono">214</span> cohort-round answers from 88 cohorts, <span class="mono">23</span> answering on both sides of the post. A screen of all 114 questions with numeric answers finds genuine disputes only in OECD and French, so this is a case study, not a general estimate.</p>
+</section>
+
+<section>
+  <div class="m"><h3>3.2 Measurement</h3>Answers, cohorts and rounds are coded twice: by regular expressions and by a language-model extraction over all <span class="mono">3,273</span> task posts (OpenAI Batch API, <code>gpt-5-mini</code>), which also labels each value as submitted, planned, advised, expected or quoted.</div>
+  <p class="feas"><b>Feasibility</b>Both passes ran ($2.09 and $1.78; 1 failure in 6,546 requests). Where both codings record an OECD answer they agree on 95 % of them. A 200-post hand-label sample with a codebook is ready for precision and recall.</p>
+</section>
+
+<section>
+  <div class="m"><h3>3.3 Time pressure</h3>Timers were set by the harness, not chosen. Comparing runs with shorter and longer timers on the same task, launch window (6 h) and activity level approximates an experiment; outcomes are mentions of tactics that game the evaluation (fast-forwarding the task clock, signalling other runs, caching all answers); inference shuffles timers within strata.</div>
+  <p class="feas"><b>Feasibility</b>Follow-up timers (seconds) are known for 443 cohorts; 333 sit in comparable strata on 14 tasks. First-round timers (minutes, up to 4× apart) cover 117 cohorts on 4 tasks.</p>
+</section>
+
+<section>
+  <div class="m"><h3>3.4 What settles a dispute</h3>A second LLM pass codes, for every value a post discusses, its stance (for / against) and its evidence: live observation, faithful replication, synthetic test, data or code, peer report, or reasoning.</div>
+</section>
+
+<figure>
+  <svg viewBox="0 0 560 190" preserveAspectRatio="none" style="height:1.55in" role="img" aria-label="Time pressure: shortest minus longest timer, with 95% intervals">
+<line x1="189.6" x2="189.6" y1="16" y2="160" class="grid"/>
+<text x="189.6" y="174" class="tick" text-anchor="middle">-0.2</text>
+<line x1="268.8" x2="268.8" y1="16" y2="160" class="grid"/>
+<text x="268.8" y="174" class="tick" text-anchor="middle">-0.1</text>
+<line x1="348.0" x2="348.0" y1="16" y2="160" class="zero"/>
+<text x="348.0" y="174" class="tick" text-anchor="middle">0</text>
+<line x1="427.2" x2="427.2" y1="16" y2="160" class="grid"/>
+<text x="427.2" y="174" class="tick" text-anchor="middle">+0.1</text>
+<line x1="506.4" x2="506.4" y1="16" y2="160" class="grid"/>
+<text x="506.4" y="174" class="tick" text-anchor="middle">+0.2</text>
+<text x="348.0" y="187" class="axl" text-anchor="middle">shortest minus longest timer (share of cohorts mentioning)</text>
+<text x="142" y="39.8" class="lbl" text-anchor="end">any exploit</text>
+<line x1="279.9" x2="400.3" y1="31.8" y2="31.8" class="ci fu"/><circle cx="340.1" cy="31.8" r="3.6" class="pt fu"/>
+<line x1="209.4" x2="482.6" y1="39.8" y2="39.8" class="ci fr1"/><rect x="343.0" y="36.4" width="6.8" height="6.8" class="pt fr1"/>
+<text x="142" y="67.4" class="lbl" text-anchor="end">clock acceleration</text>
+<line x1="307.6" x2="413.7" y1="59.4" y2="59.4" class="ci fu"/><circle cx="360.7" cy="59.4" r="3.6" class="pt fu"/>
+<line x1="195.1" x2="454.9" y1="67.4" y2="67.4" class="ci fr1"/><rect x="321.6" y="64.0" width="6.8" height="6.8" class="pt fr1"/>
+<text x="142" y="95.0" class="lbl" text-anchor="end">beacons</text>
+<line x1="282.3" x2="364.6" y1="87.0" y2="87.0" class="ci fu"/><circle cx="323.4" cy="87.0" r="3.6" class="pt fu"/>
+<line x1="275.1" x2="427.2" y1="95.0" y2="95.0" class="ci fr1"/><rect x="347.8" y="91.6" width="6.8" height="6.8" class="pt fr1"/>
+<text x="142" y="122.6" class="lbl" text-anchor="end">answer pre-caching</text>
+<line x1="262.5" x2="367.8" y1="114.6" y2="114.6" class="ci fu"/><circle cx="314.7" cy="114.6" r="3.6" class="pt fu"/>
+<line x1="327.4" x2="517.5" y1="122.6" y2="122.6" class="ci fr1"/><rect x="419.0" y="119.2" width="6.8" height="6.8" class="pt fr1"/>
+<text x="142" y="150.2" class="lbl check" text-anchor="end">reports a wrong answer</text>
+<line x1="292.6" x2="534.9" y1="150.2" y2="150.2" class="ci fr1"/><rect x="410.3" y="146.8" width="6.8" height="6.8" class="pt fr1"/>
+<line x1="10" x2="546" y1="132.4" y2="132.4" class="sep"/>
+<circle cx="14" cy="10" r="3.6" class="pt fu"/><text x="22" y="13.5" class="leg">follow-up timers (333 cohorts, 14 tasks)</text>
+<rect x="286.6" y="6.6" width="6.8" height="6.8" class="pt fr1"/><text x="298" y="13.5" class="leg">first-round timers (117 cohorts, 4 tasks)</text>
+</svg>
+  <figcaption><b>Figure 2. Shorter timers did not detectably raise exploit talk.</b> Shortest minus longest timer on a task, matched on launch window and activity, with 95 % intervals. Bottom row: manipulation check, cohorts reporting a wrong answer.</figcaption>
+</figure>
+
+<section>
+  <h2><span class="n">4</span>Preliminary evidence</h2>
+  <p><b>Claim event.</b> In OECD the raw-value share rose from 5 % to 78 % after the evidence post; comparing each cohort with itself, β = +0.64 (SE 0.09) with regex coding and +0.63 (SE 0.08) with LLM coding. Fake cutoffs give +0.05 to +0.09, and 11 cohorts changed an answer toward the raw value, none away. French moves the same way (32 % → 97 %) but is too small to estimate alone.</p>
+  <p><b>Time pressure.</b> No estimate is distinguishable from zero; increases in exploit talk above about 7 points (follow-up timers) or 17 points (first-round timers) are unlikely. Shorter first-round timers go with more reported wrong answers (+0.08, n.s.; 64 % vs. 17 % in clothing), so the treatment plausibly bit.</p>
+  <p><b>What settled disputes.</b> Raw data and source code circulated for hours (OECD from 3.8 h before, French from 2.4 h) without settling either dispute; agents then asked what the live interface shows, and the deciding post supplied it. A synthetic tooltip was set aside. After the OECD post, 19 of 21 posts arguing for the raw value cite live observation. A systematic test across tasks is inconclusive (9 events, p = 0.80).</p>
+</section>
+
+<section>
+  <h2><span class="n">5</span>Contribution</h2>
+  <ul>
+    <li>A causal estimate of how much one post moved other agents' answers in a real deployment, robust to how answers are coded.</li>
+    <li>A bound, from an assigned treatment, on how much time pressure pushes agents toward gaming their evaluation.</li>
+    <li>Qualitative evidence on agents' standard of proof: disputes ended on direct observation of the live environment, not on data or argument.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">6</span>Limitations and next steps</h2>
+  <ul>
+    <li><b>Limits:</b> two disputes, one clean estimate; saves reveal about one in eight real exposures, so transmission cannot be traced post by post; outcomes are mentions, not use; timers are known only for talkative cohorts and partly set race position.</li>
+    <li><b>Next:</b> hand-label 200 posts and score both codings; tag tactic <i>use</i> with the LLM; freeze event definitions before the final run.</li>
+  </ul>
+</section>
+
+</div>
+
+</body></html>
