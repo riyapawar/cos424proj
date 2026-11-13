@@ -102,8 +102,58 @@ def test_deletion_response_uses_pre_deletion_state():
     assert sw["sweep_id"].notna().all()
 
 
+def test_matched_did_recovers_known_effect():
+    import numpy as np
+    from dsewiki import causal
+    rng = np.random.default_rng(1)
+    n = 4000
+    df = pd.DataFrame({"cell": rng.choice(["a", "b", "c"], n), "treated": rng.random(n) < 0.1})
+    base = df["cell"].map({"a": 0.2, "b": 0.5, "c": 0.8})
+    df["pre"] = (rng.random(n) < base).astype(float)
+    df["post"] = (rng.random(n) < (base + 0.15 * df["treated"]).clip(0, 1)).astype(float)
+    df["grp"] = rng.integers(0, 300, n)
+    r = causal.matched_did(df, ["cell"], cluster="grp", n_boot=300)
+    assert r["n_treated"] == df["treated"].sum() and r["n_unmatched_treated"] == 0
+    assert r["ci_lo"] < 0.15 < r["ci_hi"] and abs(r["did"] - 0.15) < 0.08
+    # a treated unit alone in its cell is dropped, not matched
+    df.loc[len(df)] = {"cell": "z", "treated": True, "pre": 0.0, "post": 1.0, "grp": 0}
+    assert causal.matched_did(df, ["cell"], n_boot=50)["n_unmatched_treated"] == 1
+
+
+def test_deletion_model_finds_driver():
+    import numpy as np
+    from dsewiki import causal
+    rng = np.random.default_rng(2)
+    n = 3000
+    df = pd.DataFrame({"x": rng.normal(size=n), "noise": rng.normal(size=n), "sweep": rng.integers(0, 2, n)})
+    df["treated"] = rng.random(n) < 1 / (1 + np.exp(-(-2 + 1.0 * df["x"])))
+    tab, auc = causal.deletion_model(df, ["x", "noise"])
+    assert abs(tab.loc["x", "coef"] - 1.0) < 0.2 and abs(tab.loc["noise", "z"]) < 3 and auc > 0.7
+
+
+def test_sweep_panels_on_fixture():
+    from dsewiki import causal
+    ex = _export()
+    rev = preprocess.revision_features(ex.revisions)
+    ev = preprocess.event_features(ex.events)
+    sw = events.deletion_sweeps(ev)
+    s = sw.iloc[0]
+    p = causal.sweep_page_panel(rev, ev, s["start"], s["end"], site=None)
+    deleted = ev[(ev["event_class"] == "delete") & ev["ts"].between(s["start"], s["end"])]
+    alive_deleted = set(map(tuple, deleted[["site", "page"]].to_numpy())) & set(zip(p["site"], p["page"]))
+    assert p["treated"].sum() == len(alive_deleted)
+    assert (p["idle_min"] >= 0).all() and p["pre"].isin([0, 1]).all() and p["post"].isin([0, 1]).all()
+    e = causal.sweep_editor_panel(rev, ev, s["start"], s["end"])
+    assert (e["pre"] >= 1).all() and "(anon)" not in set(e["label"])
+    lag = causal.deletion_lag(rev, ev)
+    assert (lag["idle_h"] >= 0).all()
+    curves = causal.overlap_curves(rev, ev)
+    assert abs(curves["cum_share_saves"].iloc[-1] - 1) < 1e-9
+
+
 if __name__ == "__main__":
     for fn in (test_load_and_schema, test_features_and_pages, test_sweeps_and_phases, test_analysis,
-               test_order_tests, test_deletion_response_uses_pre_deletion_state):
+               test_order_tests, test_deletion_response_uses_pre_deletion_state,
+               test_matched_did_recovers_known_effect, test_deletion_model_finds_driver, test_sweep_panels_on_fixture):
         fn()
         print("ok", fn.__name__)

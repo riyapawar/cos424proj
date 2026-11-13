@@ -208,6 +208,54 @@ def awareness_plot(daily: pd.DataFrame, lo: str, hi: str):
     return fig
 
 
+def overlap_plot(curves: pd.DataFrame, lo: str, hi: str):
+    """Cumulative share of agent saves vs. moderator deletions over calendar time."""
+    c = curves[(curves.index >= pd.Timestamp(lo, tz="UTC")) & (curves.index <= pd.Timestamp(hi, tz="UTC"))]
+    fig, ax = plt.subplots(figsize=(10, 3.8))
+    ax.plot(c.index, c["cum_share_saves"], color=SERIES[0], lw=2, label="agent saves")
+    ax.plot(c.index, c["cum_share_deletions"], color=SERIES[7], lw=2, label="moderator deletions")
+    ax.set_ylim(0, 1.02)
+    ax.set_ylabel("cumulative share")
+    ax.set_title("When the agents wrote vs. when the moderator deleted")
+    ax.legend(loc="lower right")
+    _milestones(ax, which=("agents_notice", "agents_stop"))
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
+    fig.tight_layout()
+    return fig
+
+
+def matched_event_study_plot(es: pd.DataFrame, title: str):
+    """Treated vs. matched-control share of pages saved, by hour around a sweep."""
+    fig, ax = plt.subplots(figsize=(9, 3.8))
+    ax.plot(es["rel_h"], es["treated"], color=SERIES[7], lw=2, marker="o", ms=4, label="deleted pages")
+    ax.plot(es["rel_h"], es["control"], color=SERIES[0], lw=2, marker="o", ms=4, label="matched pages not deleted")
+    ax.axvline(-0.5, color=INK2, lw=1, ls="--")
+    ax.text(-0.45, 0.98, " sweep", transform=ax.get_xaxis_transform(), fontsize=8, color=INK2, va="top")
+    ax.set_ylim(0, 1.02)
+    ax.set_xlabel("hours relative to the sweep (negative: before it started; 0+: after it ended)")
+    ax.set_ylabel("share of pages saved that hour")
+    ax.set_title(title)
+    ax.legend(loc="upper right")
+    fig.tight_layout()
+    return fig
+
+
+def did_forest_plot(res: pd.DataFrame, label_col: str = "label",
+                    title: str = "Effect of deletion by sweep (main specification)"):
+    """Point estimates with 95 % CIs, one row per specification."""
+    r = res.iloc[::-1]
+    fig, ax = plt.subplots(figsize=(8, 0.45 * len(r) + 1.2))
+    y = range(len(r))
+    ax.errorbar(r["did"], list(y), xerr=[r["did"] - r["ci_lo"], r["ci_hi"] - r["did"]],
+                fmt="o", color=SERIES[0], ecolor=SERIES[0], capsize=3)
+    ax.axvline(0, color=INK2, lw=1)
+    ax.set_yticks(list(y)); ax.set_yticklabels(r[label_col])
+    ax.set_xlabel("effect of deletion on P(page saved again), matched DiD")
+    ax.set_title(title)
+    fig.tight_layout()
+    return fig
+
+
 def site_mix_plot(ct: pd.DataFrame):
     fig, ax = plt.subplots(figsize=(8, 3.6))
     bottom = None

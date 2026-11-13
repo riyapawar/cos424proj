@@ -18,6 +18,7 @@ src/dsewiki/              all implementation logic (imported by the notebook)
   preprocess.py           per-edit and per-page features (awareness keywords, ZZZ pages, lifetimes, resurrection)
   events.py               moderator timeline: deletion sweeps, documented milestones, phase labels, event windows
   analysis.py             before/after summaries, Kaplan–Meier page survival, agent response to deletions, pre/post tests
+  causal.py               Milestone 3 design: moderation/swarm overlap, deletion-targeting model, matched difference-in-differences
   plots.py                matplotlib helpers
 scripts/download_data.py  fetches full-wiki-logs.zip into data/raw/ and verifies checksums
 tests/                    synthetic fixture + smoke tests for the pipeline
