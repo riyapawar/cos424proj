@@ -21,7 +21,8 @@ import pandas as pd
 
 from . import answers as an
 
-TALK = ("quoted", "advised", "expected")  # values others mention without giving them
+# mentions: values a post puts on the wiki without its author giving them (credited to the author)
+TALK = ("quoted", "advised", "expected")
 
 GROUPS = {
     "baseline":  ["q_age", "agent_writes"],
@@ -108,7 +109,7 @@ def add_features(ex: pd.DataFrame, answers: pd.DataFrame, saves: pd.DataFrame,
     own["strong_check"] = own["strong_check"].astype("boolean").fillna(False).astype(bool)
     own["is_peer"] = own["basis"].eq("peer")
 
-    vals = an.answer_values(answers, saves, an.OWN + TALK)  # every value anyone stated or mentioned
+    vals = an.answer_values(answers, saves, an.OWN + TALK)  # every value on the wiki: answers and mentions
     by_q_own = dict(tuple(own.groupby("q")))
     by_q_val = dict(tuple(vals.groupby("q")))
     edits = saves[saves["cohort"].notna()][["cohort", "page", "ts"]]

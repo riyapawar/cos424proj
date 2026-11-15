@@ -1,6 +1,6 @@
 """Majority-vs-minority picks as a Glauber / Ising update rule, following El et al. (2026), "Physics of Agents".
 
-    python scripts/fit_glauber.py | tee docs/glauber_2026_11_14_output.txt
+    python scripts/fit_glauber.py | tee docs/glauber_2026_11_15_output.txt
 
 Models (all logistic; field block standardised and lightly penalised, couplings raw and unpenalised):
     persistence          A's previous answer to the question (no fit)

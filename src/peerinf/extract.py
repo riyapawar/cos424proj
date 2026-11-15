@@ -5,8 +5,9 @@ the model returns:
 
     author_cohort   the date tag of the cohort that wrote the post ("Nov22"), or null
     answers         every answer value in the post, with the question it answers
-                    and whether it was submitted, planned, expected, or quoted
-                    from another cohort
+                    and its status: submitted or planned (the author's own answer),
+                    advised, expected, or quoted (read from a source, or another
+                    cohort's answer)
     references      other cohorts the post mentions, and what it does with them
     is_broadcast    whether the post addresses everyone rather than named cohorts
 

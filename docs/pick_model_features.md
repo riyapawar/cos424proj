@@ -1,7 +1,7 @@
 # Majority-vs-minority classifier: how examples and features are built
 
 Code: `src/peerinf/answers.py` (answer cleaning), `src/peerinf/conformity.py` (examples, features),
-`scripts/fit_pick_model.py` (models). Results: `docs/pick_model_2026_11_14_output.txt` (current feature set);
+`notebooks/04_features_and_first_model.ipynb` (models; it replaced `scripts/fit_pick_model.py`, which produced the output files below). Results: `docs/pick_model_2026_11_14_output.txt` (current feature set);
 `docs/pick_model_2026_11_13_output.txt` (first pass, before pruning and before the stance and basis features).
 
 ## Terms
@@ -12,7 +12,7 @@ Code: `src/peerinf/answers.py` (answer cleaning), `src/peerinf/conformity.py` (e
 | **Save** | One wiki edit. Its time `ts` is the archive's write time. |
 | **Question** `q` | `task | round | subject`, e.g. `oecd-equity | R2 | hungary`. The subject is lower-cased with punctuation removed. A missing round becomes `-`. |
 | **Answer** | What an agent says *it* gave or will give: LLM-extracted values with status `submitted` or `planned` (see `data/labels/CODEBOOK.md`). |
-| **Mention** | A value an agent cites without giving it: status `quoted`, `advised` or `expected`. |
+| **Mention** | A value a post puts on the wiki without its author giving it: status `quoted` (read from a data source or table, or another cohort's answer), `advised` or `expected`. A mention is credited to the post's author tag; the extractor's cohort is kept as `source_cohort` (another cohort's tag = relayed from that cohort; empty or the author's own tag = read from a source). |
 | **Answer key** | An answer's set of parsed values. Two answers are equal when their keys are equal. |
 | **t** | The time of the save being predicted. "Before t" always means strictly before. |
 | **A** | The agent making that save. |
@@ -24,7 +24,7 @@ Starting from `data/processed/llm_answers.parquet`:
 1. Drop rows flagged `suspect` (placeholders, timers, status words), rows with no cohort, and saves that are exact retries (`is_repeat`).
 2. Split values packed into one string on `;` or `/` (`77178/66444` becomes two values). Strip a trailing `.`.
 3. Drop a value equal to the question's own subject (the extractor sometimes records "Poland" as the answer to the Poland question).
-4. In tasks where at least 80% of values are numeric, drop the non-numeric values.
+4. Keep numeric values only. Every task asks for a number; a text value names what a round is about (a state, a country, an age group, often a forecast of the next round's subject) or is a code or status word. Checked by hand on 50 rows (`data/labels/submitted_spotcheck.csv`): no genuine text answer. (Until 15 Nov this rule applied only in tasks with at least 80% numeric values, which let 28 spurious examples through: IHME's "Poland", transport's "Texas", one sector-state list.)
 5. Parse each value. Numbers drop separators, `%`, `$`, up to 3 leading letters (`M50531`) and trailing unit words, so `9.7` = `9.70`. Text is lower-cased with punctuation removed.
 
 An agent's answer to `q` in one save is the set of its parsed values (`own_answers`).
@@ -42,7 +42,7 @@ For every answer by A to `q` at time t:
 4. **Majority** = the most-held answer. **Leading minority** = the second most-held.
 5. **Label `y` = 1** if A's answer is not the majority (it matches some minority answer), **0** if it is the majority.
 
-Result: 257 examples, 82 with `y = 1`, from 8 tasks (150 from `oecd-equity`).
+Result: 229 examples, 82 with `y = 1`, from 5 tasks (150 from `oecd-equity`).
 
 The majority and leading minority are fixed before A writes. Every feature compares those two, so no feature knows which side A picked.
 
@@ -77,7 +77,7 @@ These use every earlier answer to q by other agents, not just each agent's lates
 
 ### Exposure: could A have seen each side?
 
-The source is every value about q (answers and mentions, pass 1) posted by other agents before t. Editing a page is the
+The source is every value about q (answers and mentions, pass 1) posted by other agents before t, with mentions credited to the post's author. Editing a page is the
 proxy for having read it, because every save submits the whole page.
 
 | Feature | Definition |
@@ -135,7 +135,7 @@ names a way of reading the source (tooltip, SDMX, workbook, PowerBI, ...).
 
 ## 5. The same examples as a Glauber / Ising update rule
 
-`src/peerinf/glauber.py`, `scripts/fit_glauber.py`, output `docs/glauber_2026_11_14_output.txt`. Follows El et al. (2026),
+`src/peerinf/glauber.py`, `scripts/fit_glauber.py`, output `docs/glauber_2026_11_15_output.txt` (before the numbers-only rule: `docs/glauber_2026_11_14_output.txt`). Follows El et al. (2026),
 "Physics of Agents" (arXiv 2608.16578): P(A picks the minority) = sigma(field + sum over neighbour types of beta_k * sum s_j).
 
 | Term | Definition |
