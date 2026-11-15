@@ -19,7 +19,7 @@ from collections import Counter
 import numpy as np
 import pandas as pd
 
-from . import switch as sw
+from . import answers as an
 
 TALK = ("quoted", "advised", "expected")  # values others mention without giving them
 
@@ -38,7 +38,7 @@ FEATURES = [f for g in GROUPS.values() for f in g]
 
 
 def _key(values) -> tuple:
-    return tuple(sorted({repr(sw.parse_value(v)) for v in values}))
+    return tuple(sorted({repr(an.parse_value(v)) for v in values}))
 
 
 def _round_num(r: str) -> float:
@@ -48,7 +48,7 @@ def _round_num(r: str) -> float:
 
 def examples(answers: pd.DataFrame, saves: pd.DataFrame) -> pd.DataFrame:
     """The labelled examples, without features."""
-    a = sw.own_answers(answers, saves)
+    a = an.own_answers(answers, saves)
     a["key"] = a["values"].map(_key)
     rows, n_tie, n_new = [], 0, 0
     for q, g in a.groupby("q", sort=False):
@@ -85,7 +85,7 @@ def _value_rows(df: pd.DataFrame, saves: pd.DataFrame, author: pd.Series | None 
         d["cohort"] = d["rev_id"].map(author)
     d["value_clean"] = d["value_clean"].astype(str).str.split(r"[;/]")
     d = d.explode("value_clean")
-    d["parsed"] = d["value_clean"].str.strip().str.rstrip(".").map(lambda v: repr(sw.parse_value(v)))
+    d["parsed"] = d["value_clean"].str.strip().str.rstrip(".").map(lambda v: repr(an.parse_value(v)))
     return d[["rev_id", "ts", "task", "cohort", "parsed"]]
 
 
@@ -98,7 +98,7 @@ def add_features(ex: pd.DataFrame, answers: pd.DataFrame, saves: pd.DataFrame,
     Talk and rejection features match values within the task (not the question), because
     the stance pass labels rounds and subjects differently from pass 1.
     """
-    own = sw.own_answers(answers, saves)
+    own = an.own_answers(answers, saves)
     own["key"] = own["values"].map(_key)
     if basis is not None:
         bb = basis[["rev_id", "cohort", "q", "basis", "strong_check"]].drop_duplicates(["rev_id", "cohort", "q"])
@@ -108,7 +108,7 @@ def add_features(ex: pd.DataFrame, answers: pd.DataFrame, saves: pd.DataFrame,
     own["strong_check"] = own["strong_check"].astype("boolean").fillna(False).astype(bool)
     own["is_peer"] = own["basis"].eq("peer")
 
-    vals = sw.answer_values(answers, saves, sw.OWN + TALK)  # every value anyone stated or mentioned
+    vals = an.answer_values(answers, saves, an.OWN + TALK)  # every value anyone stated or mentioned
     by_q_own = dict(tuple(own.groupby("q")))
     by_q_val = dict(tuple(vals.groupby("q")))
     edits = saves[saves["cohort"].notna()][["cohort", "page", "ts"]]

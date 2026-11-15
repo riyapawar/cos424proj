@@ -87,33 +87,7 @@ def test_label_sample_and_score():
     assert sc["answers matched"] == 2 and sc["extra answers"] == 1 and sc["missed answers"] == 0
 
 
-def test_llm_panel_matches_regex_panel():
-    """Fed answers equivalent to the regex statements, the LLM panel must equal the regex panel."""
-    from peerinf import claims
-    s = _saves()
-    T = pd.Timestamp("2026-06-20 12:00", tz="UTC")
-    ev = claims.ClaimEvent(name="toy", task="toy-equity", kind="value", trigger_ts=T, trigger="planted",
-                           old_label="padded", new_label="raw",
-                           spec={"R1": (r"9\.70?\b", r"9\.69"), "R2": (r"9\.90?\b", r"9\.91")})
-    rx = claims.answer_panel(s, ev)
-    st = claims.statements(s, ev)
-    val = {("R1", "old"): "9.70", ("R1", "new"): "9.69", ("R2", "old"): "9.90", ("R2", "new"): "9.91"}
-    rid = s.set_index(["ts", "label"])["rev_id"]
-    answers = pd.DataFrame({"rev_id": [rid[(t, l)] for t, l in zip(st["ts"], st["label"])],
-                            "value_clean": [val[(r, k)] for r, k in zip(st["rd"], st["kind"])],
-                            "status": "submitted", "cohort": list(st["cohort"])})
-    posts = pd.DataFrame({"rev_id": s["rev_id"], "author_cohort": s["cohort"]})
-    lm = claims.answer_panel_llm(s, ev, answers, posts)
-    key = ["cohort", "rd", "kind", "post"]
-    assert rx[key].sort_values(key).reset_index(drop=True).equals(lm[key].sort_values(key).reset_index(drop=True))
-    cmp = claims.compare_panels(rx, lm)
-    assert cmp["in both"] == len(rx) and cmp["same answer where both (share)"] == 1.0
-    # quoted answers must not enter the panel
-    assert claims.answer_panel_llm(s, ev, answers.assign(status="quoted"), posts).empty
-
-
 if __name__ == "__main__":
-    for fn in (test_requests_shape, test_parse_results_and_cost, test_label_sample_and_score,
-               test_llm_panel_matches_regex_panel):
+    for fn in (test_requests_shape, test_parse_results_and_cost, test_label_sample_and_score):
         fn()
         print("ok", fn.__name__)

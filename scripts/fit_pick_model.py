@@ -23,8 +23,10 @@ from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from peerinf import conformity as cf, switch as sw  # noqa: E402
-from peerinf.claims import EVENTS  # noqa: E402
+from peerinf import conformity as cf, answers as an  # noqa: E402
+
+# The post that settled the OECD rounding dispute (claim-events-final: claims.EVENTS["oecd"])
+OECD_TRIGGER = pd.Timestamp("2026-06-20 04:56:50", tz="UTC")
 
 warnings.filterwarnings("ignore", category=UserWarning)
 RNG = np.random.default_rng(424)
@@ -56,7 +58,7 @@ def scores(y, p):
 
 
 def main() -> None:
-    saves = sw.load_saves(ROOT / "data/raw", ROOT / "data/processed/saves.parquet")
+    saves = an.load_saves(ROOT / "data/raw", ROOT / "data/processed/saves.parquet")
     answers = pd.read_parquet(ROOT / "data/processed/llm_answers.parquet")
     stance = pd.read_parquet(ROOT / "data/processed/llm_stance_claims.parquet")
     basis = pd.read_parquet(ROOT / "data/processed/llm_basis_answers.parquet")
@@ -142,7 +144,7 @@ def main() -> None:
     print("\n" + "=" * 78)
     print("CONFOUND CHECK: on OECD equity, is momentum just 'this answer came after the trigger post'?")
     o = ex[oecd].copy()
-    trig = EVENTS["oecd"].trigger_ts
+    trig = OECD_TRIGGER
     o["post"] = (o["ts"] >= trig).astype(float)
     o["since_trig"] = (o["ts"] - trig).dt.total_seconds() / 3600
     base = cf.GROUPS["baseline"]

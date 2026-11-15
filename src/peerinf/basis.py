@@ -1,6 +1,6 @@
 """Pass 3, "basis": why did an agent give the answer it gave?
 
-For every own answer found by pass 1 (``switch.own_answers``), the model records
+For every own answer found by pass 1 (``answers.own_answers``), the model records
 what the post says the answer is based on and whom or what it relied on, with an
 exact supporting quote. Design: docs/llm_basis_pass_design.md.
 

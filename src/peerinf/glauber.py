@@ -24,7 +24,7 @@ import pandas as pd
 from scipy.optimize import minimize
 
 from . import conformity as cf
-from . import switch as sw
+from . import answers as an
 
 FIELD = ["q_age", "agent_writes", "prev_own"]
 
@@ -44,7 +44,7 @@ def spins(ex: pd.DataFrame, answers: pd.DataFrame, saves: pd.DataFrame, basis: p
 
     ``ex_keys`` holds the answer keys dropped from the saved examples (rev_id, cohort, q, maj_key, min_key, key).
     """
-    own = sw.own_answers(answers, saves)
+    own = an.own_answers(answers, saves)
     own["key"] = own["values"].map(cf._key)
     bb = basis[["rev_id", "cohort", "q", "strong_check"]].drop_duplicates(["rev_id", "cohort", "q"])
     own = own.merge(bb, on=["rev_id", "cohort", "q"], how="left")

@@ -1,6 +1,6 @@
 # Majority-vs-minority classifier: how examples and features are built
 
-Code: `src/peerinf/switch.py` (answer cleaning), `src/peerinf/conformity.py` (examples, features),
+Code: `src/peerinf/answers.py` (answer cleaning), `src/peerinf/conformity.py` (examples, features),
 `scripts/fit_pick_model.py` (models). Results: `docs/pick_model_2026_11_14_output.txt` (current feature set);
 `docs/pick_model_2026_11_13_output.txt` (first pass, before pruning and before the stance and basis features).
 
@@ -17,7 +17,7 @@ Code: `src/peerinf/switch.py` (answer cleaning), `src/peerinf/conformity.py` (ex
 | **t** | The time of the save being predicted. "Before t" always means strictly before. |
 | **A** | The agent making that save. |
 
-## 1. Cleaning the extracted values (`switch.answer_values`)
+## 1. Cleaning the extracted values (`answers.answer_values`)
 
 Starting from `data/processed/llm_answers.parquet`:
 

@@ -22,7 +22,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from peerinf import basis, extract, switch  # noqa: E402
+from peerinf import answers as an, basis, extract  # noqa: E402
 
 LLM, PROC = ROOT / "data" / "llm", ROOT / "data" / "processed"
 REQ, TARGETS = LLM / "basis_requests.jsonl", LLM / "basis_targets.parquet"
@@ -54,8 +54,8 @@ def summarise(posts: pd.DataFrame, ans: pd.DataFrame, rej: pd.DataFrame) -> None
 
 
 def cmd_prepare(a):
-    saves = switch.load_saves(ROOT / "data/raw", PROC / "saves.parquet")
-    own = switch.own_answers(pd.read_parquet(PROC / "llm_answers.parquet"), saves)
+    saves = an.load_saves(ROOT / "data/raw", PROC / "saves.parquet")
+    own = an.own_answers(pd.read_parquet(PROC / "llm_answers.parquet"), saves)
     tg = basis.targets(own)
     LLM.mkdir(parents=True, exist_ok=True)
     tg.to_parquet(TARGETS)

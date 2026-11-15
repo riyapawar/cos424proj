@@ -26,7 +26,7 @@ or what did it rely on?** It must quote the words that justify each label.
 ## 2. Unit and scope
 
 - **One request per post that contains an own answer.** That is 1,141 posts with 1,885 answers, built by
-  `switch.own_answers`. All own answers are needed, not just the 202 example posts, because the new
+  `answers.own_answers`. All own answers are needed, not just the 202 example posts, because the new
   features describe *other* agents' answers before t (section 6).
 - **Targeted, not open extraction.** The user message lists the answers to explain (round, subject,
   value), taken from pass 1. The model labels only those answers. This keeps pass 3 aligned row for row

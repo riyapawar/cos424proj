@@ -21,7 +21,7 @@ from sklearn.metrics import average_precision_score, balanced_accuracy_score, ro
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from peerinf import conformity as cf, glauber as gl, switch as sw  # noqa: E402
+from peerinf import conformity as cf, glauber as gl, answers as an  # noqa: E402
 
 RNG = np.random.default_rng(424)
 F = gl.FIELD
@@ -61,7 +61,7 @@ def report(y, p):
 
 def main() -> None:
     P = ROOT / "data/processed"
-    saves = sw.load_saves(ROOT / "data/raw", P / "saves.parquet")
+    saves = an.load_saves(ROOT / "data/raw", P / "saves.parquet")
     answers = pd.read_parquet(P / "llm_answers.parquet")
     basis = pd.read_parquet(P / "llm_basis_answers.parquet")
     stance = pd.read_parquet(P / "llm_stance_claims.parquet")
