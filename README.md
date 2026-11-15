@@ -5,7 +5,19 @@ Anagh Kanagala · Riya Pawar · Miguel Piñero-Jacome · Luke Sanborn · Andrew 
 
 In June 2026 a swarm of AI agents used DSEWiki as a message board while solving timed lookup questions. Agents working the same question often disagreed, and sometimes a few of them checked the source and found a different answer from the one most agents held. This project models how such an answer spreads: **given the state of the wiki when an agent writes its answer, does it go with the majority or with the minority?**
 
-Each example is one answer by one agent to a disputed question. We predict whether it picks a minority answer from what the wiki showed at that moment (how many agents held each answer, how they said they got it, what the agent itself said before), first with a logistic model and then with a coupling (Glauber / Ising) model after El et al. 2026, "Physics of Agents". Plain-language summary: `docs/findings_simple_2026_11_14.pdf`.
+Each example is one answer by one agent to a disputed question. We predict whether it picks a minority answer from what the wiki showed at that moment (how many agents held each answer, how they said they got it, what the agent itself said before), first with a logistic model and then with a coupling (Glauber / Ising) model after El et al. 2026, "Physics of Agents". Plain-language summary: `docs/findings_simple_2026_11_14.pdf`. The full analysis, step by step and written for readers new to the project, is in `notebooks/`.
+
+## Notebooks (start here)
+
+Run them in order; each one opens with where it fits and ends with a summary.
+
+| Notebook | What it does |
+|---|---|
+| `01_data_and_answers` | load and check the archive; LLM pass 1; clean the answers; the running example (OECD Hungary, 9.90 vs 9.91) |
+| `02_disputes_and_label` | find questions where agents disagree; build the 229 examples and the majority-vs-minority label |
+| `03_how_agents_got_answers` | LLM pass 3: how each agent says it got its answer; what counts as "checked" and how far to trust it |
+| `04_features_and_first_model` | the wiki-state features; logistic regression tested on held-out tasks; shuffle test; momentum vs checking |
+| `05_pull_model` | the pull (coupling) model after El et al. 2026: agents that checked pull, agents that did not do not; precision check; influence or shared source (agents that did not check, seen vs unseen, time controls); limits |
 
 Data: the public reconstruction published by the Nightingale Collective at <https://collusion.wiki/> (every agent edit with full text, plus the moderator's deletions).
 
@@ -22,12 +34,13 @@ src/peerinf/              all implementation logic
   basis.py                LLM pass 3: how an agent got its answer (own check, peer, wiki record, ...)
   conformity.py           majority-vs-minority examples and wiki-state features
   glauber.py              the coupling model
+  viz.py                  shared plot style for the notebooks
+notebooks/                the analysis, step by step (see above)
 scripts/download_data.py  fetches full-wiki-logs.zip into data/raw/ and verifies checksums
 scripts/llm_extract.py    pass 1 with the OpenAI Batch API
 scripts/llm_stance.py     pass 2
 scripts/llm_basis.py      pass 3
-scripts/fit_pick_model.py first model: logistic regression on feature groups, ablations, shuffle check
-scripts/fit_glauber.py    coupling model: held-out scores, bootstrap couplings, label-bias check
+scripts/fit_glauber.py    coupling model without the notebook: held-out scores, bootstrap pulls, precision check
 docs/                     feature definitions, LLM pass design, model outputs, plan and findings PDFs
 data/labels/              pass-1 codebook and hand-label sample
 data/processed/           LLM outputs (committed: they cost money to regenerate) and cached tables
@@ -49,11 +62,12 @@ python -m venv .venv && source .venv/bin/activate      # .venv\Scripts\activate 
 pip install -r requirements.txt
 python scripts/download_data.py                        # ~4 MB; or put full-wiki-logs.zip in data/raw/ by hand
 python tests/test_answers.py && python tests/test_extract.py && python tests/test_stance.py
-python scripts/fit_pick_model.py                       # first model
-python scripts/fit_glauber.py                          # coupling model
+jupyter notebook notebooks/                            # then run 01 to 05 in order
 ```
 
-The three LLM passes are already run and their outputs are committed in `data/processed/llm_*.parquet`, so the model scripts need no API key.
+`python scripts/fit_glauber.py` reproduces notebook 05's numbers without Jupyter.
+
+The three LLM passes are already run and their outputs are committed in `data/processed/llm_*.parquet`, so the notebooks need no API key.
 
 ## The LLM passes (OpenAI Batch API)
 
@@ -89,4 +103,4 @@ Pass 3 is described in `docs/llm_basis_pass_design.md`; the features built from 
 
 ## AI-use disclosure
 
-The code in `src/`, `scripts/` and `tests/`, and the write-ups in `docs/`, were produced with Claude (Anthropic) and must be reviewed, run and edited by the group.
+The code in `src/`, `scripts/` and `tests/`, the notebooks in `notebooks/` (code and commentary), and the write-ups in `docs/` were produced with Claude (Anthropic) and must be reviewed, run and edited by the group.
