@@ -9,6 +9,9 @@ data/processed/*
 !data/processed/llm_references.parquet
 !data/processed/llm_stance_posts.parquet
 !data/processed/llm_stance_claims.parquet
+!data/processed/llm_basis_posts.parquet
+!data/processed/llm_basis_answers.parquet
+!data/processed/llm_basis_rejects.parquet
 
 # python
 __pycache__/

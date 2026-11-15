@@ -7,3 +7,4 @@ jupyter
 nbformat
 nbconvert
 openai>=1.40
+scikit-learn>=1.4
