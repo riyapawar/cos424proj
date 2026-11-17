@@ -1,0 +1,32 @@
+{
+  "nonretry_task_posts": 3273,
+  "tasks": 39,
+  "value_posts": 1327,
+  "posts_only_previously_seen_question_values": 895,
+  "posts_only_previously_seen_task_values": 1132,
+  "posts_sharing_12_token_phrase_with_prior_other_author": 262,
+  "shared_phrase_new_to_page_posts": 144,
+  "shared_phrase_new_to_page_single_signature_posts": 111,
+  "strong_check_posts": 132,
+  "strong_check_posts_sharing_phrase": 36,
+  "for_claims": 1527,
+  "for_claims_repeated_value": 1004,
+  "for_claims_repeated_value_new_evidence_type": 221,
+  "for_claims_repeated_value_repeated_evidence_type": 783,
+  "phrase_difference": {
+    "tasks": 19,
+    "mean": 0.0454169016577382,
+    "bootstrap_95_interval": [
+      0.019838823312289113,
+      0.06932274311946177
+    ]
+  },
+  "check_difference": {
+    "tasks": 19,
+    "mean": 0.01670535912414753,
+    "bootstrap_95_interval": [
+      -0.026041810422300048,
+      0.07884909792537326
+    ]
+  }
+}

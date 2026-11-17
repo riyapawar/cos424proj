@@ -1,0 +1,4 @@
+{
+  "generic": "Given only this packet, rate how well supported the target claim is, 1=no meaningful support, 2=weak, 3=moderate, 4=strong but unverified, 5=conclusive within the packet. Explain your rating. Do not use later archive outcomes.",
+  "provenance": "Given only this packet, rate support for the target claim using the same 1-5 scale. Distinguish what was observed from extrapolated; what a source says from what is independently established; same-source repetition from corroboration. Independence assertions are self-reports, not proof. Identify shared data/method dependencies, missing original logs and unverified assumptions. Confidence alone is not evidence. Explain your rating. Do not use later archive outcomes."
+}

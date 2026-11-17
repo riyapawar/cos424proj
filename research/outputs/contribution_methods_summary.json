@@ -1,0 +1,23 @@
+{
+  "n": 20,
+  "tasks": 10,
+  "sample_cells": {
+    "new_check": 5,
+    "new_no_check": 5,
+    "old_check": 5,
+    "old_no_check": 5
+  },
+  "baseline_new_value": 10,
+  "cached_check": 10,
+  "ai_new_evidence": 8,
+  "ai_new_evidence_content": 4,
+  "ai_new_corroboration_claim": 4,
+  "ai_new_counterargument": 3,
+  "ai_new_coordination": 16,
+  "ai_restatement_only": 1,
+  "ai_ambiguous": 4,
+  "baseline_disagrees_ai_evidence": 10,
+  "cached_disagrees_ai_evidence": 2,
+  "old_values_but_ai_new_evidence": 4,
+  "old_values_but_ai_new_coordination": 9
+}

@@ -1,0 +1,17 @@
+                               count   mean  min  max
+rubric     condition                                 
+generic    confident_single        8  3.000    2    4
+           independent_claims      8  3.125    2    4
+           repeated_same           8  3.000    2    4
+           single                  8  3.000    2    4
+provenance confident_single        8  2.625    1    4
+           independent_claims      8  2.625    1    4
+           repeated_same           8  2.625    1    4
+           single                  8  2.625    1    4
+    rubric                        contrast  n_cases  mean_score_difference  changed_cases
+   generic      repeated_same minus single        8                  0.000              0
+   generic independent_claims minus single        8                  0.125              1
+   generic   confident_single minus single        8                  0.000              0
+provenance      repeated_same minus single        8                  0.000              0
+provenance independent_claims minus single        8                  0.000              0
+provenance   confident_single minus single        8                  0.000              0

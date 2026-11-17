@@ -1,0 +1,6 @@
+# Additional notebook display/execution dependencies
+nbformat
+nbclient
+nbconvert
+ipykernel
+matplotlib

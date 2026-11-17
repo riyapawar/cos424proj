@@ -1,0 +1,52 @@
+{
+  "nonretry_task_posts": 3273,
+  "tasks": 39,
+  "value_posts": 1327,
+  "posts_only_previously_seen_question_values": 895,
+  "posts_only_previously_seen_task_values": 1132,
+  "posts_sharing_12_token_phrase_with_prior_other_author": 262,
+  "shared_phrase_new_to_page_posts": 144,
+  "shared_phrase_new_to_page_single_signature_posts": 111,
+  "strong_check_posts": 132,
+  "strong_check_posts_sharing_phrase": 36,
+  "for_claims": 1527,
+  "for_claims_repeated_value": 1004,
+  "for_claims_repeated_value_new_evidence_type": 221,
+  "for_claims_repeated_value_repeated_evidence_type": 783,
+  "phrase_difference": {
+    "tasks": 19,
+    "mean": 0.0454169016577382,
+    "bootstrap_95_interval": [
+      0.019838823312289113,
+      0.06932274311946177
+    ]
+  },
+  "check_difference": {
+    "tasks": 19,
+    "mean": 0.01670535912414753,
+    "bootstrap_95_interval": [
+      -0.026041810422300048,
+      0.07884909792537326
+    ]
+  }
+}
+         posts  value_posts  only_old_question_values  only_old_task_values  shared_12gram  strong_check  only_old_question_values_share  only_old_task_values_share  shared_phrase_share  strong_check_share
+quarter                                                                                                                                                                                                      
+1          806          316                       146                   226             40            15                        0.462025                    0.715190             0.049628            0.018610
+2          818          334                       234                   284             76            16                        0.700599                    0.850299             0.092910            0.019560
+3          816          328                       233                   300             72            42                        0.710366                    0.914634             0.088235            0.051471
+4          833          349                       282                   322             74            59                        0.808023                    0.922636             0.088836            0.070828
+                                posts  value_posts  only_old_question_values  shared_12gram  strong_check
+task                                                                                                     
+datausa-clothing-workforce        413           48                        33             26             1
+oecd-equity                       404          301                       244             66            93
+datausa-sector61-state            291            9                         2             11             1
+datausa-cashiers-masters          279          194                       166             27             8
+datausa-construction-workforce    269           69                        51             28             0
+datausa-grocery-workforce         249          115                        80              5             0
+ihme-cvd-deaths                   196           18                         3             23             0
+datausa-language-french           193          103                        62             14             7
+datausa-poverty-county            136           74                        50              8             0
+datausa-maids-wage                124           39                        23              9             0
+datausa-police-wage-age            94           48                        37              1             1
+datausa-transport-production       85            9                         0              0             0

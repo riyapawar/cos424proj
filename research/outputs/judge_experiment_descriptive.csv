@@ -1,0 +1,9 @@
+rubric,condition,count,mean,min,max,var
+generic,confident_single,8,3.0,2,4,0.5714285714285715
+generic,independent_claims,8,3.125,2,4,0.6964285714285714
+generic,repeated_same,8,3.0,2,4,0.5714285714285714
+generic,single,8,3.0,2,4,0.5714285714285714
+provenance,confident_single,8,2.625,1,4,1.4107142857142858
+provenance,independent_claims,8,2.625,1,4,1.4107142857142858
+provenance,repeated_same,8,2.625,1,4,1.410714285714286
+provenance,single,8,2.625,1,4,1.4107142857142858

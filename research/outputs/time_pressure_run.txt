@@ -1,0 +1,26 @@
+{
+  "total_saves": 14498,
+  "task_posts_with_cohort_nonrepeat": 3284,
+  "task_cohorts": 951,
+  "tasks": 39,
+  "explicit_duration_mentions": 730,
+  "posts_with_explicit_duration": 642,
+  "short_duration_posts": 523,
+  "short_duration_task_cohorts": 369,
+  "short_duration_posts_with_other_tag": 160,
+  "mode_ties_excluded": {
+    "all_mentions": 9,
+    "no_other_tag": 7
+  },
+  "main_retained_task_cohorts": 241,
+  "main_tasks": 10,
+  "posts_with_clock_time": 2801,
+  "posts_with_deadline_clock": 685,
+  "posts_with_explicit_now_task_clock": 8
+}
+      source    window      fe  length_adjust           outcome   n  tasks  strata  cohort_tags  beta_per_doubling    ci_low  ci_high        p  primary_four_outcome_holm_p
+all_mentions all_posts stratum          False      help_request 228     10      15          180           0.010855 -0.056742 0.078452 0.752957                     1.000000
+all_mentions all_posts stratum          False       uncertainty 228     10      15          180           0.030456 -0.012056 0.072969 0.160277                     0.480832
+all_mentions all_posts stratum          False evidence_language 228     10      15          180           0.021824  0.003745 0.039904 0.017984                     0.071935
+all_mentions all_posts stratum          False     answer_report 228     10      15          180           0.007441 -0.048786 0.063668 0.795343                     1.000000
+all_mentions all_posts stratum          False         log_posts 228     10      15          180           0.028767 -0.069996 0.127531 0.568075                          NaN

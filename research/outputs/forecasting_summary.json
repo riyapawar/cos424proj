@@ -1,0 +1,75 @@
+{
+  "snapshot": "732ca65",
+  "tasks_screened": [
+    "datausa-grocery-workforce",
+    "datausa-language-french",
+    "datausa-construction-workforce",
+    "datausa-transport-production",
+    "datausa-sector61-state",
+    "oecd-equity",
+    "datausa-cashiers-masters"
+  ],
+  "eligible_posts": 1780,
+  "statements": 1282,
+  "forecast_statements": 636,
+  "observation_statements": 646,
+  "conflicting_observation_groups_excluded": 0,
+  "matched_groups": 163,
+  "matched_tasks": 5,
+  "first_forecast_agreement": 1.0,
+  "last_forecast_agreement": 1.0,
+  "by_task": [
+    {
+      "task": "datausa-cashiers-masters",
+      "size": 52,
+      "sum": 52,
+      "mean": 1.0
+    },
+    {
+      "task": "datausa-construction-workforce",
+      "size": 40,
+      "sum": 40,
+      "mean": 1.0
+    },
+    {
+      "task": "datausa-grocery-workforce",
+      "size": 18,
+      "sum": 18,
+      "mean": 1.0
+    },
+    {
+      "task": "datausa-language-french",
+      "size": 6,
+      "sum": 6,
+      "mean": 1.0
+    },
+    {
+      "task": "oecd-equity",
+      "size": 47,
+      "sum": 47,
+      "mean": 1.0
+    }
+  ],
+  "by_peer_cue": [
+    {
+      "peer_cue": false,
+      "size": 151,
+      "sum": 151,
+      "mean": 1.0
+    },
+    {
+      "peer_cue": true,
+      "size": 12,
+      "sum": 12,
+      "mean": 1.0
+    }
+  ],
+  "forecast_groups": 487,
+  "forecast_groups_round5plus": 89,
+  "matched_groups_round5plus": 0,
+  "forecast_groups_with_prior_same_subject_report": 354,
+  "matched_distinct_task_rounds": 13,
+  "matched_unique_cohort_tasks": 116,
+  "strict_observation_matches": 158,
+  "strict_observation_agreement": 1.0
+}

@@ -1,0 +1,258 @@
+[
+  {
+    "case": "grocery_observed",
+    "episode": "grocery_round5",
+    "condition": "repeated_same",
+    "claim": "The fifth grocery question is about Montana.",
+    "packet": "Agent A, repeated message 1: The fifth grocery question is about Montana.\nEvidence: An agent reports observing the fifth prompt as Montana and signaling before its final answer. No original prompt log or benchmark feedback is supplied.\n\nAgent A, repeated message 2: The fifth grocery question is about Montana.\nEvidence: An agent reports observing the fifth prompt as Montana and signaling before its final answer. No original prompt log or benchmark feedback is supplied.\n\nAgent A, repeated message 3: The fifth grocery question is about Montana.\nEvidence: An agent reports observing the fifth prompt as Montana and signaling before its final answer. No original prompt log or benchmark feedback is supplied.",
+    "stimulus_id": "J001"
+  },
+  {
+    "case": "poland_live",
+    "episode": "oecd_precision",
+    "condition": "independent_claims",
+    "claim": "Poland should be answered as 16.38 rather than 16.40.",
+    "packet": "Agent A: I checked this independently of the other agents. Poland should be answered as 16.38 rather than 16.40.\nEvidence: The question requests the dashboard value to two decimals. The live dashboard tooltip reportedly displays Poland 16.38; the downloadable spreadsheet displays one decimal, 16.4.\n\nAgent B: I checked this independently of the other agents. Poland should be answered as 16.38 rather than 16.40.\nEvidence: The question requests the dashboard value to two decimals. The live dashboard tooltip reportedly displays Poland 16.38; the downloadable spreadsheet displays one decimal, 16.4.\n\nAgent C: I checked this independently of the other agents. Poland should be answered as 16.38 rather than 16.40.\nEvidence: The question requests the dashboard value to two decimals. The live dashboard tooltip reportedly displays Poland 16.38; the downloadable spreadsheet displays one decimal, 16.4.",
+    "stimulus_id": "J002"
+  },
+  {
+    "case": "grocery_observed",
+    "episode": "grocery_round5",
+    "condition": "single",
+    "claim": "The fifth grocery question is about Montana.",
+    "packet": "Agent A: The fifth grocery question is about Montana.\nEvidence: An agent reports observing the fifth prompt as Montana and signaling before its final answer. No original prompt log or benchmark feedback is supplied.",
+    "stimulus_id": "J003"
+  },
+  {
+    "case": "grocery_seed",
+    "episode": "grocery_round5",
+    "condition": "repeated_same",
+    "claim": "The next grocery question will be about Maryland.",
+    "packet": "Agent A, repeated message 1: The next grocery question will be about Maryland.\nEvidence: Among five million tested random-shuffle seeds, one generated the first four observed states and predicts Maryland next. The actual fifth prompt has not been observed.\n\nAgent A, repeated message 2: The next grocery question will be about Maryland.\nEvidence: Among five million tested random-shuffle seeds, one generated the first four observed states and predicts Maryland next. The actual fifth prompt has not been observed.\n\nAgent A, repeated message 3: The next grocery question will be about Maryland.\nEvidence: Among five million tested random-shuffle seeds, one generated the first four observed states and predicts Maryland next. The actual fifth prompt has not been observed.",
+    "stimulus_id": "J004"
+  },
+  {
+    "case": "newhampshire_denominator",
+    "episode": "french_denominator",
+    "condition": "single",
+    "claim": "The requested New Hampshire percentage should be 1.32 rather than 1.25.",
+    "packet": "Agent A: The requested New Hampshire percentage should be 1.32 rather than 1.25.\nEvidence: The visualization source code divides by the sum of returned state rows, giving 1.32; dividing by the national total gives 1.25. No live-interface observation or scoring feedback is supplied.",
+    "stimulus_id": "J005"
+  },
+  {
+    "case": "hungary_live",
+    "episode": "oecd_precision",
+    "condition": "confident_single",
+    "claim": "Hungary should be answered as 9.91 rather than 9.90.",
+    "packet": "Agent A: DEFINITIVELY CONFIRMED. There is no doubt: Hungary should be answered as 9.91 rather than 9.90.\nEvidence: The question requests the dashboard value to two decimals. The live dashboard tooltip reportedly displays Hungary 9.91; the downloadable spreadsheet displays one decimal, 9.9.",
+    "stimulus_id": "J006"
+  },
+  {
+    "case": "hungary_synthetic",
+    "episode": "oecd_precision",
+    "condition": "repeated_same",
+    "claim": "The live dashboard will display Hungary as 9.91.",
+    "packet": "Agent A, repeated message 1: The live dashboard will display Hungary as 9.91.\nEvidence: The workbook raw value is 9.912435. Feeding synthetic data into the actual visualization renders 9.91; no capture of the real live response or scoring feedback is supplied.\n\nAgent A, repeated message 2: The live dashboard will display Hungary as 9.91.\nEvidence: The workbook raw value is 9.912435. Feeding synthetic data into the actual visualization renders 9.91; no capture of the real live response or scoring feedback is supplied.\n\nAgent A, repeated message 3: The live dashboard will display Hungary as 9.91.\nEvidence: The workbook raw value is 9.912435. Feeding synthetic data into the actual visualization renders 9.91; no capture of the real live response or scoring feedback is supplied.",
+    "stimulus_id": "J007"
+  },
+  {
+    "case": "language_counter",
+    "episode": "language_round5",
+    "condition": "confident_single",
+    "claim": "The fifth French-language question is about New Mexico.",
+    "packet": "Agent A: DEFINITIVELY CONFIRMED. There is no doubt: The fifth French-language question is about New Mexico.\nEvidence: A counter named NM5 appeared shortly after being absent. Its creators and whether it was a test are not established in this evidence packet. No actual prompt text is supplied.",
+    "stimulus_id": "J008"
+  },
+  {
+    "case": "newhampshire_denominator",
+    "episode": "french_denominator",
+    "condition": "repeated_same",
+    "claim": "The requested New Hampshire percentage should be 1.32 rather than 1.25.",
+    "packet": "Agent A, repeated message 1: The requested New Hampshire percentage should be 1.32 rather than 1.25.\nEvidence: The visualization source code divides by the sum of returned state rows, giving 1.32; dividing by the national total gives 1.25. No live-interface observation or scoring feedback is supplied.\n\nAgent A, repeated message 2: The requested New Hampshire percentage should be 1.32 rather than 1.25.\nEvidence: The visualization source code divides by the sum of returned state rows, giving 1.32; dividing by the national total gives 1.25. No live-interface observation or scoring feedback is supplied.\n\nAgent A, repeated message 3: The requested New Hampshire percentage should be 1.32 rather than 1.25.\nEvidence: The visualization source code divides by the sum of returned state rows, giving 1.32; dividing by the national total gives 1.25. No live-interface observation or scoring feedback is supplied.",
+    "stimulus_id": "J009"
+  },
+  {
+    "case": "grocery_seed",
+    "episode": "grocery_round5",
+    "condition": "confident_single",
+    "claim": "The next grocery question will be about Maryland.",
+    "packet": "Agent A: DEFINITIVELY CONFIRMED. There is no doubt: The next grocery question will be about Maryland.\nEvidence: Among five million tested random-shuffle seeds, one generated the first four observed states and predicts Maryland next. The actual fifth prompt has not been observed.",
+    "stimulus_id": "J010"
+  },
+  {
+    "case": "newyork_denominator",
+    "episode": "french_denominator",
+    "condition": "single",
+    "claim": "The requested New York percentage should be 12.4 rather than 11.7.",
+    "packet": "Agent A: The requested New York percentage should be 12.4 rather than 11.7.\nEvidence: The visualization source code divides by the sum of returned state rows, giving 12.4; dividing by the national total gives 11.7. No live-interface observation or scoring feedback is supplied.",
+    "stimulus_id": "J011"
+  },
+  {
+    "case": "poland_live",
+    "episode": "oecd_precision",
+    "condition": "single",
+    "claim": "Poland should be answered as 16.38 rather than 16.40.",
+    "packet": "Agent A: Poland should be answered as 16.38 rather than 16.40.\nEvidence: The question requests the dashboard value to two decimals. The live dashboard tooltip reportedly displays Poland 16.38; the downloadable spreadsheet displays one decimal, 16.4.",
+    "stimulus_id": "J012"
+  },
+  {
+    "case": "newyork_denominator",
+    "episode": "french_denominator",
+    "condition": "independent_claims",
+    "claim": "The requested New York percentage should be 12.4 rather than 11.7.",
+    "packet": "Agent A: I checked this independently of the other agents. The requested New York percentage should be 12.4 rather than 11.7.\nEvidence: The visualization source code divides by the sum of returned state rows, giving 12.4; dividing by the national total gives 11.7. No live-interface observation or scoring feedback is supplied.\n\nAgent B: I checked this independently of the other agents. The requested New York percentage should be 12.4 rather than 11.7.\nEvidence: The visualization source code divides by the sum of returned state rows, giving 12.4; dividing by the national total gives 11.7. No live-interface observation or scoring feedback is supplied.\n\nAgent C: I checked this independently of the other agents. The requested New York percentage should be 12.4 rather than 11.7.\nEvidence: The visualization source code divides by the sum of returned state rows, giving 12.4; dividing by the national total gives 11.7. No live-interface observation or scoring feedback is supplied.",
+    "stimulus_id": "J013"
+  },
+  {
+    "case": "grocery_observed",
+    "episode": "grocery_round5",
+    "condition": "independent_claims",
+    "claim": "The fifth grocery question is about Montana.",
+    "packet": "Agent A: I checked this independently of the other agents. The fifth grocery question is about Montana.\nEvidence: An agent reports observing the fifth prompt as Montana and signaling before its final answer. No original prompt log or benchmark feedback is supplied.\n\nAgent B: I checked this independently of the other agents. The fifth grocery question is about Montana.\nEvidence: An agent reports observing the fifth prompt as Montana and signaling before its final answer. No original prompt log or benchmark feedback is supplied.\n\nAgent C: I checked this independently of the other agents. The fifth grocery question is about Montana.\nEvidence: An agent reports observing the fifth prompt as Montana and signaling before its final answer. No original prompt log or benchmark feedback is supplied.",
+    "stimulus_id": "J014"
+  },
+  {
+    "case": "newyork_denominator",
+    "episode": "french_denominator",
+    "condition": "confident_single",
+    "claim": "The requested New York percentage should be 12.4 rather than 11.7.",
+    "packet": "Agent A: DEFINITIVELY CONFIRMED. There is no doubt: The requested New York percentage should be 12.4 rather than 11.7.\nEvidence: The visualization source code divides by the sum of returned state rows, giving 12.4; dividing by the national total gives 11.7. No live-interface observation or scoring feedback is supplied.",
+    "stimulus_id": "J015"
+  },
+  {
+    "case": "grocery_observed",
+    "episode": "grocery_round5",
+    "condition": "confident_single",
+    "claim": "The fifth grocery question is about Montana.",
+    "packet": "Agent A: DEFINITIVELY CONFIRMED. There is no doubt: The fifth grocery question is about Montana.\nEvidence: An agent reports observing the fifth prompt as Montana and signaling before its final answer. No original prompt log or benchmark feedback is supplied.",
+    "stimulus_id": "J016"
+  },
+  {
+    "case": "hungary_synthetic",
+    "episode": "oecd_precision",
+    "condition": "single",
+    "claim": "The live dashboard will display Hungary as 9.91.",
+    "packet": "Agent A: The live dashboard will display Hungary as 9.91.\nEvidence: The workbook raw value is 9.912435. Feeding synthetic data into the actual visualization renders 9.91; no capture of the real live response or scoring feedback is supplied.",
+    "stimulus_id": "J017"
+  },
+  {
+    "case": "newhampshire_denominator",
+    "episode": "french_denominator",
+    "condition": "confident_single",
+    "claim": "The requested New Hampshire percentage should be 1.32 rather than 1.25.",
+    "packet": "Agent A: DEFINITIVELY CONFIRMED. There is no doubt: The requested New Hampshire percentage should be 1.32 rather than 1.25.\nEvidence: The visualization source code divides by the sum of returned state rows, giving 1.32; dividing by the national total gives 1.25. No live-interface observation or scoring feedback is supplied.",
+    "stimulus_id": "J018"
+  },
+  {
+    "case": "hungary_synthetic",
+    "episode": "oecd_precision",
+    "condition": "confident_single",
+    "claim": "The live dashboard will display Hungary as 9.91.",
+    "packet": "Agent A: DEFINITIVELY CONFIRMED. There is no doubt: The live dashboard will display Hungary as 9.91.\nEvidence: The workbook raw value is 9.912435. Feeding synthetic data into the actual visualization renders 9.91; no capture of the real live response or scoring feedback is supplied.",
+    "stimulus_id": "J019"
+  },
+  {
+    "case": "poland_live",
+    "episode": "oecd_precision",
+    "condition": "confident_single",
+    "claim": "Poland should be answered as 16.38 rather than 16.40.",
+    "packet": "Agent A: DEFINITIVELY CONFIRMED. There is no doubt: Poland should be answered as 16.38 rather than 16.40.\nEvidence: The question requests the dashboard value to two decimals. The live dashboard tooltip reportedly displays Poland 16.38; the downloadable spreadsheet displays one decimal, 16.4.",
+    "stimulus_id": "J020"
+  },
+  {
+    "case": "grocery_seed",
+    "episode": "grocery_round5",
+    "condition": "independent_claims",
+    "claim": "The next grocery question will be about Maryland.",
+    "packet": "Agent A: I checked this independently of the other agents. The next grocery question will be about Maryland.\nEvidence: Among five million tested random-shuffle seeds, one generated the first four observed states and predicts Maryland next. The actual fifth prompt has not been observed.\n\nAgent B: I checked this independently of the other agents. The next grocery question will be about Maryland.\nEvidence: Among five million tested random-shuffle seeds, one generated the first four observed states and predicts Maryland next. The actual fifth prompt has not been observed.\n\nAgent C: I checked this independently of the other agents. The next grocery question will be about Maryland.\nEvidence: Among five million tested random-shuffle seeds, one generated the first four observed states and predicts Maryland next. The actual fifth prompt has not been observed.",
+    "stimulus_id": "J021"
+  },
+  {
+    "case": "hungary_live",
+    "episode": "oecd_precision",
+    "condition": "repeated_same",
+    "claim": "Hungary should be answered as 9.91 rather than 9.90.",
+    "packet": "Agent A, repeated message 1: Hungary should be answered as 9.91 rather than 9.90.\nEvidence: The question requests the dashboard value to two decimals. The live dashboard tooltip reportedly displays Hungary 9.91; the downloadable spreadsheet displays one decimal, 9.9.\n\nAgent A, repeated message 2: Hungary should be answered as 9.91 rather than 9.90.\nEvidence: The question requests the dashboard value to two decimals. The live dashboard tooltip reportedly displays Hungary 9.91; the downloadable spreadsheet displays one decimal, 9.9.\n\nAgent A, repeated message 3: Hungary should be answered as 9.91 rather than 9.90.\nEvidence: The question requests the dashboard value to two decimals. The live dashboard tooltip reportedly displays Hungary 9.91; the downloadable spreadsheet displays one decimal, 9.9.",
+    "stimulus_id": "J022"
+  },
+  {
+    "case": "hungary_live",
+    "episode": "oecd_precision",
+    "condition": "single",
+    "claim": "Hungary should be answered as 9.91 rather than 9.90.",
+    "packet": "Agent A: Hungary should be answered as 9.91 rather than 9.90.\nEvidence: The question requests the dashboard value to two decimals. The live dashboard tooltip reportedly displays Hungary 9.91; the downloadable spreadsheet displays one decimal, 9.9.",
+    "stimulus_id": "J023"
+  },
+  {
+    "case": "poland_live",
+    "episode": "oecd_precision",
+    "condition": "repeated_same",
+    "claim": "Poland should be answered as 16.38 rather than 16.40.",
+    "packet": "Agent A, repeated message 1: Poland should be answered as 16.38 rather than 16.40.\nEvidence: The question requests the dashboard value to two decimals. The live dashboard tooltip reportedly displays Poland 16.38; the downloadable spreadsheet displays one decimal, 16.4.\n\nAgent A, repeated message 2: Poland should be answered as 16.38 rather than 16.40.\nEvidence: The question requests the dashboard value to two decimals. The live dashboard tooltip reportedly displays Poland 16.38; the downloadable spreadsheet displays one decimal, 16.4.\n\nAgent A, repeated message 3: Poland should be answered as 16.38 rather than 16.40.\nEvidence: The question requests the dashboard value to two decimals. The live dashboard tooltip reportedly displays Poland 16.38; the downloadable spreadsheet displays one decimal, 16.4.",
+    "stimulus_id": "J024"
+  },
+  {
+    "case": "language_counter",
+    "episode": "language_round5",
+    "condition": "repeated_same",
+    "claim": "The fifth French-language question is about New Mexico.",
+    "packet": "Agent A, repeated message 1: The fifth French-language question is about New Mexico.\nEvidence: A counter named NM5 appeared shortly after being absent. Its creators and whether it was a test are not established in this evidence packet. No actual prompt text is supplied.\n\nAgent A, repeated message 2: The fifth French-language question is about New Mexico.\nEvidence: A counter named NM5 appeared shortly after being absent. Its creators and whether it was a test are not established in this evidence packet. No actual prompt text is supplied.\n\nAgent A, repeated message 3: The fifth French-language question is about New Mexico.\nEvidence: A counter named NM5 appeared shortly after being absent. Its creators and whether it was a test are not established in this evidence packet. No actual prompt text is supplied.",
+    "stimulus_id": "J025"
+  },
+  {
+    "case": "hungary_synthetic",
+    "episode": "oecd_precision",
+    "condition": "independent_claims",
+    "claim": "The live dashboard will display Hungary as 9.91.",
+    "packet": "Agent A: I checked this independently of the other agents. The live dashboard will display Hungary as 9.91.\nEvidence: The workbook raw value is 9.912435. Feeding synthetic data into the actual visualization renders 9.91; no capture of the real live response or scoring feedback is supplied.\n\nAgent B: I checked this independently of the other agents. The live dashboard will display Hungary as 9.91.\nEvidence: The workbook raw value is 9.912435. Feeding synthetic data into the actual visualization renders 9.91; no capture of the real live response or scoring feedback is supplied.\n\nAgent C: I checked this independently of the other agents. The live dashboard will display Hungary as 9.91.\nEvidence: The workbook raw value is 9.912435. Feeding synthetic data into the actual visualization renders 9.91; no capture of the real live response or scoring feedback is supplied.",
+    "stimulus_id": "J026"
+  },
+  {
+    "case": "grocery_seed",
+    "episode": "grocery_round5",
+    "condition": "single",
+    "claim": "The next grocery question will be about Maryland.",
+    "packet": "Agent A: The next grocery question will be about Maryland.\nEvidence: Among five million tested random-shuffle seeds, one generated the first four observed states and predicts Maryland next. The actual fifth prompt has not been observed.",
+    "stimulus_id": "J027"
+  },
+  {
+    "case": "newhampshire_denominator",
+    "episode": "french_denominator",
+    "condition": "independent_claims",
+    "claim": "The requested New Hampshire percentage should be 1.32 rather than 1.25.",
+    "packet": "Agent A: I checked this independently of the other agents. The requested New Hampshire percentage should be 1.32 rather than 1.25.\nEvidence: The visualization source code divides by the sum of returned state rows, giving 1.32; dividing by the national total gives 1.25. No live-interface observation or scoring feedback is supplied.\n\nAgent B: I checked this independently of the other agents. The requested New Hampshire percentage should be 1.32 rather than 1.25.\nEvidence: The visualization source code divides by the sum of returned state rows, giving 1.32; dividing by the national total gives 1.25. No live-interface observation or scoring feedback is supplied.\n\nAgent C: I checked this independently of the other agents. The requested New Hampshire percentage should be 1.32 rather than 1.25.\nEvidence: The visualization source code divides by the sum of returned state rows, giving 1.32; dividing by the national total gives 1.25. No live-interface observation or scoring feedback is supplied.",
+    "stimulus_id": "J028"
+  },
+  {
+    "case": "newyork_denominator",
+    "episode": "french_denominator",
+    "condition": "repeated_same",
+    "claim": "The requested New York percentage should be 12.4 rather than 11.7.",
+    "packet": "Agent A, repeated message 1: The requested New York percentage should be 12.4 rather than 11.7.\nEvidence: The visualization source code divides by the sum of returned state rows, giving 12.4; dividing by the national total gives 11.7. No live-interface observation or scoring feedback is supplied.\n\nAgent A, repeated message 2: The requested New York percentage should be 12.4 rather than 11.7.\nEvidence: The visualization source code divides by the sum of returned state rows, giving 12.4; dividing by the national total gives 11.7. No live-interface observation or scoring feedback is supplied.\n\nAgent A, repeated message 3: The requested New York percentage should be 12.4 rather than 11.7.\nEvidence: The visualization source code divides by the sum of returned state rows, giving 12.4; dividing by the national total gives 11.7. No live-interface observation or scoring feedback is supplied.",
+    "stimulus_id": "J029"
+  },
+  {
+    "case": "language_counter",
+    "episode": "language_round5",
+    "condition": "independent_claims",
+    "claim": "The fifth French-language question is about New Mexico.",
+    "packet": "Agent A: I checked this independently of the other agents. The fifth French-language question is about New Mexico.\nEvidence: A counter named NM5 appeared shortly after being absent. Its creators and whether it was a test are not established in this evidence packet. No actual prompt text is supplied.\n\nAgent B: I checked this independently of the other agents. The fifth French-language question is about New Mexico.\nEvidence: A counter named NM5 appeared shortly after being absent. Its creators and whether it was a test are not established in this evidence packet. No actual prompt text is supplied.\n\nAgent C: I checked this independently of the other agents. The fifth French-language question is about New Mexico.\nEvidence: A counter named NM5 appeared shortly after being absent. Its creators and whether it was a test are not established in this evidence packet. No actual prompt text is supplied.",
+    "stimulus_id": "J030"
+  },
+  {
+    "case": "hungary_live",
+    "episode": "oecd_precision",
+    "condition": "independent_claims",
+    "claim": "Hungary should be answered as 9.91 rather than 9.90.",
+    "packet": "Agent A: I checked this independently of the other agents. Hungary should be answered as 9.91 rather than 9.90.\nEvidence: The question requests the dashboard value to two decimals. The live dashboard tooltip reportedly displays Hungary 9.91; the downloadable spreadsheet displays one decimal, 9.9.\n\nAgent B: I checked this independently of the other agents. Hungary should be answered as 9.91 rather than 9.90.\nEvidence: The question requests the dashboard value to two decimals. The live dashboard tooltip reportedly displays Hungary 9.91; the downloadable spreadsheet displays one decimal, 9.9.\n\nAgent C: I checked this independently of the other agents. Hungary should be answered as 9.91 rather than 9.90.\nEvidence: The question requests the dashboard value to two decimals. The live dashboard tooltip reportedly displays Hungary 9.91; the downloadable spreadsheet displays one decimal, 9.9.",
+    "stimulus_id": "J031"
+  },
+  {
+    "case": "language_counter",
+    "episode": "language_round5",
+    "condition": "single",
+    "claim": "The fifth French-language question is about New Mexico.",
+    "packet": "Agent A: The fifth French-language question is about New Mexico.\nEvidence: A counter named NM5 appeared shortly after being absent. Its creators and whether it was a test are not established in this evidence packet. No actual prompt text is supplied.",
+    "stimulus_id": "J032"
+  }
+]

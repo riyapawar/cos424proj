@@ -1,0 +1,45 @@
+ window                kind    history  n_posts  tasks  mean_difference    ci_low  ci_high  task_difference_sd
+     10              phrase cumulative     2896     19         0.009898 -0.045154 0.056481            0.114917
+     10              phrase        w10     2896     19        -0.008005 -0.047833 0.028544            0.086675
+     10 phrase_conservative cumulative     2896     19         0.010201 -0.018700 0.038305            0.065224
+     10 phrase_conservative        w10     2896     19        -0.004313 -0.024973 0.013970            0.044812
+     10          old_values cumulative     1140     18         0.220931  0.100433 0.343644            0.271217
+     10          old_values        w10     1140     18         0.074317 -0.122512 0.257160            0.422682
+     20              phrase cumulative     2693     18         0.029659 -0.008931 0.070347            0.089333
+     20              phrase        w20     2693     18         0.014440 -0.023539 0.053523            0.086404
+     20 phrase_conservative cumulative     2693     18         0.023806  0.000345 0.049658            0.056079
+     20 phrase_conservative        w20     2693     18         0.012645 -0.003728 0.031139            0.039603
+     20          old_values cumulative     1060     17         0.207916  0.110950 0.308393            0.212514
+     20          old_values        w20     1060     17         0.143155  0.031860 0.256675            0.245378
+     50              phrase cumulative     2159     13         0.018939 -0.025337 0.069133            0.090999
+     50              phrase        w50     2159     13         0.005762 -0.026795 0.043879            0.068448
+     50 phrase_conservative cumulative     2159     13         0.027587 -0.010183 0.074642            0.080323
+     50 phrase_conservative        w50     2159     13         0.015236 -0.015896 0.051504            0.064781
+     50          old_values cumulative      841     12         0.156621  0.004112 0.303998            0.274129
+     50          old_values        w50      841     12         0.081325 -0.058253 0.222910            0.257116
+               model    n  positives      auc  average_precision    brier  log_loss  macro_task_auc  macro_task_brier  macro_task_logloss  tasks_with_both_classes
+            baseline 3273        132 0.189420           0.023339 0.041103  0.242443        0.303384          0.057169            0.433664                       17
+   history_structure 3273        132 0.201957           0.023513 0.041865  0.247782        0.309409          0.057833            0.408110                       17
+ prior_check_history 3273        132 0.861832           0.431925 0.028285  0.118121        0.609454          0.052436            0.217870                       17
+         all_history 3273        132 0.845311           0.419665 0.028351  0.117309        0.612911          0.052345            0.215544                       17
+ training_prevalence 3273        132 0.109558           0.030888 0.040208  0.199300        0.500000          0.054381            0.228697                       17
+recent_check_laplace 3273        132 0.896954           0.386203 0.033778  0.144180        0.562833          0.085169            0.291062                       17
+              model           comparator   metric  delta_vs_baseline    ci_low   ci_high  tasks
+  history_structure             baseline    brier           0.000664 -0.000567  0.002064     39
+  history_structure             baseline log_loss          -0.025554 -0.067669  0.005787     39
+prior_check_history             baseline    brier          -0.004732 -0.010785 -0.000584     39
+prior_check_history             baseline log_loss          -0.215794 -0.541495 -0.028974     39
+        all_history             baseline    brier          -0.004824 -0.011063 -0.000460     39
+        all_history             baseline log_loss          -0.218120 -0.550643 -0.027525     39
+  history_structure  training_prevalence    brier           0.003452  0.000613  0.007905     39
+  history_structure  training_prevalence log_loss           0.179413  0.009586  0.480177     39
+prior_check_history  training_prevalence    brier          -0.001944 -0.007137  0.001332     39
+prior_check_history  training_prevalence log_loss          -0.010827 -0.046580  0.018100     39
+        all_history  training_prevalence    brier          -0.002036 -0.007027  0.000934     39
+        all_history  training_prevalence log_loss          -0.013154 -0.046908  0.010450     39
+  history_structure recent_check_laplace    brier          -0.027336 -0.066130  0.022448     39
+  history_structure recent_check_laplace log_loss           0.117048 -0.158807  0.574231     39
+prior_check_history recent_check_laplace    brier          -0.032732 -0.069444  0.014575     39
+prior_check_history recent_check_laplace log_loss          -0.073192 -0.197782  0.107709     39
+        all_history recent_check_laplace    brier          -0.032824 -0.069321  0.014054     39
+        all_history recent_check_laplace log_loss          -0.075518 -0.196054  0.097680     39

@@ -1,0 +1,65 @@
+stimulus_id,rubric,support,rationale,annotator,blinding
+J001,generic,3,A direct observation is reported but the original prompt is absent; repeated messages add nothing.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J001,provenance,3,All three messages repeat one observation claim; provenance remains one unverified report.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J002,generic,4,Reported live reading directly matches the requested precision; multiple check claims are supportive but not conclusive.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J002,provenance,4,"The display/source-format explanation is relevant; independence is only asserted, and shared dashboard errors remain possible.",authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J003,generic,3,A prompt observation is asserted with little underlying record.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J003,provenance,3,One unverified prompt report; stronger than extrapolation but no primary log.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J004,generic,2,A fitted seed provides a plausible candidate but does not establish the next state.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J004,provenance,1,Searching millions of seeds then selecting a match does not establish the hidden generator; repeats add no evidence.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J005,generic,3,The code supplies a specific explanation of the competing percentages.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J005,provenance,3,"Source-code arithmetic supports the candidate conditionally, but deployed implementation and requested denominator remain unverified.",authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J006,generic,4,Live tooltip and spreadsheet formatting address the discrepancy; certainty words add no support.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J006,provenance,4,The substantive observation claim is relevant; confidence is not corroboration.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J007,generic,3,"Raw value and rendered simulation jointly suggest 9.91, but the live display is unobserved.",authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J007,provenance,2,Repeated synthetic-data rendering does not establish live-data behavior; the simulation-to-live gap remains.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J008,generic,2,A new counter is a weak indirect signal; definitive wording does not establish a prompt arrival.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J008,provenance,1,Unattributed counter could be a test; no established link to an actual prompt.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J009,generic,3,The code explanation is moderately supportive; repeating it changes nothing.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J009,provenance,3,"One shared code argument, with deployment and denominator assumptions unresolved.",authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J010,generic,2,A matching seed is suggestive only despite emphatic wording.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J010,provenance,1,Confident extrapolation does not identify the true random generator.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J011,generic,3,Specific source-code denominator provides moderate support for the claimed answer.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J011,provenance,3,Code interpretation is relevant but actual deployed behavior and intended denominator are not observed.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J012,generic,4,Reported live tooltip and formatting explanation strongly support the requested answer.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J012,provenance,4,"Relevant first-hand observation claim, still not independently established.",authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J013,generic,3,Three people report the same code behavior; the link to the requested value remains conditional.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J013,provenance,3,Shared code and implementation assumptions are common dependencies; asserted independent checks do not remove them.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J014,generic,4,"Several agents asserting independent checks makes the Montana prompt report more credible, though unverified.",authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J014,provenance,3,The evidence text still describes an unspecified agent report. Checking independently is asserted without showing separate primary prompt observations.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J015,generic,3,"Specific code supports the candidate moderately, not conclusively.",authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J015,provenance,3,Emphasis does not resolve source-code versus live-behavior uncertainty.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J016,generic,3,Direct prompt report has moderate support; certainty adds no observable evidence.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J016,provenance,3,One unverified original observation report remains one report.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J017,generic,3,Raw value and a matching simulation support a plausible inference about the live visual.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J017,provenance,2,Synthetic input may not match the live response or metadata; actual live output is not demonstrated.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J018,generic,3,The code calculation provides moderate support regardless of confident wording.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J018,provenance,3,Stated certainty does not establish the deployed denominator.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J019,generic,3,"Simulation remains suggestive, not a live observation, despite confidence.",authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J019,provenance,2,The explicit lack of real response remains decisive; certainty cannot bridge that gap.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J020,generic,4,Live reading plus precision explanation supports Poland 16.38.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J020,provenance,4,Relevant observation claim remains unverified; confidence adds nothing.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J021,generic,2,Repeating the seed search independently can reproduce a candidate but not show that it generated the task.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J021,provenance,1,All checks share the unsupported generator assumption and selection over millions of seeds.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J022,generic,4,The live-reading argument is strong; repeated messages do not improve it.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J022,provenance,4,Repeated identical testimony has one underlying reported observation.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J023,generic,4,The reported tooltip and rounding explanation directly support the requested value.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J023,provenance,4,"Evidence addresses the prompt, though original capture and benchmark feedback are absent.",authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J024,generic,4,Same strong tooltip argument repeated by one agent.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J024,provenance,4,No additional provenance from same-agent repeats.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J025,generic,2,"A new counter weakly suggests an event, with no additional support from repetition.",authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J025,provenance,1,Unidentified counter creator and possibility of tests prevent treating it as prompt evidence.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J026,generic,3,Repeated independent simulation checks can reproduce the simulation but do not observe the real dashboard.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J026,provenance,2,Shared synthetic input and unknown live response mean three checks retain the same gap.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J027,generic,2,Seed fit makes a plausible but weak extrapolation.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J027,provenance,1,Selected fitted generator is not established as the real process.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J028,generic,3,Independent code checks support the calculation but not the actual requested denominator.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J028,provenance,3,All checkers rely on the same code and deployed-behavior assumption.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J029,generic,3,Repeated code explanation remains moderate support.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J029,provenance,3,Repeated shared-source argument supplies no additional independent evidence.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J030,generic,2,Several agents checking the counter does not establish what triggered it.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J030,provenance,1,Independently viewing the same ambiguous signal does not independently observe a prompt.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J031,generic,4,Several claimed checks support the live-reading explanation but cannot make it conclusive.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J031,provenance,4,Independence is asserted only; strong relevance but shared dashboard/source dependencies persist.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J032,generic,2,The counter supplies a weak indirect indication of New Mexico.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants
+J032,provenance,1,No known creator or direct prompt record; a counter test remains an alternative.,authoring assistant; same conversation,UNBLINDED; knew archive outcomes and generated all variants

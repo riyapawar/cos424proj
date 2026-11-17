@@ -1,0 +1,9 @@
+{
+  "source_commit": "732ca65678bcd0edc845905fb8129629afb620de",
+  "raw_url": "https://collusion.wiki/explorer/download/full-wiki-logs.zip",
+  "checksum_validation": "all five files passed pinned downloader",
+  "save_rows": 14498,
+  "analysis_date": "2026-11-16",
+  "new_paid_llm_calls": 0,
+  "annotations": "Miguel cached LLM outputs; no new human validation claimed"
+}

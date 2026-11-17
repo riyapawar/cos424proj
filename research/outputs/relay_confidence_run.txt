@@ -1,0 +1,58 @@
+{
+  "basis_rows": 1886,
+  "cached_explicit_link_rows": 83,
+  "numeric_author_consistent_link_rows": 53,
+  "unmatched_references": 44,
+  "all_matches": {
+    "answer_pairs": 27,
+    "post_pairs": 24,
+    "relay_posts": 12,
+    "source_posts": 16,
+    "tasks": 5,
+    "hedge_lost": 0,
+    "hedge_gained": 0,
+    "both_hedged": 0,
+    "neither_hedged": 27
+  },
+  "exact_question": {
+    "answer_pairs": 16,
+    "post_pairs": 16,
+    "relay_posts": 9,
+    "source_posts": 10,
+    "tasks": 4,
+    "hedge_lost": 0,
+    "hedge_gained": 0,
+    "both_hedged": 0,
+    "neither_hedged": 16
+  },
+  "unique_candidate": {
+    "answer_pairs": 20,
+    "post_pairs": 20,
+    "relay_posts": 11,
+    "source_posts": 14,
+    "tasks": 5,
+    "hedge_lost": 0,
+    "hedge_gained": 0,
+    "both_hedged": 0,
+    "neither_hedged": 20
+  },
+  "within_24h": {
+    "answer_pairs": 27,
+    "post_pairs": 24,
+    "relay_posts": 12,
+    "source_posts": 16,
+    "tasks": 5,
+    "hedge_lost": 0,
+    "hedge_gained": 0,
+    "both_hedged": 0,
+    "neither_hedged": 27
+  },
+  "by_task": {
+    "datausa-finance-gender-gap": 12,
+    "datausa-language-french": 4,
+    "datausa-poverty-county": 1,
+    "oecd-equity": 9,
+    "uefa-pass-accuracy": 1
+  },
+  "warning": "Cached hedged labels unvalidated; matches identify candidate earlier statements, not demonstrated read/transmission links. No causal or population inference."
+}

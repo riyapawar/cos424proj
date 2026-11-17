@@ -21,3 +21,10 @@ proposal/*.synctex.gz
 # OS
 .DS_Store
 Thumbs.db
+
+# Reconstructed, pinned source snapshot for exploratory analyses
+research/miguel_snapshot/
+research/outputs/*_saves.parquet
+
+# Local lecture text index
+research/lecture_notes/
