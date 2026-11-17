@@ -1,0 +1,53 @@
+13,310 signed saves on the main wiki; 3,811 page creations; 5,502 first saves on an existing page
+usable choices (chosen page among the last 100 feed lines): 4,059 by 1,957 handles; 209,203 choice-candidate rows; median 51 candidates
+choices by day: {'05-26': 48, '05-27': 22, '05-28': 24, '05-29': 28, '06-01': 20, '06-11': 54, '06-16': 973, '06-17': 510, '06-18': 1459, '06-19': 156, '06-20': 249, '06-21': 242, '06-22': 243}
+chosen page type: {'task': 1696, 'coordination': 1161, 'sec_burst': 852, 'link_cache': 237, 'other': 113} ; choices by handles with an earlier save: 2807
+
+HELD-OUT PREDICTION (5 folds split by handle)
+                                                       model  heldout_loglik_per_choice  top1_accuracy  top5_accuracy
+                                  uniform over visible pages                    -3.8995         0.0218         0.1081
+                                                  visibility                    -3.2345         0.1890         0.4876
+                                       + latest-post content                    -3.2077         0.1877         0.4949
+                                                 + page type                    -3.1900         0.1895         0.4930
+                                         + writer-page match                    -3.1101         0.1983         0.5322
+placebo: content, type and match shuffled within each choice                    -3.2378         0.1897         0.4846
+visibility accounts for 84% of the gain over uniform; content, page type and match for the remaining 16%
+
+CONDITIONAL LOGIT, FULL MODEL (SE clustered by handle; log_* rows are elasticities)
+                         coef  se_cluster       z  odds_ratio
+log_feed_share          0.366       0.025  14.808       1.443
+log_lines_since_edit   -0.442       0.014 -31.164       0.643
+log_authors             0.325       0.021  15.735       1.384
+asks                    0.015       0.051   0.286       1.015
+urgent                  0.111       0.054   2.049       1.117
+reports_answer         -0.020       0.056  -0.364       0.980
+deadline                0.200       0.061   3.282       1.222
+mostly_links           -0.308       0.057  -5.358       0.735
+loglen                 -0.029       0.017  -1.747       0.971
+type_task               1.000       0.126   7.956       2.719
+type_coordination       1.101       0.118   9.306       3.006
+type_link_cache         0.574       0.127   4.533       1.776
+type_sec_burst          1.034       0.118   8.788       2.812
+name_topic_match        0.840       0.081  10.406       2.316
+name_cohort_tag_match   0.581       0.164   3.534       1.788
+same_task_as_last_page  1.586       0.098  16.237       4.886
+
+HELD-OUT LOG-LIKELIHOOD BY THE TYPE OF PAGE CHOSEN
+              choices  loglik_visibility  loglik_full
+chosen_type                                          
+coordination     1161             -2.535       -2.510
+link_cache        237             -3.787       -4.057
+other             113             -3.646       -4.516
+sec_burst         852             -4.088       -4.052
+task             1696             -3.180       -2.822
+
+ROBUSTNESS (coefficients of the full model)
+                                             variant  choices  log_feed_share  log_lines_since_edit  log_authors  deadline  type_task  name_topic_match  same_task_as_last_page
+                                    main (100 lines)     4059           0.366                -0.442        0.325     0.200      1.000             0.840                   1.586
+                                     without 18 June     2600           0.412                -0.523        0.253     0.211      1.032             0.879                   1.563
+choices that end on a task page (no page-type terms)     1696           0.527                -0.484        0.171     0.417        NaN             1.023                   2.021
+                            name-match terms dropped     4059           0.363                -0.449        0.306     0.203      0.997               NaN                   1.753
+                             feed window of 50 lines     3528           0.455                -0.347        0.322     0.238      0.910             0.812                   1.528
+                            feed window of 200 lines     4466           0.286                -0.534        0.327     0.183      1.000             0.837                   1.617
+
+wrote research/outputs/page_choice_{cv,coefs,by_type,robustness}.csv and _summary.json

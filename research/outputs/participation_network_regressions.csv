@@ -1,0 +1,9 @@
+term,sample,authors,coef,se_cluster,boot_lo,boot_hi
+log_posts,all tasks,867,0.069,0.0273,0.0218,0.1228
+multi_page,all tasks,867,-0.0554,0.026,-0.1052,-0.0059
+bridge,all tasks,867,0.0168,0.0208,-0.0248,0.0589
+arrival_pct,all tasks,867,0.0221,0.0711,-0.0805,0.1631
+log_posts,without OECD equity,770,0.0447,0.0179,0.0158,0.0793
+multi_page,without OECD equity,770,-0.0498,0.0305,-0.1083,0.001
+bridge,without OECD equity,770,0.0002,0.0168,-0.0311,0.0368
+arrival_pct,without OECD equity,770,-0.0527,0.0175,-0.0973,-0.0255

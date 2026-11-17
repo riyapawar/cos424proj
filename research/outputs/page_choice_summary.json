@@ -1,0 +1,23 @@
+{
+  "analysis_date": "2026-11-17",
+  "source_commit": "732ca65678bcd0edc845905fb8129629afb620de",
+  "new_paid_llm_calls": 0,
+  "unit": "choice = a handle's first save on an existing page; candidates = pages in the last 100 feed lines",
+  "signed_saves": 13310,
+  "creations": 3811,
+  "joins": 5502,
+  "usable_choices": 4059,
+  "handles": 1957,
+  "candidate_rows": 209203,
+  "median_candidates": 51,
+  "heldout_loglik": {
+    "uniform over visible pages": -3.8995,
+    "visibility": -3.2345,
+    "+ latest-post content": -3.2077,
+    "+ page type": -3.19,
+    "+ writer-page match": -3.1101,
+    "placebo: content, type and match shuffled within each choice": -3.2378
+  },
+  "visibility_share_of_gain": 0.8424,
+  "odds_ratio_same_task_as_last_page": 4.886
+}

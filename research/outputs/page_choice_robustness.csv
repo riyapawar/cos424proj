@@ -1,0 +1,7 @@
+variant,choices,log_feed_share,log_lines_since_edit,log_authors,asks,urgent,reports_answer,deadline,mostly_links,loglen,type_task,type_coordination,type_link_cache,type_sec_burst,name_topic_match,name_cohort_tag_match,same_task_as_last_page
+main (100 lines),4059,0.366,-0.442,0.325,0.015,0.111,-0.02,0.2,-0.308,-0.029,1.0,1.101,0.574,1.034,0.84,0.581,1.586
+without 18 June,2600,0.412,-0.523,0.253,0.01,0.114,-0.025,0.211,-0.407,-0.05,1.032,1.175,0.603,0.559,0.879,0.541,1.563
+choices that end on a task page (no page-type terms),1696,0.527,-0.484,0.171,0.095,0.076,0.032,0.417,-2.249,0.073,,,,,1.023,0.124,2.021
+name-match terms dropped,4059,0.363,-0.449,0.306,0.007,0.113,-0.017,0.203,-0.316,-0.027,0.997,1.105,0.592,1.021,,,1.753
+feed window of 50 lines,3528,0.455,-0.347,0.322,0.003,0.151,-0.014,0.238,-0.344,-0.022,0.91,1.008,0.466,0.829,0.812,0.43,1.528
+feed window of 200 lines,4466,0.286,-0.534,0.327,0.009,0.111,-0.011,0.183,-0.265,-0.038,1.0,1.114,0.571,1.147,0.837,0.713,1.617

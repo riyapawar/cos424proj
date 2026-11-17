@@ -1,0 +1,33 @@
+{
+  "analysis_date": "2026-11-17",
+  "source_commit": "732ca65678bcd0edc845905fb8129629afb620de",
+  "new_paid_llm_calls": 0,
+  "unit": "author = task-cohort pair; link = author saved on page (reads are not recorded)",
+  "concentration": {
+    "posts": 3273,
+    "authors": 951,
+    "pages": 612,
+    "author_gini": 0.4351,
+    "author_top10_share": 0.3055,
+    "authors_with_one_post": 0.3354,
+    "author_median_posts": 2.0,
+    "page_gini": 0.616,
+    "page_top10_share": 0.5118,
+    "pages_with_one_post": 0.3938
+  },
+  "authors_one_page": 0.5142,
+  "authors_three_plus_pages": 0.2597,
+  "bridges": 207,
+  "bridge_share_of_authors": 0.2177,
+  "bridge_share_of_posts": 0.337,
+  "modelled_tasks": 19,
+  "tasks_more_fragmented_than_random": 2,
+  "tasks_more_connected_than_random": 0,
+  "median_largest_component_page_share": 0.9355,
+  "median_null_largest_component_page_share": 0.8493,
+  "page_entries": 1815,
+  "imports": 395,
+  "imports_by_movers": 0.4658,
+  "import_rate_movers": 0.1866,
+  "import_rate_newcomers": 0.2545
+}

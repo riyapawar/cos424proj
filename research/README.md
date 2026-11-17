@@ -19,6 +19,8 @@ python3 -m venv .venv
 .venv/bin/python research/scripts/contribution_methods.py
 .venv/bin/python research/scripts/contribution_regression.py
 .venv/bin/python research/scripts/judge_experiment.py
+.venv/bin/python research/scripts/participation_network.py
+.venv/bin/python research/scripts/page_choice.py
 ```
 
 The preparation script needs the existing Git object `732ca65678bcd0edc845905fb8129629afb620de` (`origin/switch-classifier` when inspected). It exports that pinned commit into the ignored `research/miguel_snapshot/`, downloads the public archive if absent, verifies the five published file checksums recorded in Miguel's downloader, and builds the save-level table. The active Git branch is not changed. It uses the system downloader because the local Python installation lacked a working HTTPS certificate configuration.
