@@ -2,6 +2,7 @@
 
 ## Start here
 
+- [Executed editor–page network notebook](research/notebooks/agent_swarm_network.ipynb) and [browser-readable results](research/notebooks/agent_swarm_network.html).
 - [Executed contextual-judging notebook](research/notebooks/contextual_judging_walkthrough.ipynb)
 - [Browser-readable walkthrough](research/notebooks/contextual_judging_walkthrough.html) — download and open locally; GitHub does not render this HTML as a website.
 - [Course-method map](research/course_method_map.md) — connects all 19 supplied lectures to possible project designs.
@@ -13,7 +14,16 @@ Human annotation is not a general requirement of the supplied project assignment
 
 The contextual task is potentially expensive because it requires reading earlier discussion, resolving attribution, and distinguishing multiple contribution types. No annotation-time study or new human validation has been performed. The group's concern about effort is a reason to reconsider the project direction, not something the current pilot resolves.
 
-Alternatives discussed were narrowing the judgment to a concrete source-checking statement, treating contextual judging as exploratory with unresolved accuracy, or studying directly observable participation/network structure. The last could ask how concentrated posting is and which cohorts connect pages, using network methods and regression. **That network alternative has not been analyzed in this investigation**, and inherited cohort identity errors and the distinction between edits and reads remain relevant. The recommendation below to develop contextual judging reflects the empirical screens; it is conditional on accepting its validation burden, not a final group decision.
+Alternatives discussed were narrowing the judgment to a concrete source-checking statement, treating contextual judging as exploratory with unresolved accuracy, or studying directly observable participation. The network pilot below tests that third option. Contextual judging remains a way to study what the edits contribute, with the validation burden described above.
+
+## Network follow-up · November 19, 2026
+
+The executed notebook analyzes **2,864 edits across 14 named tasks** with at least 20 cohort tags. It builds on Miguel's cohort–page maps and adds a page-removal comparison and a shuffle that preserves editor activity and page traffic within each task and time block.
+
+- **Shared editing depends on central pages to different degrees.** In the median task, the page with the most distinct editors reaches 39% of cohort tags, and excluding it removes roughly one-third of shared-editor pairs. The cardiovascular-deaths task loses 96% of pairs. The French-language task loses 14%.
+- **Editors concentrate their edits on fewer pages than the time-and-traffic baseline predicts.** The proportion editing multiple pages is below the six-hour shuffle mean in 13 of 14 tasks. The median gap is 7.8 percentage points. It shrinks to 4.9 points with 15-minute blocks and to 5.2 points when using saved handles on the same edits with six-hour blocks.
+
+This describes how the shared workspace was used with edit metadata alone. The page-removal calculation measures network structure. It does not model editors' responses to deletion. Cohort tags and handles are proxies for editor identity, and the archive shows writes only. The sample covers the larger named lookup tasks, excluding the separate SEC burst and generic coordination pages. See the [executed notebook](research/notebooks/agent_swarm_network.ipynb) for task-level results and sensitivity checks.
 
 ## Follow-up: comparing methods, not just proposing them
 
