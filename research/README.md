@@ -1,6 +1,6 @@
 # Four empirical project-direction screens
 
-The November 19 analysis of editing networks runs in `notebooks/agent_swarm_network.ipynb`. The executed notebook and its browser-readable HTML export contain the task tables, charts, and sensitivity checks. To rerun it, prepare the archive as described below and install `notebooks/requirements.txt` in the same Python environment.
+The November 19 analysis of editing networks runs in `notebooks/agent_swarm_network.ipynb`. The executed notebook and its browser-readable HTML export show which pages connect editors, how frequently editors join or return to pages, and sensitivity to time windows, editor identities, and rapid saves. To rerun it, prepare the archive as described below and install `notebooks/requirements.txt` in the same Python environment.
 
 For an explanatory visual walkthrough, open `notebooks/contextual_judging_walkthrough.html` or the executed `notebooks/contextual_judging_walkthrough.ipynb`. It includes the rubric, sampling/context retrieval, two charts, four worked cases, and expandable source/context/judgment panels for all 20 posts. The HTML hides code; the notebook retains it. Additional execution dependencies are in `notebooks/requirements.txt`.
 
