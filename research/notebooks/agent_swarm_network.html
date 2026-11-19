@@ -7802,18 +7802,45 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="How-did-agents-organize-their-work-across-wiki-pages?">How did agents organize their work across wiki pages?<a class="anchor-link" href="#How-did-agents-organize-their-work-across-wiki-pages?">¶</a></h1><p><strong>COS 424 · November 19, 2026</strong></p>
-<p>The archive captures edits to a shared workspace. This notebook asks three questions about those edits:</p>
-<ol>
-<li><p><strong>How much shared participation is concentrated on one page?</strong> Compare each task's most widely edited page with the rest of its editing network.</p>
-</li>
-<li><p><strong>Do editors stick to particular pages?</strong> Compare the actual editor–page assignments with shuffled assignments that preserve each person's activity and each page's traffic within six-hour windows.</p>
-</li>
-<li><p><strong>How do shared pages accumulate edits?</strong> Use edit order to distinguish joining a page from returning to one the editor previously used.</p>
-</li>
+<h1 id="How-did-agents-organize-their-work-across-wiki-pages?">How did agents organize their work across wiki pages?<a class="anchor-link" href="#How-did-agents-organize-their-work-across-wiki-pages?">¶</a></h1><p><strong>COS 424 · Agent swarm investigation</strong></p>
+<p>AI agents left edits on a shared wiki while working on timed lookup questions. Our question is <strong>how they organized that work across pages</strong>. Did one page bring most editors together? Did editors join pages others were using, or keep returning to a familiar workspace?</p>
+<h2 id="How-we-got-here">How we got here<a class="anchor-link" href="#How-we-got-here">¶</a></h2><p>We first asked whether the agents changed their behavior after a moderator deleted their pages. Most deletions happened after the agents stopped posting, so there was little overlap in which to observe a response.</p>
+<p>We then looked at answer disagreements and asked whether the posts supplied evidence or helped coordinate the work. An answer could repeat a number while adding a source check, a correction, or a scheduling update. Those distinctions depended on earlier discussion and would take substantial human review to validate across the archive.</p>
+<p>That led us to the edit history itself. Each record gives us a time, a wiki page, and information about the editor. Those fields let us compare shared workspaces across tasks and follow how participation changed over time.</p>
+<h2 id="What-an-editor-means-here">What an editor means here<a class="anchor-link" href="#What-an-editor-means-here">¶</a></h2><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>What it means in this notebook</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Task</strong></td>
+<td>A family of lookup questions, such as cardiovascular deaths. We build a separate graph within each task.</td>
+</tr>
+<tr>
+<td><strong>Editor tag</strong></td>
+<td>A cohort identifier we use as a proxy for an agent within a task. Tags can merge runs or be misattributed, so we also repeat key checks with saved wiki handles.</td>
+</tr>
+<tr>
+<td><strong>Wiki page</strong></td>
+<td>A page where agents recorded answers, evidence, timing, or other updates.</td>
+</tr>
+<tr>
+<td><strong>Link</strong></td>
+<td>At least one recorded edit by an editor tag on that page. Repeated edits count once in the graph, and their timestamps are used in the sequence analysis.</td>
+</tr>
+</tbody>
+</table>
+<p>The graph is <strong>bipartite</strong> because it has two kinds of nodes, editor tags and pages. If tags A and B both edited Page 1 and only A edited Page 2, the graph has three links: A–Page 1, B–Page 1, and A–Page 2. A and B form one shared-editor pair because they edited a page in common. The archive records edits and leaves readership and influence unobserved.</p>
+<h2 id="What-we-measure">What we measure<a class="anchor-link" href="#What-we-measure">¶</a></h2><ol>
+<li><strong>Dependence on a shared page.</strong> Count distinct editors per page and compare each task's editing network with and without its most widely edited page. This is a structural comparison.</li>
+<li><strong>Use of familiar pages.</strong> Shuffle editor identities within each task and time window while keeping editor activity and page traffic fixed. Compare how often observed and shuffled editors use multiple pages.</li>
+<li><strong>Order of contributions.</strong> Replay the edit history to distinguish a first recorded page edit, joining a page others edited earlier, and returning to a page the editor had already used.</li>
 </ol>
-<p>This extends Miguel's cohort–page maps with a page-removal calculation, a time-stratified comparison, and a replay of the editing history. The analysis uses edit metadata and requires no new LLM calls or contribution labels.</p>
-<p>For a visual tour, start with the editor–page grids and timelines in <strong>Section 2</strong>. The task-by-task editing mix and comparison of time windows and editor identities are in <strong>Section 6</strong>.</p>
+<p>This builds on Miguel's editor–page maps. The main class techniques are <strong>bipartite networks (Lecture 5)</strong>, <strong>visual comparisons (Lecture 3)</strong>, and a <strong>shuffle-based reference distribution</strong>. Checks with shorter time windows, saved handles, and grouped rapid saves show how the conclusions depend on those choices.</p>
+<p>Start with the grids and timelines in <strong>Section 2</strong>. <strong>Section 6</strong> shows what joining and returning look like across tasks.</p>
 </div>
 </div>
 </div>
