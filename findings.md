@@ -26,6 +26,8 @@ The executed notebook analyzes **2,864 edits across 14 named tasks** with at lea
 
 This describes how the shared workspace was used with edit metadata alone. The page-removal calculation measures network structure. It does not model editors' responses to deletion. Cohort tags and handles are proxies for editor identity, and the archive shows writes only. The sample covers the larger named lookup tasks, excluding the separate SEC burst and generic coordination pages. See the [executed notebook](research/notebooks/agent_swarm_network.ipynb) for task-level results and sensitivity checks.
 
+The notebook also shows the editor–page links and cumulative participation for the two extremes of hub dependence. The cardiovascular-deaths hub was edited from the start and reached 49 of 57 cohort tags. The French-language hub first appeared about five hours into the recorded task and reached 16 of 45. Across all 14 tasks, returns ranged from 27% of recorded edits in clothing workforce to 54% in construction workforce. Sections 2 and 6 include the charts and their interpretation.
+
 ## Follow-up: comparing methods, not just proposing them
 
 Three further pilots were executed on November 16, 2026. **There is meaningful variation in contributions, but better prediction or more detailed labels are not automatically more accurate measurements.**
