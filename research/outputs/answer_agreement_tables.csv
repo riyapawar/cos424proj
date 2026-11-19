@@ -1,0 +1,10 @@
+group,answers,agree,agree_near,same_as_first_answer,table,same_as_earlier_majority
+1st,121,0.917,0.942,,order,
+2nd,121,0.934,0.959,0.9090909090909091,order,
+3rd-5th,265,0.962,0.974,0.9169811320754717,order,
+6th-10th,174,0.966,0.977,0.9080459770114943,order,
+11th-20th,146,0.986,0.993,0.8904109589041096,order,
+21st+,244,0.701,0.963,0.680327868852459,order,
+nothing posted yet,97,0.928,0.938,,exposure,
+only on pages it had not saved on,527,0.875,0.966,,exposure,0.87109375
+on a page the agent saved on,447,0.919,0.98,,exposure,0.9041095890410958

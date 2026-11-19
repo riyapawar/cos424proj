@@ -1,0 +1,20 @@
+{
+  "analysis_date": "2026-11-17",
+  "source_commit": "732ca65678bcd0edc845905fb8129629afb620de",
+  "new_paid_llm_calls": 0,
+  "unit": "arrival = an author's first own report of answering round r; sample = rounds 2+ by authors with an earlier post",
+  "arrivals_all": 955,
+  "arrivals_sample": 537,
+  "authors": 321,
+  "tasks": 28,
+  "named_subject_with_report": 0.365,
+  "named_subject_without_report": 0.1412,
+  "difference": 0.2239,
+  "difference_ci": [
+    0.0615,
+    0.3211
+  ],
+  "named_value_with_report": 0.3164,
+  "named_value_without_report": 0.1176,
+  "forewarned_without_save_on_report_page": 0.4788
+}

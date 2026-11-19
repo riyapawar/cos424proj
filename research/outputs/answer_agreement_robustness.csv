@@ -1,0 +1,7 @@
+variant,answers,questions,first,later,difference,lo,hi
+main,1071,121,0.917,0.896,0.022,-0.063,0.085
+questions with at least 5 agents,889,65,0.923,0.887,0.036,-0.032,0.084
+questions with at least 10 agents,650,26,0.923,0.865,0.058,-0.08,0.146
+without OECD equity,793,106,0.943,0.969,-0.026,-0.08,0.015
+round 2 and later,789,81,0.914,0.908,0.005,-0.057,0.054
+near-agreement outcome,1071,121,0.942,0.973,-0.03,-0.073,0.006

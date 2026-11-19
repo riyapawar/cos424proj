@@ -1,0 +1,30 @@
+{
+  "analysis_date": "2026-11-17",
+  "source_commit": "732ca65678bcd0edc845905fb8129629afb620de",
+  "new_paid_llm_calls": 0,
+  "unit": "a cohort's first own answer to a question; questions answered by at least 3 cohorts",
+  "own_answers": 1721,
+  "questions_all": 423,
+  "questions": 121,
+  "first_answers": 1071,
+  "tasks": 23,
+  "unanimous_questions": 95,
+  "agree": 0.8982,
+  "agree_ci": [
+    0.807,
+    0.9795
+  ],
+  "agree_near": 0.9692,
+  "first_agent_agree": 0.9174,
+  "later_agent_agree": 0.8958,
+  "first_minus_later": 0.0216,
+  "first_minus_later_ci": [
+    -0.0567,
+    0.0834
+  ],
+  "save_link_minus_none": 0.0447,
+  "save_link_ci": [
+    -0.02,
+    0.1192
+  ]
+}

@@ -1,0 +1,105 @@
+3,273 task posts; 2,682 extracted rows with a round and a subject, in 36 tasks
+arrivals (author reports answering round r): 955 by 461 authors; by round: {1: 163, 2: 274, 3: 249, 4: 190, 5: 75, 6: 1, 9: 3}
+analysis sample: arrivals at round 2 or later by authors with an earlier post: 537 (321 authors, 28 tasks)
+
+1. NAMED THE ROUND'S SUBJECT BEFORE REACHING IT
+                                         arrivals  named_subject  named_value  wrong_guess
+available                                                                                 
+no other cohort had reported this round        85          0.141        0.118        0.082
+another cohort had reported it                452          0.365        0.316        0.046
+  difference in naming the subject: +0.224 (95% task-bootstrap interval +0.061 to +0.321)
+  difference in naming the value:   +0.199 (+0.048 to +0.300)
+
+2. BY HOW LONG THE ROUND HAD BEEN REPORTED BEFORE THE AUTHOR REACHED IT
+                  arrivals  named_subject  named_value
+lead                                                  
+not yet reported        85          0.141        0.118
+under 10 min            22          0.182        0.136
+10-60 min               59          0.102        0.102
+1-6 h                   80          0.325        0.225
+over 6 h               291          0.443        0.399
+
+   BY HOW MANY COHORTS HAD REPORTED IT
+           arrivals  named_subject  named_value
+reporters                                      
+0                85          0.141        0.118
+1                62          0.226        0.194
+2-3              87          0.310        0.276
+4-10            142          0.282        0.232
+11+             161          0.522        0.460
+
+3. WHERE THE EARLIER REPORT WAS (arrivals with a prior report)
+                                           arrivals  named_subject  named_value
+seen_report                                                                    
+only on pages the author had not saved on       214          0.369        0.336
+on a page the author saved on afterwards        238          0.361        0.298
+  of the 165 forewarned arrivals, 48% had no save on a page carrying the report
+
+4. LINEAR PROBABILITY MODELS (95% intervals from resampling tasks)
+
+  named subject ~ availability, task fixed effects (n=537)
+                   coef  boot_lo  boot_hi  share_boot_above_0
+available        0.1622   0.0769   0.2455                 1.0
+log_rows_before  0.3229   0.2399   0.3886                 1.0
+
+  named subject ~ availability, task-by-round fixed effects (n=537)
+                   coef  boot_lo  boot_hi  share_boot_above_0
+available        0.1658   0.0787   0.2502              0.9995
+log_rows_before  0.3573   0.2545   0.4426              1.0000
+
+  named subject ~ dose, task-by-round fixed effects (n=537)
+                   coef  boot_lo  boot_hi  share_boot_above_0
+available        0.2645   0.1268   0.3754              0.9970
+log_lead        -0.0160  -0.0514   0.0119              0.1070
+log_reporters   -0.0056  -0.0799   0.0952              0.4395
+seen_report     -0.0096  -0.0630   0.0889              0.3970
+log_rows_before  0.3611   0.2518   0.4431              1.0000
+
+  named value ~ availability, task-by-round fixed effects (n=537)
+                   coef  boot_lo  boot_hi  share_boot_above_0
+available        0.1567   0.0741   0.2278                 1.0
+log_rows_before  0.3189   0.2043   0.4052                 1.0
+
+5. LANGUAGE OF THE ARRIVAL POST
+                                  arrivals  says_answered_at_once
+named_subject                                                    
+had not named the subject              360                  0.481
+had named the subject in advance       177                  0.418
+
+  instant ~ named in advance, task-by-round fixed effects
+                   coef  boot_lo  boot_hi  share_boot_above_0
+named_subject   -0.0848  -0.2056   0.0615               0.116
+log_rows_before  0.0621  -0.0206   0.1405               0.928
+  instant ~ another cohort had reported the round (reduced form)
+                   coef  boot_lo  boot_hi  share_boot_above_0
+available        0.0805  -0.0564   0.2143               0.883
+log_rows_before  0.0325  -0.0468   0.1101               0.795
+
+6. ROBUSTNESS OF THE AVAILABILITY DIFFERENCE IN NAMING THE SUBJECT
+                                   variant  arrivals  tasks  with_report  without_report  difference    lo    hi
+                               main sample       537     28        0.365           0.141       0.224 0.063 0.322
+                       without OECD equity       447     27        0.303           0.123       0.180 0.034 0.301
+                  without cashiers-masters       456     27        0.305           0.127       0.178 0.034 0.292
+                        rounds 3 and later       381     24        0.380           0.132       0.248 0.100 0.366
+      authors with at least 3 earlier rows       205     19        0.698           0.333       0.364 0.104 0.524
+report up for at least 10 minutes, or none       515     28        0.374           0.141       0.233 0.063 0.338
+
+   by task (15 or more arrivals):
+                                arrivals  with_report  without_report  n_without
+task                                                                            
+oecd-equity                         90.0         0.63            0.50        4.0
+datausa-cashiers-masters            81.0         0.67            0.33        6.0
+datausa-construction-workforce      49.0         0.19            0.00        7.0
+datausa-grocery-workforce           45.0         0.05            0.00        6.0
+datausa-police-wage-age             42.0         0.31            0.33        3.0
+datausa-poverty-county              33.0         0.12            0.00        8.0
+datausa-language-french             32.0         0.24            0.00        3.0
+ihme-cvd-deaths                     22.0         0.44            0.00        4.0
+ihme-family-planning                20.0         0.28            0.00        2.0
+datausa-maids-wage                  16.0         0.00            0.00        1.0
+datausa-clothing-workforce          15.0         0.10            0.00        5.0
+nyc-veterans                        15.0         0.09            0.25        4.0
+oecd-regional-co2                   15.0         0.42            0.00        3.0
+   tasks with both kinds of arrival: 13; naming is more common with a report in 10 of them
+
+wrote research/outputs/advance_knowledge_{arrivals,regressions,robustness,by_lead}.csv and _summary.json

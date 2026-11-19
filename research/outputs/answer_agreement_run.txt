@@ -1,0 +1,80 @@
+1,721 own answers to 423 questions by 503 agents in 34 tasks
+first answers per agent and question: 1,435; questions answered by at least 3 agents: 121 (1,071 first answers, 23 tasks)
+
+1. OVERALL AGREEMENT (first answers, each compared with the most common answer of the OTHER agents)
+  questions: 121; unanimous: 95 (79%); median agents per question 5
+  an agent gives the others' most common answer: 89.8% (95% task-bootstrap interval 80.7% to 97.9%)
+  the same, counting answers within 1% as equal:  96.9% (95.1% to 98.1%)
+  chance that two agents answering the same question agree exactly (mean over questions): 89.7%
+  mean number of distinct answers per question: 1.29
+
+2. THE FIRST AGENT TO ANSWER (nothing about the question was on the wiki)
+                                    answers  agree  agree_near
+is_first                                                      
+every later agent                       950  0.896       0.973
+first agent to answer the question      121  0.917       0.942
+  first minus later: +0.022 (-0.057 to +0.083)
+
+3. BY THE ORDER IN WHICH AGENTS ANSWERED THE QUESTION
+           answers  agree  agree_near same_as_first_answer
+order_bin                                                 
+1st            121  0.917       0.942                  NaN
+2nd            121  0.934       0.959             0.909091
+3rd-5th        265  0.962       0.974             0.916981
+6th-10th       174  0.966       0.977             0.908046
+11th-20th      146  0.986       0.993             0.890411
+21st+          244  0.701       0.963             0.680328
+  agreement on log(order), question fixed effects:
+             coef  boot_lo  boot_hi
+log_order -0.0697  -0.1598   0.0565
+
+4. BY WHAT THE AGENT COULD HAVE SEEN WHEN IT ANSWERED
+                                   answers  agree  agree_near same_as_earlier_majority
+tier                                                                                  
+nothing posted yet                      97  0.928       0.938                      NaN
+only on pages it had not saved on      527  0.875       0.966                 0.871094
+on a page the agent saved on           447  0.919       0.980                  0.90411
+  saved on a page carrying a value, minus not: +0.045 (-0.020 to +0.119)
+  agreement on save link and log(values already posted), question fixed effects:
+             coef  boot_lo  boot_hi
+linked     0.0412  -0.0001   0.0648
+log_prior -0.0833  -0.2017   0.0421
+
+5. WHERE THE DISAGREEMENT IS  (109 of 1071 first answers differ from the others' most common answer)
+                                answers  questions  agree  agree_near  share_of_all_disagreement
+task                                                                                            
+oecd-equity                         278         15  0.705       0.975                      0.752
+datausa-cashiers-masters            200          8  0.970       0.970                      0.055
+datausa-grocery-workforce           103         16  0.971       0.971                      0.028
+datausa-poverty-county               89         15  0.966       0.966                      0.028
+datausa-construction-workforce       84         13  0.976       0.976                      0.018
+datausa-language-french              67          7  0.866       0.866                      0.083
+datausa-police-wage-age              54          6  1.000       1.000                      0.000
+ihme-family-planning                 43          5  0.977       0.977                      0.009
+nyc-veterans                         20          5  1.000       1.000                      0.000
+datausa-maids-wage                   20          3  1.000       1.000                      0.000
+oecd-regional-co2                    19          3  1.000       1.000                      0.000
+datausa-clothing-workforce           17          3  1.000       1.000                      0.000
+  questions holding half of all disagreement: 3 of 121
+  disagreements that are the same number up to rounding: 70%
+
+6. ROBUSTNESS OF 'FIRST MINUS LATER'
+                          variant  answers  questions  first  later  difference     lo    hi
+                             main     1071        121  0.917  0.896       0.022 -0.063 0.085
+ questions with at least 5 agents      889         65  0.923  0.887       0.036 -0.032 0.084
+questions with at least 10 agents      650         26  0.923  0.865       0.058 -0.080 0.146
+              without OECD equity      793        106  0.943  0.969      -0.026 -0.080 0.015
+                round 2 and later      789         81  0.914  0.908       0.005 -0.057 0.054
+           near-agreement outcome     1071        121  0.942  0.973      -0.030 -0.073 0.006
+
+7. LATER AGENTS, BY HOW THEY SAY THEY GOT THEIR ANSWER: do they match the first answer ever given?
+                                      answers same_as_first_answer  same_up_to_rounding  agrees_with_others
+says                                                                                                       
+gives no basis                            786             0.918575                0.945               0.950
+checked the source (names a method)        76             0.315789                0.961               0.421
+checked the source (no method named)       60                  0.6                0.833               0.767
+credits another agent                      28             0.892857                0.964               0.929
+  checked minus not, same as the first answer up to rounding: -0.042 (-0.308 to +0.037)
+  without OECD equity: checkers match the first answer exactly 77.6% of the time (n=49); others 93.9% (n=638)
+
+wrote research/outputs/answer_agreement_{answers,questions,robustness,tables}.csv and _summary.json
