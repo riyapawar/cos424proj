@@ -3,6 +3,7 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+!data/processed/llm_*.parquet
 
 # python
 __pycache__/
@@ -28,3 +29,11 @@ research/outputs/*_saves.parquet
 
 # Local lecture text index
 research/lecture_notes/
+
+# report build artefacts
+report/*.aux
+report/*.log
+report/*.out
+
+# the report (text, PDF and figure files) is kept out of the repository
+report/

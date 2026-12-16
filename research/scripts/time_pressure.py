@@ -12,7 +12,7 @@ import statsmodels.formula.api as smf
 from statsmodels.stats.multitest import multipletests
 
 ROOT = Path(__file__).resolve().parents[2]
-SNAP = ROOT / 'research/miguel_snapshot'
+SNAP = ROOT
 OUT = ROOT / 'research/outputs'
 sys.path.insert(0, str(SNAP / 'src'))
 from peerinf import answers, saves as save_utils

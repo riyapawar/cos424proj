@@ -1,0 +1,59 @@
+====================================================================================
+229 examples, 82 minority picks. Neighbours per example: all holders 31.7 on average, holders A could have seen 1.6 (59% have none)
+
+====================================================================================
+HELD-OUT PREDICTION
+model                                       leave one task out    OECD, folds by agent
+                                       AUC   PR-AUC  bal.acc         AUC   bal.acc
+persistence (no fit)                  0.59     0.43     0.54        0.60      0.55
+interaction-free                      0.37     0.28     0.48        0.58      0.56
+mean-field (all holders)              0.52     0.41     0.53        0.56      0.59
+one coupling (all holders)            0.34     0.28     0.48        0.60      0.57
+checked split (all holders)           0.86     0.74     0.81        0.84      0.72
+one coupling (seen holders)           0.35     0.27     0.48        0.60      0.59
+checked split (seen holders)          0.55     0.50     0.57        0.64      0.55
+checked split + precision             0.86     0.74     0.81        0.84      0.75
+precision only                        0.51     0.37     0.50        0.71      0.68
+
+====================================================================================
+COUPLINGS (fit on all examples; per neighbour, on the logit scale)
+90% interval from 500 bootstrap resamples of agents. A positive coupling means a neighbour
+holding the minority pushes A toward the minority (and one holding the majority, toward the majority).
+
+  one coupling (all holders)
+    sum_all            -0.019   [-0.045, +0.006]
+
+  checked split (all holders)
+    sum_all_chk        +0.363   [+0.268, +0.544]
+    sum_all_unchk      -0.007   [-0.038, +0.024]
+    checked - unchecked  +0.370   [+0.288, +0.542]   share of resamples > 0: 100%
+
+  checked split + precision
+    sum_all_chk        +0.317   [+0.237, +0.498]
+    sum_all_unchk      -0.002   [-0.033, +0.035]
+    checked - unchecked  +0.319   [+0.242, +0.490]   share of resamples > 0: 100%
+
+  checked split (seen holders)
+    sum_seen_chk       +2.376   [+1.569, +16.689]
+    sum_seen_unchk     -0.047   [-0.241, +0.091]
+    checked - unchecked  +2.423   [+1.597, +16.777]   share of resamples > 0: 100%
+
+====================================================================================
+LABEL-BIAS CHECK (paper appendix C.2): is the checked side just the more precise one?
+min_more_precise = +1 when the minority answer has more decimals than the majority (after parsing,
+so 9.69 vs 9.7), -1 when fewer, 0 when equal.
+y                 picked majority  picked minority
+min_more_precise                                  
+-1.0                           17                0
+ 0.0                           73                6
+ 1.0                           57               76
+
+  within examples where the minority is the more precise answer (n = 133, 76 minority picks):
+    AUC of (checked minority holders - checked majority holders): 0.80
+     examples  picked_minority
+net                           
+<0         26             0.19
+0          12             0.33
+1-2        28             0.50
+>2         67             0.79
+  tasks in this subset: {'oecd-equity': 133}

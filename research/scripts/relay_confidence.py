@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-SNAP = ROOT / 'research/miguel_snapshot'
+SNAP = ROOT
 sys.path.insert(0, str(SNAP / 'src'))
 from peerinf.answers import parse_value
 

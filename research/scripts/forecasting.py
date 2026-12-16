@@ -7,10 +7,10 @@ import re,json,sys
 import numpy as np
 import pandas as pd
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'research/miguel_snapshot/src'))
+sys.path.insert(0,str(ROOT/'src'))
 from peerinf.saves import cohort_of, norm_cohort
 OUT=ROOT/'research/outputs'; OUT.mkdir(exist_ok=True)
-s=pd.read_parquet(ROOT/'research/miguel_snapshot/data/processed/saves.parquet')
+s=pd.read_parquet(ROOT/'data/processed/saves.parquet')
 # Restrict to coherent subject vocabularies, avoiding learned numeric answers.
 # explicit list (multiword names preserved)
 states=['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming']

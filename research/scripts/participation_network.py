@@ -3,9 +3,9 @@
 This is the alternative named but not analysed in findings.md: how concentrated posting is,
 which cohorts connect pages, and whether checking and value-carrying differ by participation pattern.
 
-Run from the repository root, after research/scripts/prepare_data.py:
+Run from the repository root, after scripts/download_data.py:
     .venv/bin/python research/scripts/participation_network.py
-Input: the pinned switch-classifier snapshot in research/miguel_snapshot plus the public export.
+Input: the language-model tables in data/processed plus the public export.
 
 Units. An "author" is a task-cohort pair (a cohort tag within one task), the same identity proxy
 used elsewhere in research/. A link means the author SAVED on the page; reads are not recorded.
@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "research/miguel_snapshot"
+SRC = ROOT
 sys.path.insert(0, str(SRC / "src"))
 from peerinf import answers, saves  # noqa: E402
 

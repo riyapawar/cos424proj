@@ -10,35 +10,49 @@ Data: the public reconstruction published by the Nightingale Collective at <http
 ## Repository layout
 
 ```
-proposal/                 Milestone 2 proposal (PDF + LaTeX source) and the Milestone 1 ideation doc
 notebooks/
-  01_initial_analysis.ipynb   the single main notebook: loading, EDA, intervention timeline, before/after analysis
-src/dsewiki/              all implementation logic (imported by the notebook)
-  load.py                 read the export (jsonl / jsonl.gz / zip), normalise keys, parse timestamps
-  preprocess.py           per-edit and per-page features (awareness keywords, ZZZ pages, lifetimes, resurrection)
-  events.py               moderator timeline: deletion sweeps, documented milestones, phase labels, event windows
-  analysis.py             before/after summaries, Kaplan–Meier page survival, agent response to deletions, pre/post tests
-  causal.py               Milestone 3 design: moderation/swarm overlap, deletion-targeting model, matched difference-in-differences
+  final_analysis.ipynb        the single main notebook for the final report (Milestone 3)
+  01_initial_analysis.ipynb   the Milestone 2 notebook
+src/dsewiki/              moderation, descriptive and network logic
+  load.py, preprocess.py  read the export; per-save and per-page features
+  events.py, analysis.py  moderator timeline, deletion sweeps, before/after summaries
+  causal.py               matched difference-in-differences around each sweep
+  write_network.py        handle-page network of every signed save, with a chance baseline
+  editing_network.py      hubs, joins and returns within lookup tasks
+  report_figs.py          figures drawn from research/outputs
   plots.py                matplotlib helpers
-scripts/download_data.py  fetches full-wiki-logs.zip into data/raw/ and verifies checksums
-tests/                    synthetic fixture + smoke tests for the pipeline
-data/raw/                 the export (not committed; see below)
-data/processed/           parquet tables written by the notebook
-figures/                  PNGs written by the notebook
+src/peerinf/              answers, disputes and the pick models
+  saves.py, answers.py    the saves table; own answers per question
+  extract.py, stance.py, basis.py   the three language-model passes
+  conformity.py           disputed answers, the label, the 17 features
+  glauber.py              the pull model
+  evaluate.py             held-out scoring, shuffle test, weights, pull tables, hand-label scoring
+research/scripts/         page_choice, participation_network, answer_agreement, advance_knowledge (and earlier screens)
+research/outputs/         tables those scripts write; final_numbers.csv holds every number the report quotes
+scripts/
+  download_data.py        fetches the public export into data/raw and verifies checksums
+  build_final_notebook.py writes notebooks/final_analysis.ipynb from a cell list
+  llm_*.py, fit_glauber.py  the language-model passes (paid API) and the pull-model fit
+data/raw/                 the export (not committed)
+data/processed/           llm_*.parquet are committed; the other tables are rebuilt from the export
+data/labels/              hand-labelling sheets and their codebook
+report/                   final report (LaTeX) and its figures
+tests/                    synthetic fixtures and tests
 ```
 
 ## Reproducing the analysis
 
 ```bash
 git clone <this repo> && cd dsewiki-moderation
-python -m venv .venv && .venv\Scripts\activate        # Windows;  source .venv/bin/activate on macOS/Linux
+python -m venv .venv && .venv\Scriptsctivate        # Windows;  source .venv/bin/activate on macOS/Linux
 pip install -r requirements.txt
-python scripts/download_data.py                        # ~4 MB; or download full-wiki-logs.zip manually into data/raw/
-python tests/test_pipeline.py                          # optional: smoke-test the pipeline on synthetic data
-jupyter notebook notebooks/01_initial_analysis.ipynb   # Run All
+python scripts/download_data.py                        # about 4 MB, into data/raw
+python -m pytest                                       # optional
+jupyter nbconvert --to notebook --execute --inplace notebooks/final_analysis.ipynb   # about 6 minutes
 ```
 
-The notebook starts by checking the loaded row counts against the counts published on the download page (14,591 saves, 5,217 deletions, 4 reverts, 101 probes, 4,579 pages, 3,103 names), so a parsing problem shows up before any analysis.
+The notebook makes no paid API calls: the language-model passes were run once and their outputs are in
+`data/processed/llm_*.parquet`. Random seeds are fixed (424).
 
 ## Data notes
 

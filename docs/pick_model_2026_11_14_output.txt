@@ -1,0 +1,110 @@
+==============================================================================
+EXAMPLES
+257 answers given while other agents' answers disagreed; 82 picked a minority answer (32%)
+dropped: 29 with a tie for most common, 15 giving a new value
+                                examples  minority
+task                                              
+oecd-equity                          150        76
+datausa-language-french               45         4
+datausa-cashiers-masters              28         1
+ihme-cvd-deaths                       23         0
+datausa-construction-workforce         4         1
+datausa-transport-production           4         0
+datausa-finance-gender-gap             2         0
+datausa-sector61-state                 1         0
+
+==============================================================================
+HELD-OUT PERFORMANCE (leave one task out; base rate of minority picks = 0.32, so PR-AUC of a coin flip ~ 0.32)
+features                                        AUC  PR-AUC  AUC excl. OECD
+baseline                                       0.22    0.21            0.35
++ consensus                                    0.36    0.25            0.62
+  (consensus alone)                            0.30    0.24            0.66
++ momentum                                     0.86    0.74            0.88
+  (momentum alone)                             0.85    0.72            0.86
++ exposure                                     0.86    0.73            0.84
+  (exposure alone)                             0.25    0.26            0.44
++ talk                                         0.87    0.74            0.78
+  (talk alone)                                 0.54    0.31            0.54
++ own                                          0.87    0.76            0.80
+  (own alone)                                  0.29    0.28            0.69
++ basis                                        0.88    0.79            0.68
+  (basis alone)                                0.83    0.77            0.74
+gradient boosting, all features                0.63    0.50            0.42
+
+within OECD equity only (5 folds split by agent):
+  baseline             AUC 0.46   PR-AUC 0.48
+  all features         AUC 0.83   PR-AUC 0.85
+
+==============================================================================
+SANITY CHECK: shuffle the labels within each task, refit (all features, 200 times)
+real AUC 0.88; shuffled AUC mean 0.32, 95th pct 0.60; p = 0.005
+
+==============================================================================
+COEFFICIENTS (logistic, all features, standardised; + means more likely to pick the minority)
+90% interval from 300 bootstrap resamples of agents
+                      group  coef  lo90  hi90 clear
+q_age              baseline  0.27 -0.09  0.62      
+agent_writes       baseline  0.24 -0.09  0.69      
+maj_share         consensus -0.12 -0.44  0.26      
+recent_maj_share   momentum -0.62 -1.17 -0.12     *
+since_maj          momentum -0.17 -0.60  0.23      
+since_min          momentum -0.26 -0.64  0.12      
+seen_maj           exposure -0.44 -0.81 -0.12     *
+seen_min           exposure  0.42  0.13  0.69     *
+for_maj                talk  0.35 -0.03  0.79      
+for_min                talk  0.09 -0.33  0.53      
+rejects_maj            talk  0.56  0.12  0.96     *
+rejects_min            talk -0.23 -0.61  0.20      
+prev_own                own -0.50 -0.86 -0.23     *
+maj_checked           basis -0.76 -1.14 -0.43     *
+min_checked           basis  0.40 -0.03  1.04      
+maj_peer              basis -0.39 -0.83 -0.03     *
+min_peer              basis -0.40 -0.76 -0.02     *
+
+==============================================================================
+CONFOUND CHECK: on OECD equity, is momentum just 'this answer came after the trigger post'?
+  before trigger: 31 examples, 13% minority; after: 119 examples, 61% minority
+  baseline + trigger timing                 AUC 0.64
+    + recent_maj_share                      AUC 0.80
+  after the trigger only (n = 119):
+    baseline + time since trigger           AUC 0.50
+      + recent_maj_share                    AUC 0.72
+    share picking the minority, by majority's share of the last 5 answers:
+                  examples  picked_minority
+recent_maj_share                           
+0-0.2                   47             0.79
+0.2-0.6                 43             0.65
+0.6-1                   29             0.24
+
+==============================================================================
+MOMENTUM VS BASIS: does 'how many agents on each side checked for themselves' absorb momentum?
+  corr(recent_maj_share, min_checked) = -0.87
+  leave one task out:
+    baseline + recent_maj_share              AUC 0.84
+    baseline + basis                         AUC 0.82
+    baseline + basis + recent_maj_share      AUC 0.84
+  OECD after the trigger (folds by agent):
+    timing + recent_maj_share                AUC 0.72
+    timing + basis                           AUC 0.76
+    timing + basis + recent_maj_share        AUC 0.76
+
+==============================================================================
+FEATURE MEANS BY OUTCOME
+y                 picked majority  picked minority
+q_age                        6.70             7.76
+agent_writes                 2.04             2.27
+maj_share                    0.82             0.76
+recent_maj_share             0.82             0.36
+since_maj                    2.86             3.15
+since_min                    4.47             2.67
+seen_maj                     0.33             0.39
+seen_min                     0.15             0.20
+for_maj                      2.26             3.14
+for_min                      1.31             3.32
+rejects_maj                  0.33             1.51
+rejects_min                  0.51             0.26
+prev_own                     0.21             0.02
+maj_checked                  0.82             0.19
+min_checked                  0.34             1.70
+maj_peer                     0.39             0.57
+min_peer                     0.07             0.19

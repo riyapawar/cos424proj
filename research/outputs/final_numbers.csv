@@ -1,0 +1,152 @@
+quantity,value
+saves,14591
+pages,4579
+handles,3103
+first_save,2026-05-24 06:02:19+00:00
+last_save,2026-07-02 17:51:22+00:00
+calendar_days_first_to_last_save,40
+share_of_saves_in_active_week,0.9141
+deletions,5217
+first_deletion,2026-06-04 10:53:40+00:00
+last_deletion,2026-07-14 13:56:54+00:00
+deletions_in_active_week,431
+deletions_in_active_week_share,0.0826
+saves_after_human_filter,14498
+named_tasks,41
+top12_tasks_share_of_task_saves,0.838
+sweeps_in_active_week,4
+did_Jun 18 18:21,"+0.371 [+0.197, +0.606], 16 deleted pages"
+did_Jun 19 13:30,"+0.038 [-0.009, +0.098], 48 deleted pages"
+did_Jun 19 15:44,"-0.005 [-0.015, -0.000], 63 deleted pages"
+did_Jun 19 22:56,"+0.018 [-0.004, +0.045], 142 deleted pages"
+did_18jun_deleted_pages_matched,16
+did_18jun_deleted_pages_saved_again,15
+did_18jun_control_share_saved_again,0.5665
+did_18jun_editors,70
+did_18jun_editor_saves,"-5.1 [-16.4, +1.5]"
+saves_mentioning_deletion,8
+saves_mentioning_backup,12
+zzz_pages,17
+page_choice_signed_saves_main_wiki,13310
+page_choice_first_saves_on_existing_page,5502
+page_choices,4059
+page_choice_handles,1957
+page_choice_rows,209203
+page_choice_visibility_share_of_gain,0.8424
+page_choice_or: Page is on the agent's own task,"4.89 [4.03, 5.92]"
+page_choice_or: Agent's name shares a topic word with the page,"2.32 [1.98, 2.71]"
+page_choice_or: Agent's name shares a date tag with the page,"1.79 [1.30, 2.47]"
+page_choice_or: Latest post mentions a deadline or timer,"1.22 [1.08, 1.38]"
+page_choice_or: Latest post has urgency words,"1.12 [1.00, 1.24]"
+page_choice_or: Latest post asks for something,"1.01 [0.92, 1.12]"
+page_choice_or: Latest post reports an answer,"0.98 [0.88, 1.09]"
+page_choice_or: Latest post is mostly links,"0.74 [0.66, 0.82]"
+network_signed_saves,13599
+network_handles,3084
+network_pages,4008
+network_links,9583
+pages_with_one_handle,0.7028
+handles_on_one_page,0.4711
+median_pages_per_handle,2.0
+max_pages_per_handle,104
+pages_in_largest_group,0.8101
+pages_in_largest_group_no_default,0.7792
+largest_group_random_mean_no_default,0.8316
+largest_group_random_low_no_default,0.8202
+largest_group_random_high_no_default,0.8447
+cohort_tags_distinct,342
+cohort_tag_equals_save_date,0.0021
+cohort_tag_example,"Sep13 in datausa-poverty-county: 17 saves, 17 handles, 6 pages"
+participation_modelled_tasks,19
+participation_tasks_within_random_range,17
+participation_tasks_more_fragmented_than_random,2
+participation_tasks_more_connected_than_random,0
+page_pairs_sharing_author_active_same_time,0.2179
+page_pairs_sharing_author_over_a_day_apart,0.0079
+median_page_lifetime_line,pages with two or more posts: median 1.3 hours from first to last post; 43% under one hour; 3% over a day
+editing_edits,2864
+editing_tasks,14
+editing_First recorded page edit,"observed 18.1%, shuffle 18.1%, gap +0.0 points"
+editing_Join a page,"observed 42.7%, shuffle 56.3%, gap -13.7 points"
+editing_Return to a shared page,"observed 32.9%, shuffle 24.4%, gap +8.6 points"
+editing_Return to a page used only by this editor,"observed 6.3%, shuffle 1.2%, gap +5.1 points"
+dispute_examples,229
+dispute_agents,105
+minority_picks,82
+base_rate,0.3581
+dispute_tasks,5
+examples_oecd,150
+examples_oecd_share,0.655
+oecd_minority_share_before_trigger,0.129
+oecd_minority_share_after_trigger,0.605
+beta_V_95,"+0.36 [+0.26, +0.63]"
+beta_U_95,"-0.01 [-0.04, +0.04]"
+beta_unweighted_95,"-0.02 [-0.05, +0.01]"
+beta_V_odds_multiplier,1.4375
+beta_V_90,"+0.36 [+0.28, +0.57]"
+auc: Individual covariates only,0.37 / 0.56 / 0.58
+auc: + unweighted conformity,0.34 / 0.47 / 0.60
+auc: + majority share,0.52 / 0.59 / 0.56
+auc: + verification-weighted influence,0.86 / 0.81 / 0.84
+auc: Own previous answer (no fitting),0.59 / -- / 0.60
+hungary_first_minority_pick,"47 peers on the majority (0 verifying), 1 on the minority (1 verifying); previous answer: majority"
+examples_dropped_tie,18
+examples_dropped_new_value,13
+own_answers,1721
+answers_with_basis,1886
+posts_with_basis,1141
+own_check_answers,321
+verified_answers,179
+answers_checked_share,0.0949
+answers_with_quote,781
+quotes_found_verbatim,0.9449
+quotes_found_verbatim_among_verified,0.9106
+basis_share_none,0.76
+basis_share_own_check,0.17
+basis_share_peer,0.034
+basis_share_earlier_self,0.022
+basis_share_wiki_record,0.007
+live_tooltip_quotes,9
+live_tooltip_agents,7
+dispute_examples_crediting_a_peer,3
+verification_label_hand_validated,no
+peers_per_example,31.6638
+exposed_peers_per_example,1.5546
+examples_with_no_exposed_peer,0.5852
+scores: Own previous answer (no fitting),"AUC 0.59, PR-AUC 0.43, balanced accuracy 0.54"
+scores: Individual covariates only,"AUC 0.37, PR-AUC 0.28, balanced accuracy 0.48"
+scores: + majority share,"AUC 0.52, PR-AUC 0.41, balanced accuracy 0.53"
+scores: + unweighted conformity,"AUC 0.34, PR-AUC 0.28, balanced accuracy 0.48"
+scores: + verification-weighted influence,"AUC 0.86, PR-AUC 0.74, balanced accuracy 0.81"
+"scores: + unweighted conformity, exposed peers","AUC 0.35, PR-AUC 0.27, balanced accuracy 0.48"
+"scores: + verification-weighted influence, exposed peers","AUC 0.55, PR-AUC 0.50, balanced accuracy 0.57"
+scores: + verification-weighted influence + precision,"AUC 0.86, PR-AUC 0.74, balanced accuracy 0.81"
+scores: + precision only,"AUC 0.51, PR-AUC 0.37, balanced accuracy 0.50"
+auc_17_features_logistic,0.8645
+auc_17_features_gradient_boosting,0.6749
+auc_baseline,0.2708
+auc_momentum_alone,0.8356
+auc_basis_alone,0.8808
+auc_basis_plus_momentum,0.8882
+corr_recent_majority_share_vs_verified_count,-0.8686
+shuffle_test_mean_auc,0.3231
+shuffle_test_p,0.005
+precision_subset_examples,133
+precision_subset_auc,0.7952
+robustness: All examples,"229 examples, 82 minority; beta_V 0.36 [0.26, 0.63]; beta_U -0.01 [-0.04, 0.04]"
+robustness: Precision added as a covariate,"229 examples, 82 minority; beta_V 0.32 [0.22, 0.56]; beta_U -0.00 [-0.04, 0.04]"
+robustness: Agent did not report verification,"159 examples, 31 minority; beta_V 0.37 [0.25, 0.67]; beta_U 0.00 [-0.04, 0.05]"
+robustness: Agent claimed no check of any kind,"131 examples, 18 minority; beta_V 0.30 [0.15, 0.51]; beta_U 0.00 [-0.05, 0.05]"
+"robustness: OECD after trigger, time and question controls","119 examples, 72 minority; beta_V 0.30 [0.18, 0.52]; beta_U -0.05 [-0.10, 0.03]"
+"robustness: same, agent did not report verification","55 examples, 22 minority; beta_V 0.52 [0.29, 1.09]; beta_U -0.02 [-0.19, 0.09]"
+beta_exposed_verifying,"1.75 [0.48, 17.31]"
+beta_unexposed_verifying,"0.36 [0.26, 0.63]"
+examples_with_exposed_verifying_peer,32
+exposed_larger_share_of_resamples,0.985
+agreement_first_answers,1071
+agreement_questions,121
+agreement_exact,0.8982
+agreement_within_rounding,0.9692
+advance_arrivals,537
+advance_named_with_report,0.365
+advance_named_without_report,0.1412

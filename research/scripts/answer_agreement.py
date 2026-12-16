@@ -5,9 +5,9 @@ question (nothing to copy), lower for cohorts with no save on a page carrying an
 it should rise as answers accumulate. If agents agree because they are copies of one model reading
 the same source, agreement should be high from the first answer and flat afterwards. No new LLM calls.
 
-Run from the repository root, after research/scripts/prepare_data.py:
+Run from the repository root, after scripts/download_data.py:
     .venv/bin/python research/scripts/answer_agreement.py
-Input: the pinned switch-classifier snapshot in research/miguel_snapshot plus the public export.
+Input: the language-model tables in data/processed plus the public export.
 
 Units. An agent is a cohort tag within a task. An answer is a cohort's FIRST own answer to a question
 (pass-1 status "submitted" or "planned", numeric, cleaned by peerinf.answers). A question is
@@ -22,7 +22,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "research/miguel_snapshot"
+SRC = ROOT
 sys.path.insert(0, str(SRC / "src"))
 from peerinf import answers as an, conformity as cf  # noqa: E402
 

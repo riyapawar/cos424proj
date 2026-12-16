@@ -7,7 +7,7 @@ import sys,re,json,collections,urllib.parse
 import numpy as np
 import pandas as pd
 ROOT=Path(__file__).resolve().parents[2]
-SRC=ROOT/'research/miguel_snapshot'
+SRC=ROOT
 sys.path.insert(0,str(SRC/'src'))
 from peerinf import load,saves,answers
 OUT=ROOT/'research/outputs'; OUT.mkdir(exist_ok=True)

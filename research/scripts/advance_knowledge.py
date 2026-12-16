@@ -6,9 +6,9 @@ either inferred it or got it from another run. This script measures how often th
 depends on whether another cohort had already reported that round, and whether it goes with
 answering at once. No new LLM calls.
 
-Run from the repository root, after research/scripts/prepare_data.py:
+Run from the repository root, after scripts/download_data.py:
     .venv/bin/python research/scripts/advance_knowledge.py
-Input: the pinned switch-classifier snapshot in research/miguel_snapshot plus the public export.
+Input: the language-model tables in data/processed plus the public export.
 
 Units. An author is a task-cohort pair. An "arrival" is the first post in which an author reports
 having answered round r (pass-1 status "submitted", attributed to itself). Rounds, subjects and
@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "research/miguel_snapshot"
+SRC = ROOT
 sys.path.insert(0, str(SRC / "src"))
 from peerinf import answers, saves  # noqa: E402
 

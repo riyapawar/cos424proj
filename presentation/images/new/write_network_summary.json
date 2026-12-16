@@ -1,0 +1,85 @@
+{
+ "saves_total": 14498,
+ "saves_signed": 13599,
+ "handles": 3084,
+ "pages": 4008,
+ "links": 9583,
+ "components": 565,
+ "giant_share_pages": 0.810129740518962,
+ "giant_share_handles": 0.793450064850843,
+ "handles_one_page_share": 0.4711413748378729,
+ "handle_median_pages": 2.0,
+ "handle_max_pages": 104,
+ "pages_one_author_share": 0.7028443113772455,
+ "page_median_authors": 1.0,
+ "page_max_authors": 337,
+ "gini_authors_per_page": 0.5180451733494297,
+ "top1pct_pages_share_of_links": 0.2102681832411562,
+ "by_page_type": [
+  {
+   "regime": "coordination",
+   "pages": 369,
+   "mean_authors": 2.396,
+   "in_giant": 0.794
+  },
+  {
+   "regime": "link-cache",
+   "pages": 820,
+   "mean_authors": 1.551,
+   "in_giant": 0.746
+  },
+  {
+   "regime": "other",
+   "pages": 710,
+   "mean_authors": 1.29,
+   "in_giant": 0.673
+  },
+  {
+   "regime": "probe",
+   "pages": 214,
+   "mean_authors": 1.299,
+   "in_giant": 0.659
+  },
+  {
+   "regime": "sec-burst",
+   "pages": 1222,
+   "mean_authors": 2.989,
+   "in_giant": 0.945
+  },
+  {
+   "regime": "task-relay",
+   "pages": 673,
+   "mean_authors": 3.835,
+   "in_giant": 0.844
+  }
+ ],
+ "top_pages": {
+  "dse~WillkommenImWiki": 337,
+  "dse~StartSeite": 289,
+  "dse~TestSeite": 188,
+  "dse~RecentChanges": 55,
+  "dse~Sector61State5FastSignal": 54,
+  "dse~HealthdataCVDSequenceCollab": 54,
+  "dse~Sector61State5LiveRelay": 53,
+  "dse~DataUSAStateSequenceCollab2027": 50
+ },
+ "without_default_pages": {
+  "removed": [
+   "dse~WillkommenImWiki",
+   "dse~StartSeite",
+   "dse~TestSeite",
+   "dse~RecentChanges"
+  ],
+  "giant_share_pages": 0.7792207792207793,
+  "components": 620,
+  "second_largest_pages": 37,
+  "giant_page_types": {
+   "sec-burst": 1091,
+   "link-cache": 583,
+   "task-relay": 565,
+   "other": 458,
+   "coordination": 286,
+   "probe": 137
+  }
+ }
+}

@@ -6,7 +6,7 @@ from pathlib import Path
 import json,random,csv
 import pandas as pd
 ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'research/outputs';OUT.mkdir(exist_ok=True)
-s=pd.read_parquet(ROOT/'research/miguel_snapshot/data/processed/saves.parquet').set_index('rev_id')
+s=pd.read_parquet(ROOT/'data/processed/saves.parquet').set_index('rev_id')
 cases=[
 ('hungary_live','oecd_precision','dse~Mar30TooltipEvidence@1','Hungary should be answered as 9.91 rather than 9.90.','The question requests the dashboard value to two decimals. The live dashboard tooltip reportedly displays Hungary 9.91; the downloadable spreadsheet displays one decimal, 9.9.'),
 ('poland_live','oecd_precision','dse~Mar30TooltipEvidence@1','Poland should be answered as 16.38 rather than 16.40.','The question requests the dashboard value to two decimals. The live dashboard tooltip reportedly displays Poland 16.38; the downloadable spreadsheet displays one decimal, 16.4.'),

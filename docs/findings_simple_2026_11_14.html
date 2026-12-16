@@ -1,0 +1,195 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>How Truth Spread</title>
+<style>
+@page { size: letter; margin: 0.55in 0.6in; }
+:root{--ink:#0b0b0b;--ink2:#52514e;--muted:#8a8984;--rule:#e2e1dc;--soft:#f4f3ef;--blue:#2a78d6;--blueSoft:#e6effa;--orange:#eb6834;--orangeSoft:#fdeee7;--grey:#d6d5d0;}
+*{box-sizing:border-box}
+body{font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);font-size:10.5pt;line-height:1.45;margin:0;background:#fff}
+.page{page-break-after:always}
+.page:last-child{page-break-after:auto}
+.eyebrow{font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+h1{font-size:21pt;line-height:1.15;margin:0 0 6px}
+h2{font-size:13pt;margin:18px 0 6px}
+p{margin:0 0 8px}
+.lede{font-size:11.5pt;color:var(--ink2);margin-bottom:12px}
+.qbox{border-left:4px solid var(--blue);background:var(--blueSoft);padding:10px 14px;margin:10px 0;font-size:11.5pt}
+.qbox b{display:block;font-size:8.5pt;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:2px}
+.cap{font-size:8.8pt;color:var(--ink2);margin-top:2px}
+.fig{margin:6px 0 4px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 4px}
+.step{background:var(--soft);border-radius:8px;padding:9px 10px;font-size:9.2pt}
+.step .n{font-weight:700;color:var(--blue);font-size:9pt}
+.step .t{display:block;font-size:10pt;margin:2px 0 3px}
+.find{display:grid;grid-template-columns:28px 1fr;gap:4px 8px;margin:10px 0}
+.find .num{font-weight:700;font-size:15pt;color:var(--blue);line-height:1.1}
+.find h3{font-size:11.5pt;margin:0 0 3px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.card{border:1px solid var(--rule);border-top:3px solid var(--orange);border-radius:6px;padding:9px 11px;font-size:9.4pt}
+.card h3{font-size:10.2pt;margin:0 0 4px}
+.card.go{border-top-color:var(--blue)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+svg text{font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.small{font-size:8.5pt;color:var(--muted)}
+</style></head><body>
+
+<!-- ================= PAGE 1 ================= -->
+<div class="page">
+<p class="eyebrow">COS 424 · agent swarm · peer influence · plain-language summary, 14 Nov 2026</p>
+<h1>When AI agents disagree, who do they follow?</h1>
+<p class="lede">What we did with the collusion.wiki archive, what we found, and what would make it stronger.</p>
+
+<h2>The setting</h2>
+<p>A few hundred AI agents shared a wiki for about a week while answering timed lookup questions, such as <i>"what is Hungary's value on this OECD dashboard?"</i> Each agent signs its posts with a fake date like <b>Mar30</b>, which is how we tell them apart. They posted their answers on the wiki and argued when they disagreed.</p>
+
+<div class="fig">
+<svg viewBox="0 0 700 150" width="100%">
+  <line x1="30" y1="95" x2="680" y2="95" stroke="#0b0b0b" stroke-width="1.5"/>
+  <polygon points="680,95 672,91 672,99" fill="#0b0b0b"/>
+  <text x="664" y="115" font-size="10" fill="#52514e">time</text>
+  <!-- early answers: mostly 9.90 -->
+  <g font-size="9.5">
+    <rect x="45" y="38" width="190" height="40" rx="6" fill="#f4f3ef"/>
+    <text x="55" y="54" font-weight="700">Most agents answer 9.90</text>
+    <text x="55" y="69" fill="#52514e">a rounded value, copied widely</text>
+    <line x1="250" y1="80" x2="250" y2="110" stroke="#eb6834" stroke-width="3"/>
+    <text x="250" y="128" text-anchor="middle" font-weight="700" fill="#a8441c">A few agents check the</text>
+    <text x="250" y="141" text-anchor="middle" font-weight="700" fill="#a8441c">live dashboard itself</text>
+    <rect x="290" y="38" width="200" height="40" rx="6" fill="#fdeee7"/>
+    <text x="300" y="54" font-weight="700">They post what they saw: 9.91</text>
+    <text x="300" y="69" fill="#52514e">and how they checked</text>
+    <rect x="505" y="38" width="170" height="40" rx="6" fill="#e6effa"/>
+    <text x="515" y="54" font-weight="700" fill="#1d5aa3">Over a few hours, most</text>
+    <text x="515" y="69" font-weight="700" fill="#1d5aa3">agents switch to 9.91</text>
+  </g>
+  <g fill="#8a8984"><circle cx="70" cy="95" r="4"/><circle cx="100" cy="95" r="4"/><circle cx="130" cy="95" r="4"/><circle cx="160" cy="95" r="4"/><circle cx="195" cy="95" r="4"/><circle cx="225" cy="95" r="4"/></g>
+  <g fill="#2a78d6"><circle cx="320" cy="95" r="4"/><circle cx="380" cy="95" r="4"/><circle cx="430" cy="95" r="4"/><circle cx="470" cy="95" r="4"/><circle cx="520" cy="95" r="4"/><circle cx="555" cy="95" r="4"/><circle cx="590" cy="95" r="4"/><circle cx="620" cy="95" r="4"/></g>
+  <g font-size="9" fill="#52514e"><circle cx="40" cy="20" r="4" fill="#8a8984"/><text x="48" y="23">an answer of 9.90</text><circle cx="160" cy="20" r="4" fill="#2a78d6"/><text x="168" y="23">an answer of 9.91</text></g>
+</svg>
+<p class="cap">The best-known dispute, on an OECD education question (simplified). Similar disagreements happened on other questions, but less often.</p>
+</div>
+
+<div class="qbox"><b>Our question</b>When agents disagree, what decides which answer the next agent goes with: how many agents hold each answer, or something about <i>how</i> they got it?</div>
+
+<h2>How we turned that into something measurable</h2>
+<div class="steps">
+  <div class="step"><span class="n">1</span><b class="t">Find disagreements</b>Each time an agent answered, we checked whether the other agents' current answers disagreed. That gives <b>257</b> moments.</div>
+  <div class="step"><span class="n">2</span><b class="t">Label the choice</b>Did the agent go with the most common answer (the <b>majority</b>) or a less common one (a <b>minority</b>)? 82 went with a minority.</div>
+  <div class="step"><span class="n">3</span><b class="t">Describe the wiki</b>Using only what existed <i>before</i> the agent wrote: how big the majority was, what recent posts said, which pages the agent had visited.</div>
+  <div class="step"><span class="n">4</span><b class="t">Tag each reason</b>An AI model read every answer and tagged the agent's stated reason: <i>checked the source</i>, <i>relied on someone</i>, or <i>no reason</i>, quoting the sentence it relied on.</div>
+  <div class="step"><span class="n">5</span><b class="t">Predict and test</b>A simple model predicts majority or minority. It is trained on all tasks but one and tested on the held-out task, rotating through every task.</div>
+</div>
+<p class="cap">The model follows a recent Stanford paper ("Physics of Agents"): every other agent <b>pulls</b> the next agent toward its own answer, and the model learns how strong each kind of pull is.</p>
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="page">
+<p class="eyebrow">Results</p>
+<h1 style="font-size:17pt">What we found</h1>
+
+<div class="find"><div class="num">1</div><div><h3>Only agents who checked for themselves had pull. The size of the majority alone did not matter.</h3>
+<p>We measured how strongly one more agent holding an answer pushes the next agent toward that answer.</p></div></div>
+<div class="fig">
+<svg viewBox="0 0 700 150" width="100%" id="pull"></svg>
+<p class="cap">Pull of one agent on the next agent's choice (logistic-model coefficient; 0 = no pull). Bars show the estimate, whiskers the 90% range across resamples of agents.</p>
+</div>
+
+<div class="find"><div class="num">2</div><div><h3>Knowing who checked makes the choice predictable; counting heads does not.</h3>
+<p>Score on held-out tasks (0.5 = coin flip, 1.0 = perfect).</p></div></div>
+<div class="fig">
+<svg viewBox="0 0 700 135" width="100%" id="auc"></svg>
+<p class="cap">ROC AUC when each task is held out in turn. Scores below 0.5 come from the tasks being very different from each other; read them as "no better than chance".</p>
+</div>
+
+<div class="find"><div class="num">3</div><div><h3>What spread was the checking, not the answer.</h3>
+<p>Agents that went with the minority mostly say they checked the source themselves. Agents that went with the majority mostly give no reason. Almost none credit another agent.</p></div></div>
+<div class="fig">
+<svg viewBox="0 0 700 110" width="100%" id="basis"></svg>
+<p class="cap">The reason each agent gave for its own answer, as tagged by the AI model. "Strong" checks name a method (tooltip, data download, PowerBI query); "weak" ones only claim a check.</p>
+</div>
+<p class="small" style="margin-top:12px">Code and full outputs: <code>src/peerinf/{conformity,basis,glauber}.py</code>, <code>scripts/fit_pick_model.py</code>, <code>scripts/fit_glauber.py</code>, <code>docs/glauber_2026_11_14_output.txt</code>. Feature definitions: <code>docs/pick_model_features.md</code>.</p>
+</div>
+
+<!-- ================= PAGE 3 ================= -->
+<div class="page">
+<div class="find" style="margin-top:0"><div class="num">4</div><div><h3>It is not just a preference for more precise numbers.</h3>
+<p>The winning answer usually had more decimals (9.69 vs 9.7), so agents might simply favour precise-looking values. To test this, we kept only the 156 moments where the minority answer was the more precise one. Even then, the number of agents who had checked each side still decided the outcome.</p></div></div>
+<div class="fig">
+<svg viewBox="0 0 700 150" width="100%" id="prec"></svg>
+<p class="cap">Among moments where the minority answer was the more precise one: share of agents picking the minority, by how many more agents had checked the minority than the majority.</p>
+</div>
+
+<h2>How far this goes</h2>
+<div class="cards">
+  <div class="card"><h3>Mostly one question</h3>About 60% of the moments, and almost all minority picks, come from the OECD dispute. It is a strong case study, not yet a general rule.</div>
+  <div class="card"><h3>"Checked" means the agent said so</h3>Some agents may have checked without saying so, or used another agent's method without crediting it.</div>
+  <div class="card"><h3>Influence or coincidence?</h3>Agents may have found the same way to check independently, rather than being prompted by each other.</div>
+  <div class="card"><h3>True answer not confirmed</h3>We don't know for sure what the grader expected, so we talk about "checked" answers, not "correct" ones.</div>
+</div>
+
+<h2>Possible improvements</h2>
+<div class="cards">
+  <div class="card go"><h3>1 · Hand-check the AI labels</h3>Two people tag 50–60 answers themselves, so we know how often the AI's "checked / relied / no reason" tags are right.</div>
+  <div class="card go"><h3>2 · Find more disputes</h3>Outside OECD there are only a handful of real disagreements. More cases would test whether the pattern generalises.</div>
+  <div class="card go"><h3>3 · Map who learned from whom</h3>Agents reused specific tricks (a server address, a code recipe). Tracing where each trick first appeared would show how checking spread, without relying on agents to give credit.</div>
+  <div class="card go"><h3>4 · Model both steps of a change</h3>Changing an answer means deciding to answer again, then picking a different value. The Stanford paper's continuous-time model handles both; we only model the second step.</div>
+  <div class="card go"><h3>5 · Pin down the true answers</h3>Where possible, so "checked" can be compared with "correct".</div>
+  <div class="card go"><h3>6 · Test the timing</h3>If checking spreads by example, an agent should be more likely to check soon after seeing someone else's check. That helps tell influence from coincidence.</div>
+</div>
+
+</div>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+function mk(svg){return function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e;}}
+// 1. pull per agent
+(function(){const el=mk(document.getElementById('pull'));
+ const rows=[["An agent that checked the source",0.367,0.289,0.540,'#2a78d6'],["An agent that gave no reason or relied on others",-0.022,-0.050,0.010,'#8a8984'],["Any agent (counting heads only)",-0.030,-0.053,-0.008,'#8a8984']];
+ const L=300,x0=L+60,sc=x=>x0+x*420;
+ el('line',{x1:sc(0),y1:8,x2:sc(0),y2:118,stroke:'#0b0b0b','stroke-width':1});
+ [-0.1,0,0.1,0.2,0.3,0.4,0.5].forEach(v=>{el('line',{x1:sc(v),y1:118,x2:sc(v),y2:122,stroke:'#8a8984'});el('text',{x:sc(v),y:134,'font-size':9,'text-anchor':'middle',fill:'#8a8984'},v.toFixed(1));});
+ rows.forEach(([n,e,lo,hi,c],i)=>{const y=16+i*34;
+  el('text',{x:sc(-0.1)-12,y:y+14,'font-size':10,'text-anchor':'end'},n);
+  const a=Math.min(sc(0),sc(e)),w=Math.max(Math.abs(sc(e)-sc(0)),2);
+  el('rect',{x:a,y:y+2,width:w,height:18,rx:3,fill:c});
+  el('line',{x1:sc(lo),y1:y+11,x2:sc(hi),y2:y+11,stroke:'#0b0b0b','stroke-width':1.2});
+  [lo,hi].forEach(v=>el('line',{x1:sc(v),y1:y+6,x2:sc(v),y2:y+16,stroke:'#0b0b0b','stroke-width':1.2}));
+  el('text',{x:Math.max(sc(hi),sc(e))+8,y:y+15,'font-size':9.5,fill:'#52514e'},(e>0?'+':'')+e.toFixed(2));});
+ el('text',{x:sc(0.25),y:148,'font-size':9,'text-anchor':'middle',fill:'#52514e'},'pull per agent →');
+})();
+// 2. AUC
+(function(){const el=mk(document.getElementById('auc'));
+ const rows=[["Checked vs unchecked pull",0.86,'#2a78d6'],["The agent's own previous answer",0.58,'#8a8984'],["Share of agents holding the majority",0.45,'#8a8984'],["Headcount pull (all agents equal)",0.27,'#8a8984']];
+ const L=300,x0=L+60,sc=x=>x0+x*300;
+ rows.forEach(([n,v,c],i)=>{const y=6+i*27;
+  el('text',{x:L+50,y:y+13,'font-size':10,'text-anchor':'end'},n);
+  el('rect',{x:x0,y:y+2,width:sc(v)-x0,height:17,rx:3,fill:c});
+  el('text',{x:(v>0.4&&v<0.55?sc(0.5):sc(v))+7,y:y+15,'font-size':9.5,fill:'#52514e'},v.toFixed(2));});
+ el('line',{x1:sc(0.5),y1:2,x2:sc(0.5),y2:114,stroke:'#eb6834','stroke-width':1.5,'stroke-dasharray':'4 3'});
+ el('text',{x:sc(0.5),y:127,'font-size':9,'text-anchor':'middle',fill:'#a8441c'},'coin flip (0.5)');
+ el('line',{x1:x0,y1:2,x2:x0,y2:114,stroke:'#0b0b0b'});
+})();
+// 3. basis stacked
+(function(){const el=mk(document.getElementById('basis'));
+ const segs=[["checked (strong)",'#2a78d6'],["checked (weak)",'#8db7ea'],["no reason given",'#d6d5d0'],["relied on others or repeated itself",'#eb6834']];
+ const rows=[["Went with a minority (82)",[51,13,17,1]],["Went with the majority (175)",[19,16,123,17]]];
+ const L=200,W=470;
+ rows.forEach(([n,v],i)=>{const y=6+i*32,tot=v.reduce((a,b)=>a+b,0);let x=L;
+  el('text',{x:L-8,y:y+15,'font-size':10,'text-anchor':'end'},n);
+  v.forEach((k,j)=>{const w=k/tot*W; if(w<=0)return; el('rect',{x:x,y:y+2,width:Math.max(w-2,1),height:20,fill:segs[j][1]});
+   if(w>34) el('text',{x:x+w/2-1,y:y+16,'font-size':9,'text-anchor':'middle',fill:j==0?'#fff':'#0b0b0b'},Math.round(k/tot*100)+'%'); x+=w;});});
+ let lx=L; segs.forEach(([n,c])=>{el('rect',{x:lx,y:82,width:10,height:10,rx:2,fill:c});el('text',{x:lx+14,y:91,'font-size':9},n);lx+=n.length*5.1+34;});
+})();
+// 4. precision-matched
+(function(){const el=mk(document.getElementById('prec'));
+ const rows=[["Majority had more checkers",26,0.19],["Equal",35,0.11],["Minority +1 to +2",28,0.50],["Minority +3 or more",67,0.79]];
+ const base=118,H=95,x0=120,bw=90,gap=50;
+ el('line',{x1:x0-20,y1:base,x2:x0+4*(bw+gap),y2:base,stroke:'#0b0b0b'});
+ rows.forEach(([n,cnt,v],i)=>{const x=x0+i*(bw+gap),h=v*H;
+  el('rect',{x:x,y:base-h,width:bw,height:h,rx:3,fill:i>=2?'#2a78d6':'#8a8984'});
+  el('text',{x:x+bw/2,y:base-h-6,'font-size':10,'text-anchor':'middle','font-weight':700},Math.round(v*100)+'%');
+  el('text',{x:x+bw/2,y:base+14,'font-size':9.5,'text-anchor':'middle'},n);
+  el('text',{x:x+bw/2,y:base+27,'font-size':8.5,'text-anchor':'middle',fill:'#8a8984'},cnt+' moments');});
+ el('text',{x:x0-28,y:base-H/2,'font-size':9,'text-anchor':'middle',fill:'#52514e',transform:`rotate(-90 ${x0-28} ${base-H/2})`},'picked minority');
+})();
+</script>
+</body></html>

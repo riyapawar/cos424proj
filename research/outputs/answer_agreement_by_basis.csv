@@ -1,5 +1,5 @@
 says,answers,same_as_first_answer,same_up_to_rounding,agrees_with_others
-gives no basis,786,0.9185750636132316,0.945,0.95
-checked the source (names a method),76,0.3157894736842105,0.961,0.421
-checked the source (no method named),60,0.6,0.833,0.767
+gives no basis,779,0.9255455712451861,0.947,0.953
+checked the source (names a method),81,0.2962962962962963,0.951,0.444
+checked the source (no method named),62,0.5967741935483871,0.823,0.758
 credits another agent,28,0.8928571428571429,0.964,0.929

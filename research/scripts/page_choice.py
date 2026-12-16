@@ -5,9 +5,9 @@ feed lines (RecentChanges) are the candidates. A conditional logit asks which ca
 The visibility terms follow De Marzo, Albore and Garcia (arXiv:2609.09150); the question here is whether
 content and writer-page match add anything on top of them.
 
-Run from the repository root, after research/scripts/prepare_data.py:
+Run from the repository root, after scripts/download_data.py:
     .venv/bin/python research/scripts/page_choice.py
-Input: the pinned switch-classifier snapshot in research/miguel_snapshot plus the public export.
+Input: the language-model tables in data/processed plus the public export.
 
 Units. The writer is a handle (the signed name), as in De Marzo et al. The feed is rebuilt from stored
 saves on the main wiki, so it shows what was visible, not what was read; saves of 64 characters or
@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "research/miguel_snapshot"
+SRC = ROOT
 sys.path.insert(0, str(SRC / "src"))
 from peerinf import answers  # noqa: E402
 

@@ -267,3 +267,35 @@ def site_mix_plot(ct: pd.DataFrame):
     ax.legend(title="site", bbox_to_anchor=(1.01, 1), loc="upper left")
     fig.tight_layout()
     return fig
+
+
+def moderator_did_figure(es: pd.DataFrame, page: dict, editor: dict, sweep_label: str):
+    """The report's moderator figure: event study (left), page-level and editor-level estimates (right).
+
+    ``es`` is from ``causal.matched_event_study``; ``page`` and ``editor`` are results of
+    ``causal.matched_did`` for the page panel and the editor panel of the same sweep.
+    """
+    fig = plt.figure(figsize=(11, 4.2))
+    grid = fig.add_gridspec(2, 2, width_ratios=[1.5, 1])
+    ax = fig.add_subplot(grid[:, 0])
+    ax.plot(es["rel_h"], es["treated"], color=SERIES[7], lw=2, marker="o", ms=4, label="deleted pages")
+    ax.plot(es["rel_h"], es["control"], color=SERIES[0], lw=2, marker="o", ms=4, label="matched pages not deleted")
+    ax.axvline(-0.5, color=INK2, lw=1, ls="--")
+    ax.set_ylim(0, 1.02)
+    ax.set_xlabel("hours relative to the sweep")
+    ax.set_ylabel("share of pages saved that hour")
+    ax.set_title(f"Pages around the {sweep_label} sweep")
+    ax.legend(loc="upper right")
+    panels = [(page, f"Chance a page is saved within 6 h ({page['n_treated']} deleted pages)", "difference in differences"),
+              (editor, f"Saves per editor within 6 h ({editor['n_treated']} editors of deleted pages)", "difference in differences (saves)")]
+    for i, (r, title, xlabel) in enumerate(panels):
+        a = fig.add_subplot(grid[i, 1])
+        a.errorbar([r["did"]], [0], xerr=[[r["did"] - r["ci_lo"]], [r["ci_hi"] - r["did"]]], fmt="o", color=SERIES[0], capsize=4)
+        a.axvline(0, color=INK2, lw=1)
+        a.set_yticks([])
+        a.set_ylim(-1, 1)
+        a.set_xlabel(xlabel)
+        a.set_title(title, fontsize=9)
+        a.text(r["did"], 0.35, f"{r['did']:+.2f} [{r['ci_lo']:+.2f}, {r['ci_hi']:+.2f}]", ha="center", fontsize=9, color=INK)
+    fig.tight_layout()
+    return fig

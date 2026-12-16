@@ -3,6 +3,12 @@ numpy>=1.26
 scipy>=1.11
 matplotlib>=3.8
 pyarrow>=15
+scikit-learn>=1.4
+statsmodels>=0.14
+networkx>=3.0
 jupyter
+ipykernel
 nbformat
 nbconvert
+pytest
+openai>=1.40  # only to rerun the language-model passes (scripts/llm_*.py)
