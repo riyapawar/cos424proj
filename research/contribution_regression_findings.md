@@ -1,6 +1,6 @@
 # Contribution proxies: alternative histories, regressions, and held-out prediction
 
-Executed 2026-11-16 using the real archive and Miguel's cached extraction labels at snapshot `732ca65`. No new LLM calls or synthetic observations. This extends `evidence_novelty_findings.md`; it does not replace human judgments of evidential contribution.
+Executed 2026-11-16 using the real archive and Miguel's cached extraction labels at snapshot `fc64a28`. No new LLM calls or synthetic observations. This extends `evidence_novelty_findings.md`; it does not replace human judgments of evidential contribution.
 
 ## What changed after trying several approaches
 

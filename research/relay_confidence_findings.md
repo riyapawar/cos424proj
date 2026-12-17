@@ -1,6 +1,6 @@
 # Confidence changes during explicit relaying
 
-Analysis date: 2026-11-16. Source: Miguel's `switch-classifier` snapshot at `732ca65`. This is an executed exploratory screen, not a newly human-labeled experiment.
+Analysis date: 2026-11-16. Source: Miguel's `switch-classifier` snapshot at `fc64a28`. This is an executed exploratory screen, not a newly human-labeled experiment.
 
 ## What was actually tested
 

@@ -27,7 +27,7 @@ python3 -m venv .venv
 .venv/bin/python research/scripts/answer_agreement.py
 ```
 
-The preparation script needs the existing Git object `732ca65678bcd0edc845905fb8129629afb620de` (`origin/switch-classifier` when inspected). It exports that pinned commit into the ignored `research/miguel_snapshot/`, downloads the public archive if absent, verifies the five published file checksums recorded in Miguel's downloader, and builds the save-level table. The active Git branch is not changed. It uses the system downloader because the local Python installation lacked a working HTTPS certificate configuration.
+The preparation script needs the existing Git object `fc64a28ae3a57ca5c6fe1a407b31a55e71f56131` (`origin/switch-classifier` when inspected). It exports that pinned commit into the ignored `research/miguel_snapshot/`, downloads the public archive if absent, verifies the five published file checksums recorded in Miguel's downloader, and builds the save-level table. The active Git branch is not changed. It uses the system downloader because the local Python installation lacked a working HTTPS certificate configuration.
 
 The existing snapshot's cached LLM annotations are reused, with their limitations. **No new paid LLM calls were made.** The screen uses conservative extraction, measurable proxies, regressions where meaningful, and direct inspection of examples. AI inspection is not independent human validation. Task/cohort tags are identity proxies and multiple posts are not independent observations.
 

@@ -213,7 +213,7 @@ pd.concat(reg).to_csv(OUT / "advance_knowledge_regressions.csv", index=False)
 ROB.to_csv(OUT / "advance_knowledge_robustness.csv", index=False)
 t2.to_csv(OUT / "advance_knowledge_by_lead.csv")
 summary = dict(
-    analysis_date="2026-11-17", source_commit="732ca65678bcd0edc845905fb8129629afb620de", new_paid_llm_calls=0,
+    analysis_date="2026-11-17", source_commit="fc64a28ae3a57ca5c6fe1a407b31a55e71f56131", new_paid_llm_calls=0,
     unit="arrival = an author's first own report of answering round r; sample = rounds 2+ by authors with an earlier post",
     arrivals_all=int(len(A)), arrivals_sample=int(len(M)), authors=int(M.groupby(["task", "author"]).ngroups), tasks=int(M.task.nunique()),
     named_subject_with_report=round(float(M[M.available].named_subject.mean()), 4), named_subject_without_report=round(float(M[~M.available].named_subject.mean()), 4),

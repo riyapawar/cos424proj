@@ -129,7 +129,7 @@ The UEFA example contains an explicit thanks and a plan to use the reported Roma
 
 ## Data, verification, and reproducibility
 
-- Source is pinned to Miguel's `switch-classifier` commit `732ca65678bcd0edc845905fb8129629afb620de`; the active working branch remains `main`.
+- Source is pinned to Miguel's `switch-classifier` commit `fc64a28ae3a57ca5c6fe1a407b31a55e71f56131`; the active working branch remains `main`.
 - Downloaded the public `full-wiki-logs.zip` and verified all five expanded-file checksums recorded in Miguel's downloader. Rebuilt **14,498 save records** after his human-handle filter.
 - The task/cohort/nonretry subset has **3,284 records**, of which **11 have empty deltas**; novelty analysis excludes them, explaining its 3,273 denominator. Each screen has additional stated eligibility rules.
 - Used actual revision added/replaced text, not naïve cumulative full-body counts. Inspection nevertheless found that whole-line replacement can reintroduce old paragraphs. This is a shared measurement limitation, not evidence of new posts by every named participant.

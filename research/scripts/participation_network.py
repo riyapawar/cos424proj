@@ -300,7 +300,7 @@ A.drop(columns=["first_ts"]).round(4).to_csv(OUT / "participation_network_author
 REG.to_csv(OUT / "participation_network_regressions.csv", index=False)
 ENT.to_csv(OUT / "participation_network_entries.csv", index=False)
 summary = dict(
-    analysis_date="2026-11-17", source_commit="732ca65678bcd0edc845905fb8129629afb620de", new_paid_llm_calls=0,
+    analysis_date="2026-11-17", source_commit="fc64a28ae3a57ca5c6fe1a407b31a55e71f56131", new_paid_llm_calls=0,
     unit="author = task-cohort pair; link = author saved on page (reads are not recorded)",
     concentration={k: round(v, 4) if isinstance(v, float) else v for k, v in conc.items()},
     authors_one_page=round(float((A.n_pages == 1).mean()), 4), authors_three_plus_pages=round(float((A.n_pages >= 3).mean()), 4),

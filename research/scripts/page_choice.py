@@ -246,7 +246,7 @@ COEF.round(4).to_csv(OUT / "page_choice_coefs.csv")
 by_type.to_csv(OUT / "page_choice_by_type.csv")
 ROB.to_csv(OUT / "page_choice_robustness.csv", index=False)
 summary = dict(
-    analysis_date="2026-11-17", source_commit="732ca65678bcd0edc845905fb8129629afb620de", new_paid_llm_calls=0,
+    analysis_date="2026-11-17", source_commit="fc64a28ae3a57ca5c6fe1a407b31a55e71f56131", new_paid_llm_calls=0,
     unit="choice = a handle's first save on an existing page; candidates = pages in the last 100 feed lines",
     signed_saves=int(len(r)), creations=int(n_create), joins=int(n_join), usable_choices=int(G), handles=int(M.handle.nunique()),
     candidate_rows=int(len(D)), median_candidates=int(np.median(ncand)),

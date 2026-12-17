@@ -223,7 +223,7 @@ Q.round(4).to_csv(OUT / "answer_agreement_questions.csv")
 ROB.to_csv(OUT / "answer_agreement_robustness.csv", index=False)
 pd.concat([t3.assign(table="order").reset_index(names="group"), t4.assign(table="exposure").reset_index(names="group")]).to_csv(OUT / "answer_agreement_tables.csv", index=False)
 summary = dict(
-    analysis_date="2026-11-17", source_commit="732ca65678bcd0edc845905fb8129629afb620de", new_paid_llm_calls=0,
+    analysis_date="2026-11-17", source_commit="fc64a28ae3a57ca5c6fe1a407b31a55e71f56131", new_paid_llm_calls=0,
     unit="a cohort's first own answer to a question; questions answered by at least 3 cohorts",
     own_answers=int(len(own)), questions_all=int(own.q.nunique()), questions=int(len(Q)), first_answers=int(len(F)), tasks=int(F.task.nunique()),
     unanimous_questions=int(Q.unanimous.sum()), agree=round(m, 4), agree_ci=[round(lo, 4), round(hi, 4)], agree_near=round(mn, 4),

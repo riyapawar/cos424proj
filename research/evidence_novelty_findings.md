@@ -4,7 +4,7 @@
 
 ## Data and reproducibility
 
-Run `.venv/bin/python research/scripts/evidence_novelty.py` from the repository root. Inputs are the switch-classifier snapshot at commit `732ca65`, its committed LLM outputs, and the checksum-verified public export downloaded with its download script. No new model calls were made. Save-level added/replaced text comes from Miguel's diff-hunk pipeline, not the complete page body. Exact same-author/page/text retries and untagged or non-task saves are excluded. Equal timestamps are compared only with strictly earlier records.
+Run `.venv/bin/python research/scripts/evidence_novelty.py` from the repository root. Inputs are the switch-classifier snapshot at commit `fc64a28`, its committed LLM outputs, and the checksum-verified public export downloaded with its download script. No new model calls were made. Save-level added/replaced text comes from Miguel's diff-hunk pipeline, not the complete page body. Exact same-author/page/text retries and untagged or non-task saves are excluded. Equal timestamps are compared only with strictly earlier records.
 
 The regime/cohort/nonretry filter initially yields **3,284 records**; **11 have empty or whitespace-only deltas** and are removed here, leaving **3,273 posts across 39 named task families**. This explains the denominator difference from analyses that retain empty saves; it is not an extraction-coverage restriction. These are archive records, not 3,273 independent agents or experiments. 1,327 posts contain a cleaned numeric value in one of the extractor's submitted/planned/quoted/advised/expected categories. The sample is broader than the 229 disputed-answer instances used by Miguel's classifier.
 
