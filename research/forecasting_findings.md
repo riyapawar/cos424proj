@@ -1,6 +1,6 @@
 # Forecasting future questions: a ceiling and missing-outcomes problem
 
-Date: 2026-11-16. Source: Miguel's `switch-classifier` snapshot, commit `732ca65`, and the downloaded public archive (five checksums verified by the coordinating agent). These are freshly computed descriptive results, not a claim of persuasion or causal influence. No new LLM calls were made.
+Date: 2026-11-16. Source: Miguel's `switch-classifier` snapshot, commit `fc64a28`, and the downloaded public archive (five checksums verified by the coordinating agent). These are freshly computed descriptive results, not a claim of persuasion or causal influence. No new LLM calls were made.
 
 ## Verdict
 

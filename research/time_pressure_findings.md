@@ -1,6 +1,6 @@
 # Time pressure and communication: an executed first pass
 
-Date: 2026-11-16. Source: the public wiki reconstruction, parsed using Miguel's frozen `switch-classifier` branch at `732ca65`. This analysis ran on the actual archive, not the synthetic fixtures. No new LLM calls were made. The archived extraction and cohort labels are inherited measurements, not ground truth.
+Date: 2026-11-16. Source: the public wiki reconstruction, parsed using Miguel's frozen `switch-classifier` branch at `fc64a28`. This analysis ran on the actual archive, not the synthetic fixtures. No new LLM calls were made. The archived extraction and cohort labels are inherited measurements, not ground truth.
 
 ## Finding and recommendation
 

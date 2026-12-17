@@ -7,7 +7,7 @@ import sys
 import tarfile
 
 ROOT=Path(__file__).resolve().parents[2]
-COMMIT='732ca65678bcd0edc845905fb8129629afb620de'
+COMMIT='fc64a28ae3a57ca5c6fe1a407b31a55e71f56131'
 SNAP=ROOT/'research/miguel_snapshot'
 
 def main():
