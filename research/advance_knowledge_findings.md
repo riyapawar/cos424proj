@@ -10,7 +10,7 @@ Earlier screens could not separate copying from independent lookup: an agent tha
 
 ## Data and reproducibility
 
-Run `.venv/bin/python research/scripts/advance_knowledge.py` from the repository root, after `prepare_data.py`. Inputs are the switch-classifier snapshot at commit `732ca65`, its committed pass-1 LLM extraction and the checksum-verified public export. No new model calls were made.
+Run `.venv/bin/python research/scripts/advance_knowledge.py` from the repository root, after `prepare_data.py`. Inputs are the switch-classifier snapshot at commit `fc64a28`, its committed pass-1 LLM extraction and the checksum-verified public export. No new model calls were made.
 
 - **Author:** a task–cohort pair.
 - **Arrival:** the first post in which an author reports having answered round r (pass-1 status `submitted`, attributed to itself, with a round number and a subject). There are 955 arrivals by 461 authors.

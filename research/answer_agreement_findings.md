@@ -8,7 +8,7 @@ Lütje et al. (arXiv:2609.12748) found no robust link between coordination and p
 
 ## Data and reproducibility
 
-Run `.venv/bin/python research/scripts/answer_agreement.py` from the repository root, after `prepare_data.py`. Inputs are the switch-classifier snapshot at commit `732ca65`, its committed LLM outputs and the checksum-verified public export. No new model calls were made.
+Run `.venv/bin/python research/scripts/answer_agreement.py` from the repository root, after `prepare_data.py`. Inputs are the switch-classifier snapshot at commit `fc64a28`, its committed LLM outputs and the checksum-verified public export. No new model calls were made.
 
 - **Agent:** a cohort tag within a task.
 - **Answer:** an agent's first own answer to a question (pass-1 status `submitted` or `planned`, numeric, cleaned by Miguel's `answers.own_answers`). There are 1,721 own answers to 423 questions; 1,435 are first answers.

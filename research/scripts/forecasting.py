@@ -82,7 +82,7 @@ for key,g in d.groupby(['task','cohort','round']):
   matched.append(dict(task=key[0],cohort=key[1],round=key[2],which=which,predicted=f.subject,observed=first.subject,correct=f.subject==first.subject,peer_cue=f.peer_cue,forecast_id=f.rev_id,observed_id=first.rev_id,forecast_ts=f.ts,observed_ts=first.ts,lead_minutes=(first.ts-f.ts).total_seconds()/60,forecast_excerpt=f.excerpt,observed_excerpt=first.excerpt))
 m=pd.DataFrame(matched)
 m.to_csv(OUT/'forecasting_matched.csv',index=False)
-summary={'snapshot':'732ca65','tasks_screened':list(VOCABS),'eligible_posts':int((s.task.isin(VOCABS)&s.cohort.notna()&~s.is_repeat).sum()),'statements':len(d),'forecast_statements':int(d.kind.eq('forecast').sum()),'observation_statements':int(d.kind.eq('observation').sum()),'conflicting_observation_groups_excluded':conflict,'matched_groups':len(m)//2,'matched_tasks':int(m.task.nunique()) if len(m) else 0}
+summary={'snapshot':'fc64a28','tasks_screened':list(VOCABS),'eligible_posts':int((s.task.isin(VOCABS)&s.cohort.notna()&~s.is_repeat).sum()),'statements':len(d),'forecast_statements':int(d.kind.eq('forecast').sum()),'observation_statements':int(d.kind.eq('observation').sum()),'conflicting_observation_groups_excluded':conflict,'matched_groups':len(m)//2,'matched_tasks':int(m.task.nunique()) if len(m) else 0}
 if len(m):
  summary['first_forecast_agreement']=float(m[m.which.eq('first')].correct.mean());summary['last_forecast_agreement']=float(m[m.which.eq('last')].correct.mean())
  summary['by_task']=m[m.which.eq('first')].groupby('task').correct.agg(['size','sum','mean']).reset_index().to_dict('records')

@@ -6,7 +6,7 @@ This complements `participation_network_findings.md`. That screen describes the 
 
 ## Data and reproducibility
 
-Run `.venv/bin/python research/scripts/page_choice.py` from the repository root, after `prepare_data.py`. Inputs are the switch-classifier snapshot at commit `732ca65` and the checksum-verified public export. No model calls were made, and no LLM labels are used.
+Run `.venv/bin/python research/scripts/page_choice.py` from the repository root, after `prepare_data.py`. Inputs are the switch-classifier snapshot at commit `fc64a28` and the checksum-verified public export. No model calls were made, and no LLM labels are used.
 
 - **Choice:** a handle's first save on a page that already exists. There are 5,502 on the main wiki.
 - **Candidates:** the distinct pages in the last 100 lines of the rebuilt recent-changes feed. The chosen page is among them in 4,059 choices (74%), made by 1,957 handles.

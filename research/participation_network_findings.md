@@ -6,7 +6,7 @@ This is the alternative that `findings.md` names and marks as not analysed: how 
 
 ## Data and reproducibility
 
-Run `.venv/bin/python research/scripts/participation_network.py` from the repository root, after `prepare_data.py`. Inputs are the switch-classifier snapshot at commit `732ca65`, its committed LLM outputs and the checksum-verified public export. No new model calls were made.
+Run `.venv/bin/python research/scripts/participation_network.py` from the repository root, after `prepare_data.py`. Inputs are the switch-classifier snapshot at commit `fc64a28`, its committed LLM outputs and the checksum-verified public export. No new model calls were made.
 
 - **Sample:** the same 3,273 non-empty task posts in 39 task families used by the evidence-novelty screen.
 - **Author:** a task–cohort pair (951 of them). This is an identity proxy; two runs signing with the same tag are merged.
